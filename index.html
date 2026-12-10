@@ -309,27 +309,23 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   .next{grid-template-columns:minmax(0,1fr);gap:8px}
   .next .n-side{grid-row:auto;grid-column:1;flex-direction:row;align-items:center;justify-content:space-between}
   .tabbar{
-    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);justify-items:center;position:fixed;inset-inline:0;bottom:0;z-index:40;
-    background:rgba(255,255,255,.98);backdrop-filter:blur(10px);border-top:1px solid var(--line);
-    box-shadow:0 -10px 24px rgba(20,26,46,.07);
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);justify-items:center;position:fixed;
+    inset-inline:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;
+    background:#1a1e35;border-radius:26px;padding:8px;
+    box-shadow:0 16px 34px rgba(12,16,40,.26),inset 0 1px 0 rgba(255,255,255,.07)
   }
   .tab{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;
-    width:100%;border:0;background:none;border-radius:16px;font-size:10px;color:var(--ink-3);cursor:pointer;padding:6px 2px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;
+    width:100%;border:0;background:none;border-radius:18px;font-size:10px;color:rgba(255,255,255,.62);cursor:pointer;padding:6px 2px;
     position:relative;transition:background .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)
   }
-  .tab:hover{background:#f1f3fb;color:var(--ink-2)}
+  .tab:hover{background:rgba(255,255,255,.09);color:#fff}
   .tab:active{transform:scale(.96)}
-  .tab .ico{transition:background .18s var(--ease),color .18s var(--ease);border-radius:99px;padding:5px;width:30px;height:30px}
-  .tab[aria-current="page"]{
-    background:var(--brand);color:#fff;font-weight:600;
-    box-shadow:0 10px 20px rgba(30,42,90,.22);transform:translateY(-2px)
-  }
-  .tab[aria-current="page"]:hover{background:var(--brand);color:#fff}
-  .tab[aria-current="page"] .ico{color:#fff}
-  .tab .ico{color:inherit}
-  .toasts{bottom:88px;inset-inline:16px;transform:none;align-items:center}
+  .tab .ico{transition:background .18s var(--ease),color .18s var(--ease);border-radius:11px;padding:5px;width:30px;height:30px;color:inherit}
+  .tab[aria-current="page"]{color:#fff;font-weight:600}
+  .tab[aria-current="page"]:hover{background:rgba(255,255,255,.09);color:#fff}
+  .tab[aria-current="page"] .ico{background:#b8b3f5;color:#20223a;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+  .toasts{bottom:104px;inset-inline:24px;transform:none;align-items:center}
 }
 
 /* ---------- motion ---------- */
