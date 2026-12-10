@@ -200,6 +200,9 @@ svg{display:block}
 .row:first-child{border-top:0}
 .row .r-date{font-size:12px;color:var(--ink-3);min-width:64px}
 .row .r-main{display:flex;flex-direction:column;gap:1px;min-width:0}
+.row .r-line{display:flex;align-items:center;gap:8px;min-width:0}
+.row .r-ico{display:inline-grid;place-items:center;flex:none;opacity:.95}
+.sico{display:block}
 .row .r-main b{font-size:13.5px;font-weight:600}
 .row .r-main span{font-size:11.5px;color:var(--ink-3)}
 .row .r-pts{font-size:12.5px;font-weight:500;color:var(--mint-ink);background:var(--mint);border-radius:8px;padding:2px 9px;justify-self:start}
@@ -501,6 +504,7 @@ html[dir="rtl"] body{line-height:1.75}
 </style>
 </head>
 <body>
+<svg id="s-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><linearGradient id="scG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#99F6E4" stop-opacity=".95"/><stop offset="1" stop-color="#14B8A6" stop-opacity=".35"/></linearGradient></defs><symbol id="s-home" viewBox="0 0 24 24"><path d="M3.8 10.6 12 4.1l8.2 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9.6v9.8a.9.9 0 0 0 .9.9h10.2a.9.9 0 0 0 .9-.9V9.6Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="s-activities" viewBox="0 0 24 24"><rect x="4" y="4" width="6.6" height="6.6" rx="2" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol><symbol id="s-certificates" viewBox="0 0 24 24"><circle cx="12" cy="9.2" r="5.4" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M8.9 13.6 7.6 20.4l4.4-2.2 4.4 2.2-1.3-6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s-alerts" viewBox="0 0 24 24"><path d="M6.6 16.4h10.8c-1.4-1.5-1.7-2.8-1.7-5.4a3.7 3.7 0 0 0-7.4 0c0 2.6-.3 3.9-1.7 5.4Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.2 19.2a1.9 1.9 0 0 0 3.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-doc" viewBox="0 0 24 24"><path d="M6 3.8h7l4.4 4.4v11.4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.8a1 1 0 0 1 1-1Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 3.8v4.4h4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="s-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="url(#scG)" stroke="currentColor" stroke-width="2"/></symbol><symbol id="s-trend" viewBox="0 0 24 24"><path d="M4.4 16.4 9.6 11l3.4 3.3 6.6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.6 7.3h-4.4M19.6 7.3v4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s-board" viewBox="0 0 24 24"><path d="M12 3.6 19 6v6.2c0 4.2-3 7-7 8.2-4-1.2-7-4-7-8.2V6Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12.1l2.3 2.3 4.2-4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s-warn" viewBox="0 0 24 24"><path d="M12 4.2 3.9 19.4h16.2Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.8v4M12 16.9h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-cat-group" viewBox="0 0 24 24"><circle cx="9.2" cy="8.6" r="2.8" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M4.4 19.2a4.8 4.8 0 0 1 9.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15.4 6.4a2.6 2.6 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-cat-self" viewBox="0 0 24 24"><path d="M12 6.8C10.4 5.6 8 5.2 6 5.8v12.2c2-.6 4.4-.2 6 1 1.6-1.2 4-1.6 6-1V5.8c-2-.6-4.4-.2-6 1Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.8v12.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol><symbol id="s-cat-assessment" viewBox="0 0 24 24"><rect x="5" y="5.4" width="14" height="14.4" rx="2.6" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M9.2 3.8h5.6v3.4H9.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12.4l2.1 2.1 4-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <div class="app">
   <aside class="side">
     <a class="brand" href="./" aria-label="الموقع التعريفي">
@@ -555,6 +559,7 @@ const I = {
   cal:'M4.8 6.6h14.4v13.2H4.8zM8.4 3.8v4M15.6 3.8v4M4.8 10.6h14.4'
 };
 const svg = (d, s=20) => '<svg class="ico" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+const sic = (n, s=18) => '<svg class="sico" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#s-'+n+'"/></svg>';
 
 /* ---------------- data (rules from ehc.gov.eg) ---------------- */
 const CATS = {
@@ -610,11 +615,11 @@ const state = {
     { id:'c4', title:'دورة تدريبية أونلاين', provider:'منصة تدريب خاصة', date:'يوليو 2026', points:0, status:'rejected', reason:'النشاط مش معتمد مسبقًا من المجلس' }
   ],
   recent:[
-    { date:'28 نوفمبر', name:'ورشة جراحة الجلد الجزئي', meta:'تعليم جماعي · 3 ساعات', pts:4 },
-    { date:'20 نوفمبر', name:'ندوة الصدفية: ما بعد البيولوجي', meta:'تعليم جماعي · 2 ساعة', pts:2 },
-    { date:'15 نوفمبر', name:'مؤتمر أمراض الجلد السنوي', meta:'تعليم جماعي · 6 ساعات', pts:6 },
-    { date:'8 نوفمبر', name:'ورشة التحمل بالليزر', meta:'تعليم جماعي · 2 ساعة', pts:4 },
-    { date:'30 أكتوبر', name:'ملخص الأكاديمية الأمريكية للأمراض الجلدية', meta:'تعلم ذاتي · 3 مقالات', pts:3 }
+    { date:'28 نوفمبر', name:'ورشة جراحة الجلد الجزئي', meta:'تعليم جماعي · 3 ساعات', pts:4, cat:'group' },
+    { date:'20 نوفمبر', name:'ندوة الصدفية: ما بعد البيولوجي', meta:'تعليم جماعي · 2 ساعة', pts:2, cat:'group' },
+    { date:'15 نوفمبر', name:'مؤتمر أمراض الجلد السنوي', meta:'تعليم جماعي · 6 ساعات', pts:6, cat:'group' },
+    { date:'8 نوفمبر', name:'ورشة التحمل بالليزر', meta:'تعليم جماعي · 2 ساعة', pts:4, cat:'group' },
+    { date:'30 أكتوبر', name:'ملخص الأكاديمية الأمريكية للأمراض الجلدية', meta:'تعلم ذاتي · 3 مقالات', pts:3, cat:'self' }
   ],
   search:'',
   filter:'all',
@@ -680,13 +685,13 @@ function renderNav(){
   const badgeHtml = badge ? '<span class="nav-badge">' + badge + '</span>' : '';
   const html = NAV.map(n =>
     '<button class="nav-item" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
-      '<span class="ico-wrap">' + svg(n.icon) + (n.key === 'alerts' ? badgeHtml : '') + '</span>' +
+      '<span class="ico-wrap">' + sic(n.key, 20) + (n.key === 'alerts' ? badgeHtml : '') + '</span>' +
       '<span>' + n.label + '</span>' +
     '</button>').join('');
   $('#nav').innerHTML = html;
   $('#tabbar').innerHTML = NAV.map(n =>
     '<button class="tab" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
-      '<span class="ico-wrap">' + svg(n.icon, 21) + (n.key === 'alerts' ? badgeHtml : '') + '</span>' + '<span>' + n.label + '</span></button>').join('');
+      '<span class="ico-wrap">' + sic(n.key, 21) + (n.key === 'alerts' ? badgeHtml : '') + '</span>' + '<span>' + n.label + '</span></button>').join('');
 }
 
 function setView(key, opts){
@@ -773,9 +778,9 @@ function viewHome(){
   '</section>' +
 
   '<div class="tiles">' +
-    '<div class="tile lav"><span class="t-ico">' + svg(I.doc, 17) + '</span><b>' + review.length + '</b><span>شهادة بانتظار المراجعة</span></div>' +
-    '<div class="tile mint"><span class="t-ico">' + svg(I.target, 17) + '</span><b>' + remaining + '</b><span>نقطة باقية قبل 31 ديسمبر</span></div>' +
-    '<div class="tile sky"><span class="t-ico">' + svg(I.trend, 17) + '</span><b>' + pct + '%</b><span>من نقاط الدورة</span></div>' +
+    '<div class="tile lav"><span class="t-ico">' + sic('doc', 18) + '</span><b>' + review.length + '</b><span>شهادة بانتظار المراجعة</span></div>' +
+    '<div class="tile mint"><span class="t-ico">' + sic('target', 18) + '</span><b>' + remaining + '</b><span>نقطة باقية قبل 31 ديسمبر</span></div>' +
+    '<div class="tile sky"><span class="t-ico">' + sic('trend', 18) + '</span><b>' + pct + '%</b><span>من نقاط الدورة</span></div>' +
   '</div>' +
 
   '<div class="grid split2">' +
@@ -788,7 +793,7 @@ function viewHome(){
       '</div>' +
     '</section>' +
     '<section class="card status-card ' + (met ? 'ok' : 'warn') + '">' +
-      '<div class="s-head"><span class="s-ico">' + svg(met ? I.check : I.alert, 18) + '</span><h2>' + (met ? 'الشرط متحقق' : 'هل استوفيت شرط المجلس؟') + '</h2></div>' +
+      '<div class="s-head"><span class="s-ico">' + sic(met ? 'board' : 'warn', 19) + '</span><h2>' + (met ? 'الشرط متحقق' : 'هل استوفيت شرط المجلس؟') + '</h2></div>' +
       '<p>' + (met
         ? 'أيوه. رصيدك ' + earned + ' نقطة من ' + total + '، والشرط متحقق قبل نهاية الدورة.'
         : 'لسه. باقي <b>' + remaining + ' نقطة</b> قبل 31 ديسمبر، والمجلس بيطلب نشاط في 3 سنين على الأقل من الخمس — إنت عندك نشاط في ' + yearsOn + ' سنين.') + '</p>' +
@@ -811,7 +816,7 @@ function viewHome(){
     '<div class="card-head"><h2>آخر النشاطات</h2><button class="link" data-nav="certificates">كل الشهادات</button></div>' +
     '<div class="rows">' + state.recent.map(r =>
       '<div class="row"><span class="r-date">' + r.date + '</span>' +
-      '<span class="r-main"><b>' + r.name + '</b><span>' + r.meta + '</span></span>' +
+      '<span class="r-main"><span class="r-line"><span class="r-ico" style="color:' + (CATS[r.cat] ? CATS[r.cat].color : '#0D9488') + '">' + sic('cat-' + (r.cat || 'group'), 15) + '</span><b>' + r.name + '</b></span><span>' + r.meta + '</span></span>' +
       '<span class="r-pts">+' + r.pts + '</span></div>').join('') +
     '</div>' +
   '</section>' +
@@ -983,7 +988,7 @@ function bind(){
       if (c && c.status === 'review'){
         c.status = 'counted';
         state.earned += c.points;
-        state.recent.unshift({ date:'النهارده', name:c.title, meta:'شهادة معتمدة', pts:c.points });
+        state.recent.unshift({ date:'النهارده', name:c.title, meta:'شهادة معتمدة', pts:c.points, cat:'group' });
         toast('اتعمدت: ' + c.title + ' — ' + c.points + ' نقطة');
         setView('certificates');
       }
@@ -996,7 +1001,7 @@ function bind(){
       state.earned += c.pts;
       state.cats[a.cat] += c.pts;
       const y = state.years.find(y => y.y === 2026); if (y) y.p += c.pts;
-      state.recent.unshift({ date:'النهارده', name:a.name, meta:CATS[a.cat].label + ' · ' + (a.unit === 'hour' ? state.hours + ' ساعات' : 'نقاط ثابتة'), pts:c.pts });
+      state.recent.unshift({ date:'النهارده', name:a.name, meta:CATS[a.cat].label + ' · ' + (a.unit === 'hour' ? state.hours + ' ساعات' : 'نقاط ثابتة'), pts:c.pts, cat:a.cat });
       state.added = true;
       toast('أُضيف: ' + a.name + ' — ' + fmt(c.pts) + ' نقطة');
       setView('detail', { animate:true });
