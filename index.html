@@ -312,7 +312,9 @@ footer{background:#fff;border-top:1px solid rgba(15,23,42,.08);padding:0 0 34px;
 @media (max-width:520px){
   .wrap{width:calc(100% - 32px)}
   .nav{gap:10px;padding:9px 10px}
-  .brand > span:last-child{display:none}
+  .brand > span:last-child{display:block}
+  .brand > span:last-child > span{display:none}
+  .brand b{font-size:16px}
   .hero h1{font-size:31px;line-height:1.2;max-width:100%}
   .hero h1 em{font-size:29px}
   .nav-actions .btn{padding:0 14px;min-height:40px;font-size:13px}
@@ -802,4 +804,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-</html>
+                           </html>
