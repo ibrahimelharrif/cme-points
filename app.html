@@ -487,6 +487,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
     <header class="top">
       <div class="top-title"><h1 id="ttl">الرئيسية</h1><p id="sub">دورة 2022 – 2026</p></div>
       <div class="top-side">
+        <button class="icon-btn" id="langBtn" type="button" aria-label="اللغة" title="اللغة">EN</button>
         <button class="icon-btn" id="bellBtn" aria-label="التنبيهات">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 4.4-1.8 5.6-1.8 5.6h15.6S18 13.4 18 9"/><path d="M10.2 19a2.1 2.1 0 0 0 3.6 0"/></svg>
           <span class="dot"></span>
@@ -669,6 +670,7 @@ function setView(key, opts){
   v.scrollTop = 0;
   window.scrollTo({ top: 0, behavior: 'auto' });
   bind();
+  if (window.__lang) applyLang();
   revealInit(v);
   if (key === 'home') animateHome();
   if (key === 'detail') animateDetail();
@@ -1010,6 +1012,103 @@ document.addEventListener('click', (e) => {
   const bell = e.target.closest('#bellBtn');
   if (bell){ setView('alerts'); }
 });
+var lb=document.getElementById('langBtn'); if(lb) lb.addEventListener('click', toggleLang);
+/* ---------- Arabic / English switch ---------- */
+const EN = {
+"نقاط CME":"CME Points","التعليم الطبي المستمر":"Continuing Medical Education",
+"المزايا":"Features","إزاي بيشتغل":"How it works","التخصصات":"Specialties",
+"تسجيل الدخول":"Log in","إنشاء حساب":"Sign up","دخول":"Log in","خروج":"Log out",
+"متابعة نقاط التعليم الطبي المستمر":"Track your CME points",
+"نقاطك كلها في مكان واحد":"All your points in one place",
+"من غير ورق ولا حسابات":"No paperwork, no guesswork",
+"تطبيق بيجمع شهاداتك، ويحسب نقاطك على قواعد المجلس، ويقولك ناقصك كام قبل ما الدورة تخلص — قبل ما تتقفل في مشكلة تجديد.":"It gathers your certificates, scores them against the board's rules, and tells you exactly what is missing before the cycle ends.",
+"نسخة تجريبية كاملة على المتصفح — من غير بيانات حقيقية.":"A full demo in your browser, no real data.",
+"دورة 2022 – 2026":"Cycle 2022 – 2026","باقي 21 يوم":"21 days left","من 250 نقطة":"of 250 points",
+"153 نقطة باقية":"153 points left","مؤكدة":"confirmed","قيد المراجعة":"under review","سنين فيها نشاط":"years with activity",
+"الأرقام اللي بتفرق":"The numbers that matter","قواعد الدورة":"Cycle rules","على مين؟":"in short",
+"الدورة خمس سنين، والحساب مش مجموع بسيط: كل نشاط ليه معامل وسقف، ولازم نشاط في 3 سنين على الأقل.":"A cycle runs five years. Each activity has a rate and a cap, and you need activity in at least 3 of the 5.",
+"الحد الأدنى":"Minimum","نقطة":"points","نقاط":"points","سنين":"years",
+"لكل دورة خمس سنين":"per five-year cycle",
+"الحد الأدنى لتجديد الترخيص في الطب البشري، موزّع على فئات النشاط.":"The minimum to renew a licence in human medicine, spread across activity categories.",
+"شرط إضافي":"Extra condition","فيها نشاط فعلي":"with real activity",
+"مش كفاية تجمع النقاط في سنة واحدة؛ لازم نشاط في 3 سنين من أصل 5.":"Collecting everything in one year is not enough; activity must span 3 of the 5 years.",
+"السقوف":"Caps","أقصى للنشاط الواحد":"maximum per activity",
+"المؤتمر الدولي بيسقّف عند 30 نقطة، والتعلم الذاتي ليه سقف سنوي منفصل.":"An international conference caps at 30 points, and self-learning has its own yearly cap.",
+"شهادات":"certificates","تجديد":"renewal","توزيع":"breakdown",
+"مش مجرد عدّاد":"Not just a counter","بيحسب صح":"it does the maths right",
+"النقطة اللي بتتحسب غلط بتكلّفك دورة كاملة. التطبيق بيطبّق القاعدة قبل ما يضيف الرقم.":"A point counted wrong costs you a whole cycle. The rule is applied before the number is added.",
+"حساب بالسقوف":"Capped scoring",
+"كل نشاط ليه معامل وسقف. لو النشاط تعدّى السقف، بيظهرلك الجزء المرفوض بدل ما الرقم يطلع ناقص من غير سبب.":"Every activity has a rate and a cap. If it goes over the cap, you see the rejected part instead of a number that quietly comes out short.",
+"توزيع على الفئات":"Category breakdown",
+"تعليم جماعي، تعلّم ذاتي، تقويم — وتشوف نسبة كل فئة من إجمالي الدورة في نظرة واحدة.":"Group learning, self learning, assessment, each as a share of the whole cycle at a glance.",
+"تنبيه قبل الآخر":"A warning before the end",
+"تنبيه قبل نهاية الدورة بالناقص، وتنبيه تاني لأي شهادة قاعدة قيد المراجعة من غير سبب واضح.":"A warning before the cycle ends with what is missing, and another for any certificate stuck under review.",
+"ثلاث خطوات":"Three steps","وبس":"that is it","اختار تخصصك":"Pick your specialty",
+"كل تخصص ليه جدول نقاط مختلف. الطب البشري 250 نقطة، والصيدلة والتمريض ليهم جداولهم.":"Every specialty has its own table. Human medicine is 250 points; pharmacy and nursing have theirs.",
+"سجّل شهاداتك":"Log your certificates",
+"اسم النشاط، الساعات، الجهة المنظّمة. التطبيق بيحوّلها نقاط على معامل النشاط.":"Activity, hours, organiser. The app turns them into points at the activity rate.",
+"شوف ناقصك":"See what is missing",
+"رصيدك، توزيعه على الفئات، والسنين اللي فيها نشاط — وكل ده قبل ما الدورة تخلص.":"Your balance, its split by category, and the years with activity, all before the cycle ends.",
+"تخصصات":"Specialties","مدعومة":"supported","الطب البشري":"Human medicine","طب الأسنان":"Dentistry",
+"الصيدلة":"Pharmacy","العلاج الطبيعي":"Physiotherapy","التمريض":"Nursing",
+"ابدأ بدورتك الحالية":"Start your current cycle","وشوف ناقصك كام":"and see what is missing",
+"حساب تجريبي في دقيقة: اختار طبيب أو صيدلي، إيميل وباسورد، وكود تحقق بيظهرلك على الشاشة.":"A demo account in a minute: pick doctor or pharmacist, email and password, and a code shown on screen.",
+"عندي حساب":"I have an account","الرئيسية":"Home","الداشبورد":"Dashboard","الأنشطة":"Activities","شهاداتي":"Certificates","التنبيهات":"Alerts",
+"نسخة تجريبية للعرض. الحساب والكود بيتموا على المتصفح بس (مفيش سيرفر ولا إيميل حقيقي)، والأرقام قواعد استرشادية — راجع دايماً قواعد المجلس الأعلى للتخصصات الطبية قبل تجديد الترخيص.":"Demo only. Accounts and the code live in the browser (no server, no real email), and the figures are indicative. Always check the board's own rules before renewing a licence.",
+"اختار صفتك الأول — النقاط والسقوف بتختلف بين طبيب وصيدلي.":"Pick your role first. Points and caps differ between a doctor and a pharmacist.",
+"طبيب":"Doctor","بشري أو أسنان":"Medicine or dentistry","صيدلي":"Pharmacist","صيدلة إكلينيكية أو عامة":"Clinical or general pharmacy",
+"التالي":"Continue","عندك حساب؟":"Already have an account?","بياناتك":"Your details",
+"الإيميل والباسورد للدخول بعد كده.":"Your email and password for signing in later.",
+"الاسم":"Name","الإيميل":"Email","الباسورد":"Password","8 حروف على الأقل":"at least 8 characters",
+"أرسل كود التحقق":"Send the code","رجوع":"Back","كود التحقق":"Verification code","الكود":"Code",
+"تأكيد وإنشاء الحساب":"Confirm and create the account",
+"ادخل بحسابك التجريبي أو بالحساب اللي أنشأته.":"Sign in with a demo account or the one you created.",
+"مالكش حساب؟":"No account yet?","حسابات جاهزة للتجربة:":"Demo accounts:",
+"حسابات جاهزة:":"Demo accounts:","كود النسخة التجريبية:":"Demo code:",
+"إجمالي":"Total","توزيع نقاطك حسب النوع":"Your points by category","هل استوفيت شرط المجلس؟":"Did you meet the board's condition?",
+"أقرب نشاط":"Next activity","احسبها":"Work it out","شهادات بانتظار المراجعة":"certificates under review"
+};
+let LANG = localStorage.getItem('cme.lang') || 'ar';
+const AR_STORE = new WeakMap();
+function translateNode(n){
+  if(!AR_STORE.has(n)) AR_STORE.set(n, n.nodeValue);
+  const original = AR_STORE.get(n), key = original.trim();
+  if(!key) return;
+  if(LANG === 'en' && EN[key]) n.nodeValue = original.replace(key, EN[key]);
+  else n.nodeValue = original;
+}
+function applyLang(){
+  const html = document.documentElement;
+  html.lang = LANG === 'en' ? 'en' : 'ar';
+  html.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  let n; while((n = w.nextNode())) translateNode(n);
+  document.querySelectorAll('[placeholder]').forEach(el => {
+    if(!el.dataset.arPh) el.dataset.arPh = el.placeholder;
+    const k = el.dataset.arPh.trim();
+    el.placeholder = (LANG === 'en' && EN[k]) ? EN[k] : el.dataset.arPh;
+  });
+  document.querySelectorAll('[title]').forEach(el => {
+    if(!el.dataset.arTitle) el.dataset.arTitle = el.title;
+    const k = el.dataset.arTitle.trim();
+    el.title = (LANG === 'en' && EN[k]) ? EN[k] : el.dataset.arTitle;
+  });
+  document.querySelectorAll('[aria-label]').forEach(el => {
+    if(!el.dataset.arAria) el.dataset.arAria = el.getAttribute('aria-label');
+    const k = el.dataset.arAria.trim();
+    el.setAttribute('aria-label', (LANG === 'en' && EN[k]) ? EN[k] : el.dataset.arAria);
+  });
+  const btn = document.getElementById('langBtn');
+  if(btn){ btn.textContent = LANG === 'en' ? 'ع' : 'EN'; }
+  window.__lang = LANG;
+}
+function toggleLang(){
+  LANG = LANG === 'en' ? 'ar' : 'en';
+  localStorage.setItem('cme.lang', LANG);
+  applyLang();
+}
+applyLang();
+
 document.querySelectorAll('#logoutBtn,#logoutBtn2').forEach(function(b){
   b.addEventListener('click', function(){
     try { localStorage.removeItem('cme.session'); } catch(e){}
