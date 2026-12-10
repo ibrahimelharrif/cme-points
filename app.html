@@ -22,6 +22,8 @@
   --sky:#ECFEFF; --sky-ink:#0B5F58; --danger:#d9584a; --danger-wash:#fdeceb;
   --deep-a:#14B8A6; --deep-b:#0B5F58; --mint-glow:#99F6E4;
   --r-card:26px; --r-ctl:999px;
+  --tabbar-h:72px; --tabbar-gap:12px; --tabbar-breathe:56px;
+  --tabbar-clear:calc(var(--tabbar-h) + var(--tabbar-gap) + env(safe-area-inset-bottom,0px) + var(--tabbar-breathe));
   --sh:0 1px 2px rgba(15, 23, 42,.05), 0 20px 44px -34px rgba(15, 23, 42,.5);
   --sh-hi:0 1px 2px rgba(15, 23, 42,.06), 0 28px 60px -34px rgba(15, 23, 42,.55);
   --ease:cubic-bezier(.44,0,.56,1);
@@ -303,7 +305,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   .side{display:none}
   .top{padding:14px 16px 12px}
   .top-title h1{font-size:17px}
-  .content{padding:16px 16px 132px}
+  .content{padding:16px 16px var(--tabbar-clear)}
   .hero{padding:18px 18px 16px;border-radius:20px}
   .hero-num{font-size:50px}
   .hero-split div{padding:0 10px}
@@ -329,8 +331,8 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
     box-shadow:0 12px 28px rgba(20,26,46,.10),0 1px 2px rgba(20,26,46,.05)
   }
   body::after{
-    content:'';position:fixed;inset-inline:0;bottom:0;height:122px;z-index:39;pointer-events:none;
-    background:linear-gradient(to top,var(--page) 0 60%,rgba(236,239,250,0))
+    content:'';position:fixed;inset-inline:0;bottom:0;height:var(--tabbar-clear);z-index:39;pointer-events:none;
+    background:linear-gradient(to top,var(--page) 0 62%,rgba(236,239,250,0))
   }
   .tab{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;
@@ -461,7 +463,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 @media (max-width:1023px){
   .main::before{height:760px}
   .top{margin:10px 14px 0;padding:8px 10px}
-  .content{padding:18px 16px 132px}
+  .content{padding:18px 16px var(--tabbar-clear)}
   .hero{padding:20px 18px 18px;border-radius:26px}
   .hero-num{font-size:58px}
   .hero-split b{font-size:17px}
@@ -477,7 +479,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   }
   .tab[aria-current="page"]{background:linear-gradient(158deg,var(--deep-a),var(--deep-b));box-shadow:0 14px 26px -14px rgba(13,74,58,.85)}
   .tab:hover{background:rgba(15, 23, 42,.07)}
-  body::after{background:linear-gradient(to top,#F5F8FA 0 60%,rgba(242,247,244,0))}
+  body::after{background:linear-gradient(to top,#F5F8FA 0 62%,rgba(242,247,244,0))}
 }
 .rv{opacity:0;transform:translateY(20px)}
 .rv.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
@@ -711,7 +713,17 @@ function renderNav(){
   $('#tabbar').innerHTML = NAV.map(n =>
     '<button class="tab" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
       '<span class="ico-wrap">' + sic(n.key, 21) + (n.key === 'alerts' ? badgeHtml : '') + '</span>' + '<span>' + n.label + '</span></button>').join('');
+  syncTabbarClear();
 }
+
+/* keep the content's bottom clearance equal to the real tab bar height */
+function syncTabbarClear(){
+  const tb = $('#tabbar');
+  if (!tb) return;
+  const h = tb.offsetHeight;
+  if (h) document.documentElement.style.setProperty('--tabbar-h', h + 'px');
+}
+window.addEventListener('resize', syncTabbarClear, {passive:true});
 
 function setView(key, opts){
   const changed = state.view !== key;
@@ -1378,4 +1390,4 @@ try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-  </html>
+</html>
