@@ -437,7 +437,8 @@ html[dir="rtl"] body{line-height:1.75}
 .stat-idx{color:var(--ink-3)}
 .stat b{margin-top:22px}
 .stat.deep{background:none;color:var(--ink)}
-.marquee{background:none;border-radius:0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.marquee{background:none;border-radius:0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);margin-inline:calc(50% - 50vw);padding-inline:0}
+html{overflow-x:clip}
 .stat.deep .stat-tag{background:none;border:0;color:var(--ink-3)}
 .stat.deep .stat-tag::before{background:var(--deep-a)}
 .stat.deep .stat-idx{color:var(--ink-3)}
@@ -1162,4 +1163,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-      </html>
+         </html>
