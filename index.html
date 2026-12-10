@@ -713,14 +713,13 @@ function applyLang(){
 function toggleLang(){
   LANG = LANG === 'en' ? 'ar' : 'en';
   localStorage.setItem('cme.lang', LANG);
-  var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click', toggleLang);
+  applyLang();
+}
+var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click', toggleLang);
 window.addEventListener('load',function(){var r=document.getElementById('root');if(r&&!r.innerHTML.trim()){try{route();}catch(e){console.error('rerender',e);}}});
 window.addEventListener('hashchange', route);
-route();
-
-}
+try{route();}catch(e){console.error('boot',e);}
 applyLang();
-
 </script>
 </body>
 </html>
