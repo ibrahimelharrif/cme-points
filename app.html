@@ -1107,11 +1107,18 @@ function toggleLang(){
   LANG = LANG === 'en' ? 'ar' : 'en';
   localStorage.setItem('cme.lang', LANG);
   applyLang();
+  try{ setView(state.view || 'home'); }catch(e){ console.error('rerender-view', e); }
+  applyLang();
 }
 var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click', toggleLang);
-window.addEventListener('load',function(){var r=document.getElementById('root');if(r&&!r.innerHTML.trim()){try{route();}catch(e){console.error('rerender',e);}}});
-window.addEventListener('hashchange', route);
-try{route();}catch(e){console.error('boot',e);}
+['logoutBtn','logoutBtn2'].forEach(function(id){
+  var b = document.getElementById(id);
+  if (b) b.addEventListener('click', function(){
+    try{ localStorage.removeItem('cme.session'); }catch(e){}
+    location.href = './';
+  });
+});
+try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
