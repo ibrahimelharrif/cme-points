@@ -269,7 +269,9 @@ footer{padding:44px 0 40px;color:#6b8079;font-size:12.5px}
 @media (max-width:520px){
   .wrap{width:calc(100% - 32px)}
   .nav{gap:10px;padding:9px 10px}
-  .brand span{display:none}
+  .brand > span:last-child{display:none}
+  .hero h1{font-size:31px;line-height:1.2;max-width:100%}
+  .hero h1 em{font-size:29px}
   .nav-actions .btn{padding:0 14px;min-height:40px;font-size:13px}
   .hero-cta .btn{flex:1 1 100%}
   .roles{grid-template-columns:1fr}
