@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>نقاط CME — رصيدك من التعليم الطبي المستمر في مكان واحد</title>
-<meta name="description" content="تطبيق بيجمع شهاداتك ويحسب نقاط التعليم الطبي المستمر على قواعد المجلس، ويقولك ناقصك كام قبل نهاية الدورة.">
+<title>DrPoints — رصيدك من التعليم الطبي المستمر في مكان واحد</title>
+<meta name="description" content="DrPoints بيجمع شهاداتك ويحسب نقاط التعليم الطبي المستمر على قواعد المجلس، ويقولك ناقصك كام قبل نهاية الدورة.">
 <meta name="theme-color" content="#07302f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231f9c9c'/%3E%3Cstop offset='1' stop-color='%230a4f4f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 44V20h11a12 12 0 0 1 0 24z' fill='none' stroke='%23eafaf8' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -48,7 +49,7 @@ button{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:10px;flex:none}
 .brand-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;
   background:linear-gradient(158deg,var(--deep-a),var(--deep-b))}
-.brand b{font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1}
+.brand b{font-family:var(--font-ui);font-size:18px;font-weight:700;line-height:1;letter-spacing:-.02em;color:#07292a}
 .brand span{display:block;font-size:10.5px;color:#4f6a69;margin-top:2px}
 .nav-links{display:flex;align-items:center;gap:22px;margin-inline-start:22px;font-size:13.5px;color:#3b5a59}
 .nav-links a{padding:6px 2px;border-radius:8px;transition:color .2s var(--ease)}
@@ -293,7 +294,7 @@ footer{padding:44px 0 40px;color:#5d7b7a;font-size:12.5px}
     <nav class="nav">
       <a class="brand" href="./">
         <span class="brand-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.6 7v6.2c0 4 3.1 6.9 7.4 8.1 4.3-1.2 7.4-4.1 7.4-8.1V7z"/><path d="M8.9 12.2l2.2 2.2 4-4.3"/></svg></span>
-        <span><b>نقاط CME</b><span>التعليم الطبي المستمر</span></span>
+        <span><b class="wordmark">DrPoints</b><span>التعليم الطبي المستمر</span></span>
       </a>
       <div class="nav-links">
         <a href="#features">المزايا</a>
@@ -313,7 +314,7 @@ footer{padding:44px 0 40px;color:#5d7b7a;font-size:12.5px}
       <div class="foot-top">
         <div class="brand" style="color:#07292a">
           <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.6 7v6.2c0 4 3.1 6.9 7.4 8.1 4.3-1.2 7.4-4.1 7.4-8.1V7z"/><path d="M8.9 12.2l2.2 2.2 4-4.3"/></svg></span>
-          <span><b>نقاط CME</b></span>
+          <span><b class="wordmark">DrPoints</b></span>
         </div>
         <div class="foot-links">
           <a href="./">الرئيسية</a>
@@ -516,15 +517,15 @@ function route(){
   if (h === '/signup' || h === '/verify'){
     if (h === '/verify'){ const p = store.pending() || {}; p.step = 3; store.setPending(p); }
     root.innerHTML = viewSignup();
-    document.title = 'إنشاء حساب — نقاط CME';
+    document.title = 'إنشاء حساب — DrPoints';
     bindSignup();
   } else if (h === '/login'){
     root.innerHTML = viewLogin();
-    document.title = 'تسجيل الدخول — نقاط CME';
+    document.title = 'تسجيل الدخول — DrPoints';
     bindLogin();
   } else {
     root.innerHTML = viewLanding();
-    document.title = 'نقاط CME — رصيدك من التعليم الطبي المستمر في مكان واحد';
+    document.title = 'DrPoints — رصيدك من التعليم الطبي المستمر في مكان واحد';
     bindLanding();
   }
   window.scrollTo({ top: 0, behavior: 'auto' });
@@ -625,7 +626,7 @@ window.addEventListener('hashchange', route);
 route();
 /* ---------- Arabic / English switch ---------- */
 const EN = {
-"نقاط CME":"CME Points","التعليم الطبي المستمر":"Continuing Medical Education",
+"DrPoints":"DrPoints","التعليم الطبي المستمر":"Continuing Medical Education",
 "المزايا":"Features","إزاي بيشتغل":"How it works","التخصصات":"Specialties",
 "تسجيل الدخول":"Log in","إنشاء حساب":"Sign up","دخول":"Log in","خروج":"Log out",
 "متابعة نقاط التعليم الطبي المستمر":"Track your CME points",
