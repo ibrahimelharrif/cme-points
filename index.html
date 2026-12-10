@@ -245,7 +245,8 @@ footer{padding:44px 0 40px;color:#6b8079;font-size:12.5px}
   margin-top:16px;border-radius:16px;background:#f2fbf6;border:1px dashed rgba(14,92,72,.22);
   padding:12px 14px;font-size:12px;color:#3f544d;line-height:1.7
 }
-.hint b{font-family:var(--font-num);font-size:13px;color:var(--brand);letter-spacing:.06em}
+.hint b{font-family:var(--font-num);font-size:12.5px;color:var(--brand);letter-spacing:0;display:inline-block}
+.hint .h-role{font-family:var(--font-ui);color:var(--ink-3)}
 .err{margin-top:14px;border-radius:14px;background:var(--danger-wash);color:#a4372b;padding:10px 14px;font-size:12.5px;display:none}
 .err.on{display:block}
 .auth-foot{margin-top:18px;font-size:12.5px;color:var(--ink-3);text-align:center}
@@ -492,7 +493,7 @@ function viewLogin(){
     '<h1>تسجيل الدخول</h1><p class="lead">ادخل بحسابك التجريبي أو بالحساب اللي أنشأته.</p>' +
     '<div class="field"><label for="email">الإيميل</label><input class="input" id="email" type="email" dir="ltr" placeholder="doctor@cme.demo" autocomplete="email"></div>' +
     '<div class="field"><label for="pass">الباسورد</label><input class="input" id="pass" type="password" dir="ltr" placeholder="Cme2026!" autocomplete="current-password"></div>' +
-    '<div class="hint">حسابات جاهزة:<br>طبيب: <b>doctor@cme.demo</b> / <b>Cme2026!</b><br>صيدلي: <b>pharmacist@cme.demo</b> / <b>Cme2026!</b></div>' +
+    '<div class="hint">حسابات جاهزة للتجربة:<br><b dir="ltr">doctor@cme.demo</b> · <b dir="ltr">Cme2026!</b> <span class="h-role">(طبيب)</span><br><b dir="ltr">pharmacist@cme.demo</b> · <b dir="ltr">Cme2026!</b> <span class="h-role">(صيدلي)</span></div>' +
     '<div class="err" id="err"></div>' +
     '<button class="btn btn-primary btn-block" id="login" style="margin-top:20px">دخول</button>' +
     '<p class="auth-foot">مالكش حساب؟ <a href="#/signup">إنشاء حساب</a></p>'
