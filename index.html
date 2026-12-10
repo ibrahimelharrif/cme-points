@@ -443,18 +443,26 @@ html[dir="rtl"] body{line-height:1.75}
 
 /* ---------- floating 3D icon beside the mockup (desktop) ---------- */
 .hero-badge{
-  position:absolute;left:22px;top:150px;z-index:5;width:76px;height:76px;
+  position:absolute;left:22px;top:150px;z-index:5;width:auto;height:auto;
   display:grid;place-items:center;background:none;border:0;
   animation:heroFloat 7s ease-in-out infinite
 }
-.hero-badge img{display:block;width:76px;height:76px;filter:drop-shadow(0 18px 26px rgba(2,20,20,.5))}
+.brand-card{
+  display:inline-flex;align-items:center;gap:11px;white-space:nowrap;
+  background:#fff;border:1px solid rgba(15, 23, 42,.09);border-radius:26px;
+  padding:17px 23px;box-shadow:var(--sh)
+}
+.brand-card-logo{display:block;width:34px;height:auto;flex:none}
+.brand-card b{font-family:var(--font-ui);font-size:19px;font-weight:700;line-height:1;letter-spacing:-.02em;color:#0F172A}
 @media (max-width:900px){.hero-badge{display:none}}
 @media (max-width:900px){
   .hero-badge{
-    display:grid;left:6px;right:auto;top:-2px;width:62px;height:62px;
+    display:grid;left:0;right:auto;top:-6px;width:auto;height:auto;
     animation:heroFloat 8s ease-in-out infinite
   }
-  .hero-badge img{width:62px;height:62px;filter:drop-shadow(0 12px 20px rgba(2,20,20,.42))}
+  .brand-card{gap:9px;padding:13px 17px}
+  .brand-card-logo{width:27px}
+  .brand-card b{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.hero-badge{animation:none}}
 </style>
@@ -575,6 +583,7 @@ store.seed();
 
 const ROLES = { doctor:{ label:'طبيب', sub:'بشري أو أسنان' }, pharmacist:{ label:'صيدلي', sub:'صيدلة إكلينيكية أو عامة' } };
 const $ = (s) => document.querySelector(s);
+const BRAND_SRC = (document.querySelector('.brand-logo') || {}).src || '';
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- small icons ---------- */
@@ -612,7 +621,7 @@ function viewLanding(){
         '</div></div>' +
         '<div class="hero-pill" data-depth="34"><div class="float-in">'+ic('done',11)+'معتمد من المجلس</div></div>' +
       '</div>' +
-      '<div class="hero-badge" data-depth="26"><img class="ico3d" alt="" src="data:image/webp;base64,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"></div>' +
+      '<div class="hero-badge" data-depth="26"><div class="brand-card"><img class="brand-card-logo" alt="" src="' + BRAND_SRC + '"><b>DrPoints</b></div></div>' +
     '</div>' +
   '</div></div></section>' +
 
@@ -1175,4 +1184,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-                                                  </html>
+  </html>
