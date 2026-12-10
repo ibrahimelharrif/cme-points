@@ -820,24 +820,26 @@ function reveal(){
 
 /* ---------- hero mockup: large + blurred behind the buttons, settles on scroll ---------- */
 (function(){
-  var art = document.querySelector('.hero-ill');
-  if (!art) return;
   var root = document.documentElement;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     root.style.setProperty('--hp', '1'); return;
   }
-  var raf = null, tx = 0, ty = 0, last = -1;
+  var art = null, raf = null, tx = 0, ty = 0, last = -1, tries = 0;
   function frame(){
     raf = null;
+    art = document.querySelector('.hero-ill');
+    if (!art){ if (tries++ < 180) raf = requestAnimationFrame(frame); return; }
     var p = Math.max(0, Math.min(1, (window.pageYOffset || root.scrollTop || 0) / 340));
-    var btn = document.querySelector('.hero-cta .btn-primary') || document.querySelector('.hero-cta .btn');
-    if (btn && Math.abs(p - last) > 0.004){
-      var ar = art.getBoundingClientRect(), br = btn.getBoundingClientRect();
-      var ax = ar.left + ar.width / 2 - tx, ay = ar.top + ar.height / 2 - ty;
-      var dx = (br.left + br.width / 2) - ax, dy = (br.top + br.height / 2) - ay;
-      tx = dx * (1 - p); ty = dy * (1 - p);
-      root.style.setProperty('--hx', tx.toFixed(1) + 'px');
-      root.style.setProperty('--hy', ty.toFixed(1) + 'px');
+    if (Math.abs(p - last) > 0.004){
+      var btn = document.querySelector('.hero-cta .btn-primary') || document.querySelector('.hero-cta .btn');
+      if (btn){
+        var ar = art.getBoundingClientRect(), br = btn.getBoundingClientRect();
+        var ax = ar.left + ar.width / 2 - tx, ay = ar.top + ar.height / 2 - ty;
+        tx = ((br.left + br.width / 2) - ax) * (1 - p);
+        ty = ((br.top + br.height / 2) - ay) * (1 - p);
+        root.style.setProperty('--hx', tx.toFixed(1) + 'px');
+        root.style.setProperty('--hy', ty.toFixed(1) + 'px');
+      }
       last = p;
     }
     root.style.setProperty('--hp', p.toFixed(3));
@@ -846,6 +848,7 @@ function reveal(){
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', function(){ last = -1; onScroll(); });
   window.addEventListener('load', function(){ last = -1; onScroll(); });
+  window.addEventListener('hashchange', function(){ last = -1; onScroll(); });
   frame();
 })();
 
@@ -1082,4 +1085,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-  </html>
+                                                  </html>
