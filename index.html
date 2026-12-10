@@ -710,13 +710,18 @@ function reveal(){
 
 /* ---------- hero illustration: scroll-linked depth ---------- */
 (function(){
-  var art = document.querySelector('.hero-ill');
-  if (!art || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var layers = [].slice.call(art.querySelectorAll('[data-depth]'));
-  if (!layers.length) return;
-  var raf = null;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var art = null, layers = null, raf = null;
+  function resolve(){
+    if (!art || !document.body.contains(art)) {
+      art = document.querySelector('.hero-ill');
+      layers = art ? [].slice.call(art.querySelectorAll('[data-depth]')) : null;
+    }
+    return !!(art && layers && layers.length);
+  }
   function apply(){
     raf = null;
+    if (!resolve()) return;
     var r = art.getBoundingClientRect(), vh = window.innerHeight || 800;
     var p = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2)));
     for (var i = 0; i < layers.length; i++) {
@@ -727,7 +732,10 @@ function reveal(){
   function onScroll(){ if (raf === null) raf = requestAnimationFrame(apply); }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', onScroll);
-  apply();
+  window.addEventListener('hashchange', onScroll);
+  // the hero is rendered by the router, so retry until it exists
+  var tries = 0;
+  (function tick(){ onScroll(); if (++tries < 30 && !resolve()) requestAnimationFrame(tick); })();
 })();
 
 /* ---------- Arabic / English switch ---------- */
@@ -841,4 +849,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-  </html>
+</html>
