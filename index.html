@@ -805,7 +805,10 @@ function reveal(){
     burger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
     closeTimer = setTimeout(function(){ panel.hidden = true; }, 240);
-    if (returnFocus !== false && lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+    if (returnFocus !== false) {
+      var target = (lastFocus && lastFocus !== document.body && lastFocus.focus) ? lastFocus : burger;
+      target.focus({preventScroll:true});
+    }
   }
   burger.addEventListener('click', function(){
     burger.getAttribute('aria-expanded') === 'true' ? close() : open();
