@@ -340,6 +340,30 @@ html[dir="rtl"] h1,html[dir="rtl"] .hero h1{line-height:1.28}
 html[dir="rtl"] h2,html[dir="rtl"] .sec{line-height:1.34}
 html[dir="rtl"] body{line-height:1.75}
 
+
+/* mobile menu */
+.nav-burger{display:none;width:40px;height:38px;border:0;border-radius:12px;background:rgba(15,23,42,.06);
+  padding:0;place-items:center;gap:4px;cursor:pointer;color:#0F172A}
+.nav-burger span{display:block;width:17px;height:2px;border-radius:2px;background:currentColor;
+  transition:transform .28s var(--ease),opacity .2s var(--ease)}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{position:fixed;z-index:60;inset-inline:14px;top:76px;background:#fff;border-radius:24px;padding:14px;
+  box-shadow:0 30px 70px -30px rgba(2,20,20,.45),0 0 0 1px rgba(15,23,42,.08);
+  display:grid;gap:2px;opacity:0;transform:translateY(-10px) scale(.99);pointer-events:none;
+  transition:opacity .26s var(--ease),transform .26s var(--ease)}
+.mnav[hidden]{display:none}
+.mnav.open{opacity:1;transform:none;pointer-events:auto}
+.mnav a{padding:13px 12px;border-radius:14px;font-size:15px;font-weight:500;color:#0F172A}
+.mnav a:hover,.mnav a:focus-visible{background:#F1F6F7}
+.mnav-cta{display:grid;gap:8px;margin-top:8px;padding-top:10px;border-top:1px solid rgba(15,23,42,.08)}
+.mnav-cta .btn{background:#0B5F58;color:#fff;box-shadow:none;min-height:46px}
+.mnav-cta .btn:hover{background:#0A544D}
+@media (max-width:900px){
+  .nav-burger{display:grid}
+  .nav-actions .btn-light{display:none}
+}
 </style>
 </head>
 <body>
@@ -358,10 +382,24 @@ html[dir="rtl"] body{line-height:1.75}
       </div>
       <div class="nav-actions">
         <button class="btn btn-lang" id="langBtn" type="button" aria-label="اللغة">EN</button>
+        <button class="nav-burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav">
+          <span></span><span></span><span></span>
+        </button>
         <a class="btn btn-light" href="#/login">تسجيل الدخول</a>
         <a class="btn btn-light" href="#/signup">إنشاء حساب</a>
       </div>
     </nav>
+    <div class="mnav" id="mnav" hidden>
+      <a href="./">الرئيسية</a>
+      <a href="#numbers">الأرقام</a>
+      <a href="#features">المزايا</a>
+      <a href="#how">إزاي بيشتغل</a>
+      <a href="#specs">التخصصات</a>
+      <div class="mnav-cta">
+        <a class="btn btn-light" href="#/login">تسجيل الدخول</a>
+        <a class="btn btn-light" href="#/signup">إنشاء حساب</a>
+      </div>
+    </div>
   </div>
   <main id="root"></main>
   <footer>
@@ -736,6 +774,51 @@ function reveal(){
   // the hero is rendered by the router, so retry until it exists
   var tries = 0;
   (function tick(){ onScroll(); if (++tries < 30 && !resolve()) requestAnimationFrame(tick); })();
+})();
+
+/* ---------- mobile menu ---------- */
+(function(){
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('mnav');
+  if (!burger || !panel) return;
+  var lastFocus = null, closeTimer = null;
+  function place(){
+    var nav = document.querySelector('.nav');
+    if (nav) panel.style.top = Math.round(nav.getBoundingClientRect().bottom + 10) + 'px';
+  }
+  function open(){
+    clearTimeout(closeTimer);
+    lastFocus = document.activeElement;
+    panel.hidden = false;
+    requestAnimationFrame(function(){ panel.classList.add('open'); });
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    place();
+    var first = panel.querySelector('a');
+    if (first) first.focus({preventScroll:true});
+  }
+  function close(returnFocus){
+    panel.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    closeTimer = setTimeout(function(){ panel.hidden = true; }, 240);
+    if (returnFocus !== false && lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  burger.addEventListener('click', function(){
+    burger.getAttribute('aria-expanded') === 'true' ? close() : open();
+  });
+  panel.addEventListener('click', function(e){ if (e.target.closest('a')) close(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') close();
+  });
+  window.addEventListener('resize', function(){
+    place();
+    if (window.innerWidth > 900 && burger.getAttribute('aria-expanded') === 'true') close(false);
+  });
+  window.addEventListener('scroll', function(){
+    if (burger.getAttribute('aria-expanded') === 'true') close(false);
+  }, {passive:true});
+  place();
 })();
 
 /* ---------- Arabic / English switch ---------- */
