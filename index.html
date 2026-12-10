@@ -158,7 +158,7 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
 .mock-split span{display:block;font-size:9.5px;line-height:1.35;color:#45607A}
 
 /* ---------- hero phone mockup ---------- */
-.hero-ill{position:relative;max-width:400px;margin-inline:auto}
+.hero-ill{position:relative;max-width:460px;margin-inline:auto}
 .phone{
   position:relative;width:288px;margin-inline:auto;border-radius:46px;padding:9px;
   background:linear-gradient(155deg,#3A434F 0%,#141B25 36%,#0A0F16 64%,#2C343F 100%);
@@ -195,7 +195,7 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
 .p-tabs{display:flex;align-items:center;justify-content:space-around;margin-top:9px;background:#fff;border-radius:99px;padding:6px 8px;box-shadow:0 6px 14px -8px rgba(15,23,42,.45)}
 .p-tabs .ic{width:15px;height:15px;color:#8A9AA8}
 .p-tabs .ic:first-child{color:#0B5F58}
-.hero-art .hero-float{position:absolute;left:-58px;bottom:74px;width:158px;z-index:3}
+.hero-art .hero-float{position:absolute;left:-46px;bottom:-24px;width:150px;z-index:3}
 .hero-art .hero-float .mock{width:100%;margin:0;padding:7px;border-radius:22px;background:rgba(255,255,255,.26);
   border:1px solid rgba(255,255,255,.44);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
   box-shadow:0 26px 46px -30px rgba(2,20,20,.9)}
@@ -204,7 +204,7 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
 .hero-float .f-k .ic{width:11px;height:11px;color:#0B5F58}
 .hero-float .f-t{font-family:var(--font-ui);font-size:10px;font-weight:700;color:#0F172A;margin-top:3px;line-height:1.35}
 .hero-float .f-s{font-size:8px;color:#45607A;margin-top:2px}
-.hero-pill{position:absolute;right:-30px;top:64px;z-index:3;display:inline-flex;align-items:center;gap:5px;
+.hero-pill{position:absolute;right:-8px;top:70px;z-index:3;display:inline-flex;align-items:center;gap:5px;
   background:rgba(6,44,46,.6);border:1px solid rgba(153,246,228,.3);color:#fff;border-radius:99px;padding:6px 10px;
   font-size:9px;font-weight:600;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .hero-pill .ic{width:12px;height:12px;color:#99F6E4}
@@ -214,8 +214,8 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
 @media (prefers-reduced-motion:reduce){.hero-float .float-in,.hero-pill .float-in{animation:none}}
 @media (max-width:900px){
   .hero-ill{max-width:340px}
-  .hero-art .hero-float{left:-34px;bottom:60px;width:140px}
-  .hero-pill{right:-14px;top:56px}
+  .hero-art .hero-float{display:none}
+  .hero-pill{right:-6px;top:56px}
 }
 
 /* ---------- sections ---------- */
@@ -597,7 +597,6 @@ function viewLanding(){
             '<li>'+ic('tooth',11)+'<span>ورشة الأسنان</span><em>+3</em></li>' +
             '<li>'+ic('pharmacy',11)+'<span>دورة الصيدلة</span><em>+2</em></li>' +
           '</ul>' +
-          '<div class="p-tabs">'+ic('calc',13)+ic('record',13)+ic('badge',13)+ic('bell',13)+'</div>' +
         '</div></div>' +
         '<div class="hero-float" data-depth="-26"><div class="float-in"><div class="mock"><div class="mock-in">' +
           '<div class="f-k">'+ic('badge',10)+'الشهادة الأخيرة</div>' +
