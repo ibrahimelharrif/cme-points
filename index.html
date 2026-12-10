@@ -311,8 +311,9 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   .tabbar{
     display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);justify-items:center;position:fixed;
     inset-inline:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;
-    background:#1a1e35;border-radius:26px;padding:8px;
-    box-shadow:0 16px 34px rgba(12,16,40,.26),inset 0 1px 0 rgba(255,255,255,.07)
+    background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border:1px solid var(--line);
+    border-radius:26px;padding:8px;
+    box-shadow:0 12px 28px rgba(20,26,46,.10),0 1px 2px rgba(20,26,46,.05)
   }
   body::after{
     content:'';position:fixed;inset-inline:0;bottom:0;height:122px;z-index:39;pointer-events:none;
@@ -320,15 +321,18 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   }
   .tab{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;
-    width:100%;border:0;background:none;border-radius:18px;font-size:10px;color:rgba(255,255,255,.62);cursor:pointer;padding:6px 2px;
+    width:100%;border:0;background:none;border-radius:18px;font-size:10px;color:var(--ink-3);cursor:pointer;padding:6px 2px;
     position:relative;transition:background .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)
   }
-  .tab:hover{background:rgba(255,255,255,.09);color:#fff}
+  .tab:hover{background:#eff1fa;color:var(--ink-2)}
   .tab:active{transform:scale(.96)}
   .tab .ico{transition:background .18s var(--ease),color .18s var(--ease);border-radius:11px;padding:5px;width:30px;height:30px;color:inherit}
-  .tab[aria-current="page"]{color:#fff;font-weight:600}
-  .tab[aria-current="page"]:hover{background:rgba(255,255,255,.09);color:#fff}
-  .tab[aria-current="page"] .ico{background:#b8b3f5;color:#20223a;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+  .tab[aria-current="page"]{
+    background:linear-gradient(158deg,var(--brand-2),var(--brand));color:#fff;font-weight:600;
+    box-shadow:0 8px 18px rgba(30,42,90,.22)
+  }
+  .tab[aria-current="page"]:hover{background:linear-gradient(158deg,var(--brand-2),var(--brand));color:#fff}
+  .tab[aria-current="page"] .ico{color:#fff}
   .toasts{bottom:104px;inset-inline:24px;transform:none;align-items:center}
 }
 
