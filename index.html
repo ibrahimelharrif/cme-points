@@ -314,6 +314,11 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
     background:#1a1e35;border-radius:26px;padding:8px;
     box-shadow:0 16px 34px rgba(12,16,40,.26),inset 0 1px 0 rgba(255,255,255,.07)
   }
+  .tabbar::before{
+    content:'';position:absolute;z-index:-1;pointer-events:none;
+    inset-inline:-14px;bottom:-12px;height:calc(100% + 30px);border-radius:0;
+    background:linear-gradient(to top,var(--page) 0 58%,rgba(236,239,250,0))
+  }
   .tab{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;
     width:100%;border:0;background:none;border-radius:18px;font-size:10px;color:rgba(255,255,255,.62);cursor:pointer;padding:6px 2px;
