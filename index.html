@@ -53,7 +53,8 @@ button{font:inherit;color:inherit}
   background:linear-gradient(158deg,var(--deep-a),var(--deep-b))}
 .brand b{font-family:var(--font-ui);font-size:18px;font-weight:700;line-height:1;letter-spacing:-.02em;color:#0F172A}
 .brand span{display:block;font-size:10.5px;color:#4f6a69;margin-top:2px}
-.nav-links{display:flex;align-items:center;gap:22px;margin-inline-start:22px;font-size:13.5px;color:#3D4C63}
+.nav-links{display:flex;align-items:center;gap:22px;margin-inline-start:22px;font-size:14.5px;color:#3D4C63}
+html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
 .nav-links a{padding:6px 2px;border-radius:8px;transition:color .2s var(--ease)}
 .nav-links a:hover{color:var(--brand)}
 .nav-actions{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
@@ -532,7 +533,7 @@ function viewSignup(){
   }
   const email = (store.pending() || {}).email || '';
   return authShell(
-    '<h1>كود التحقق</h1><p class="lead">بعتناه على <span dir="ltr">'+esc(email)+'</span>. النسخة التجريبية مالهاش سيرفر إيميل، فالكود ظاهر تحت.</p>' + dots +
+    '<h1>كود التحقق</h1><p class="lead">'+ (email ? 'بعتناه على <span dir="ltr">'+esc(email)+'</span>. ' : 'بعتناه على الإيميل اللي كتبته. ') +'النسخة التجريبية مالهاش سيرفر إيميل، فالكود ظاهر تحت.</p>' + dots +
     '<div class="field"><label for="code">الكود</label><input class="input code-input" id="code" inputmode="numeric" maxlength="6" placeholder="______" autocomplete="one-time-code"></div>' +
     '<div class="hint">كود النسخة التجريبية: <b>'+DEMO_CODE+'</b></div>' +
     '<div class="err" id="err"></div>' +
@@ -667,7 +668,7 @@ function reveal(){
 /* ---------- Arabic / English switch ---------- */
 var EN = {
 "DrPoints":"DrPoints","التعليم الطبي المستمر":"Continuing Medical Education",
-"المزايا":"Features","إزاي بيشتغل":"How it works","التخصصات":"Specialties",
+"المزايا":"Features","بعتناه على الإيميل اللي كتبته.":"We sent it to the email you entered.","النسخة التجريبية مالهاش سيرفر إيميل، فالكود ظاهر تحت.":"This demo has no mail server, so the code is shown below.","إزاي بيشتغل":"How it works","التخصصات":"Specialties",
 "تسجيل الدخول":"Log in","إنشاء حساب":"Sign up","دخول":"Log in","خروج":"Log out",
 "متابعة نقاط التعليم الطبي المستمر":"Track your CME points",
 "نقاطك كلها في مكان واحد":"All your points in one place",
@@ -765,4 +766,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-</html>
+           </html>
