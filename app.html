@@ -1015,7 +1015,7 @@ document.addEventListener('click', (e) => {
 });
 var lb=document.getElementById('langBtn'); if(lb) lb.addEventListener('click', toggleLang);
 /* ---------- Arabic / English switch ---------- */
-const EN = {
+var EN = {
 "DrPoints":"DrPoints","التعليم الطبي المستمر":"Continuing Medical Education",
 "المزايا":"Features","إزاي بيشتغل":"How it works","التخصصات":"Specialties",
 "تسجيل الدخول":"Log in","إنشاء حساب":"Sign up","دخول":"Log in","خروج":"Log out",
@@ -1069,8 +1069,8 @@ const EN = {
 "إجمالي":"Total","توزيع نقاطك حسب النوع":"Your points by category","هل استوفيت شرط المجلس؟":"Did you meet the board's condition?",
 "أقرب نشاط":"Next activity","احسبها":"Work it out","شهادات بانتظار المراجعة":"certificates under review"
 };
-let LANG = localStorage.getItem('cme.lang') || 'ar';
-const AR_STORE = new WeakMap();
+var LANG = localStorage.getItem('cme.lang') || 'ar';
+var AR_STORE = new WeakMap();
 function translateNode(n){
   if(!AR_STORE.has(n)) AR_STORE.set(n, n.nodeValue);
   const original = AR_STORE.get(n), key = original.trim();
