@@ -509,29 +509,16 @@ html[dir="rtl"] body{line-height:1.75}
   .top-actions{gap:4px}
 }
 
-/* ---------- editorial: open layout, hairline rules, no card boxes ---------- */
-.card,.panel,.status-card{
-  background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:20px 0 8px
-}
-.card:hover{box-shadow:none;transform:none}
-.tiles{gap:0}
-.tile{
-  background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:16px 16px 8px
-}
-.tile:hover{transform:none;box-shadow:none}
-.tile.lav,.tile.sky,.tile.mint{background:none;color:var(--ink)}
-.tile.mint b{color:var(--deep-b)}
-.tile.mint span{color:var(--ink-2)}
-.tile.mint .t-ico,.tile .t-ico{background:none;color:var(--deep-b)}
-.status-card.warn,.status-card.ok{background:none;border-top:2px solid var(--brand-2)}
-.status-card.warn{border-top-color:#e8b45c}
-@media(max-width:760px){.card,.panel,.status-card{padding:16px 0 6px}.tile{padding:14px 10px 6px}}
-.hero{border-radius:0;padding:22px 0 18px;background:none;border:0;border-top:1px solid rgba(255,255,255,.22);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-@media(max-width:760px){.hero{padding:16px 0 14px;border-radius:0}}
-
-
 /* ---------- 3D icon holders are circles ---------- */
 .tile .t-ico,.tile .t-ico img{border-radius:50%}
+@media(max-width:760px){
+  .tiles{
+    display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;-ms-overflow-style:none
+  }
+  .tiles::-webkit-scrollbar{display:none}
+  .tile{flex:1 1 0;min-width:96px;scroll-snap-align:center}
+}
 </style>
 </head>
 <body>
