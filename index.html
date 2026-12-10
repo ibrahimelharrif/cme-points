@@ -622,7 +622,7 @@ function reveal(){
 }
 
 /* ---------- Arabic / English switch ---------- */
-const EN = {
+var EN = {
 "DrPoints":"DrPoints","التعليم الطبي المستمر":"Continuing Medical Education",
 "المزايا":"Features","إزاي بيشتغل":"How it works","التخصصات":"Specialties",
 "تسجيل الدخول":"Log in","إنشاء حساب":"Sign up","دخول":"Log in","خروج":"Log out",
@@ -676,8 +676,8 @@ const EN = {
 "إجمالي":"Total","توزيع نقاطك حسب النوع":"Your points by category","هل استوفيت شرط المجلس؟":"Did you meet the board's condition?",
 "أقرب نشاط":"Next activity","احسبها":"Work it out","شهادات بانتظار المراجعة":"certificates under review"
 };
-let LANG = localStorage.getItem('cme.lang') || 'ar';
-const AR_STORE = new WeakMap();
+var LANG = localStorage.getItem('cme.lang') || 'ar';
+var AR_STORE = new WeakMap();
 function translateNode(n){
   if(!AR_STORE.has(n)) AR_STORE.set(n, n.nodeValue);
   const original = AR_STORE.get(n), key = original.trim();
@@ -714,7 +714,7 @@ function toggleLang(){
   LANG = LANG === 'en' ? 'ar' : 'en';
   localStorage.setItem('cme.lang', LANG);
   applyLang();
-document.getElementById('langBtn').addEventListener('click', toggleLang);
+var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click', toggleLang);
 window.addEventListener('hashchange', route);
 route();
 
