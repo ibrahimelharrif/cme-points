@@ -1144,11 +1144,97 @@ var LANG = localStorage.getItem('cme.lang') || 'ar';
 var AR_STORE = new WeakMap();
 
 var MONTHS_EN = {'يناير':'January','فبراير':'February','مارس':'March','أبريل':'April','إبريل':'April','مايو':'May','يونيو':'June','يوليو':'July','أغسطس':'August','سبتمبر':'September','أكتوبر':'October','نوفمبر':'November','ديسمبر':'December'};
+var DAYS_EN = {'الأحد':'Sunday','الاثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','السبت':'Saturday'};
+var DATA_EN = {
+  '250 نقطة في 5 سنين، ونشاط في 3 سنين على الأقل':'250 points across 5 years, with activity in at least 3 years',
+  '200 نقطة في 5 أعوام، ونشاط في 3 أعوام على الأقل':'200 points across 5 years, with activity in at least 3 years',
+  'صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط منشور':'The board page for this specialty is empty - no points table published',
+  'مؤتمر متخصص، حضور فعلي أو افتراضي':'Specialty conference, in person or online',
+  'مؤتمر الجمعية المصرية للقلب':'Egyptian Society of Cardiology conference',
+  'الجمعية المصرية للقلب':'Egyptian Society of Cardiology',
+  'ورشة عمل محلية: أساسيات السونار':'Local workshop: ultrasound basics',
+  'مستشفى طنطا الجامعي':'Tanta University Hospital',
+  'مؤتمر السكر والغدد الصماء':'Diabetes and endocrinology conference',
+  'الجمعية العربية للسكر':'Arab Society for Diabetes',
+  'دورة تدريبية أونلاين':'Online training course',
+  'منصة تدريب خاصة':'Private training platform',
+  'النشاط مش معتمد مسبقًا من المجلس':'Activity not pre-approved by the board',
+  'ورشة جراحة الجلد الجزئي':'Partial skin surgery workshop',
+  'ندوة الصدفية: ما بعد البيولوجي':'Psoriasis seminar: beyond biologics',
+  'مؤتمر أمراض الجلد السنوي':'Annual dermatology conference',
+  'ورشة التحمل بالليزر':'Laser resurfacing workshop',
+  'ملخص الأكاديمية الأمريكية للأمراض الجلدية':'AAD summary',
+  'ماجستير أو دكتوراه أو بورد أو زمالة':"Master's, doctorate, board or fellowship",
+  'دكتوراه أو ماجستير في التخصص':"Doctorate or master's in the specialty",
+  'قراءة دليل إرشادي من موقع المجلس':'Reading a board guideline',
+  'المشاركة في امتحان مهني معتمد':'Sitting an accredited professional exam',
+  'دورة تدريبية أو ورشة عمل':'Training course or workshop',
+  'نشر بحث في مجلة دولية':'Paper in an international journal',
+  'المدرب في دورة أو ورشة':'Trainer in a course or workshop',
+  'التقويم الذاتي والجودة والاعتماد':'Self-assessment, quality and accreditation',
+  'قراءة عدد دورية طبية':'Reading a journal issue',
+  'قراءة كتاب طبي':'Reading a medical book',
+  'المتحدث في جلسة':'Speaking in a session',
+  'مؤتمر محلي غير متخصص':'Local general conference',
+  'مؤتمر محلي متخصص':'Local specialty conference',
+  'ورشة عمل دولية':'International workshop',
+  'ورشة عمل محلية':'Local workshop',
+  'محاضرة أو ندوة':'Lecture or seminar',
+  'التقويم المعرفي':'Cognitive assessment',
+  'مؤتمر دولي':'International conference',
+  'نشر دولي':'International publication',
+  'نشر محلي':'Local publication',
+  'العلاج الطبيعي':'Physiotherapy',
+  'الطب البشري':'Medicine',
+  'علاج طبيعي':'Physiotherapy',
+  'طب بشري':'Medicine',
+  'صيدلة':'Pharmacy',
+  'أقصى 30 نقطة للمؤتمر الواحد':'Max 30 points per conference',
+  'أقصى 20 نقطة للمؤتمر الواحد':'Max 20 points per conference',
+  'أقصى 15 نقطة للمؤتمر الواحد':'Max 15 points per conference',
+  'أقصى 20 نقطة للمؤتمر':'Max 20 points per conference',
+  'أقصى 20 نقطة للورشة':'Max 20 points per workshop',
+  'أقصى 15 نقطة للورشة':'Max 15 points per workshop',
+  'أقصى 20 نقطة للدورة':'Max 20 points per course',
+  'أقصى 40 نقطة إضافية':'Max 40 extra points',
+  'أقصى 10 نقاط إضافية':'Max 10 extra points',
+  'الصفحة مش بتذكر سقف':'The page states no cap',
+  'بتتحسب إلكترونيًا':'Counted automatically',
+  'أقصى 30 في العام':'Max 30 per year',
+  'أقصى 10 نقاط':'Max 10 points',
+  'أقصى 3 أعوام':'Max 3 years',
+  'لكل سنة دراسية':'Per academic year',
+  'لكل دليل':'Per guideline',
+  'لكل عدد':'Per issue',
+  'لكل بحث':'Per paper',
+  '2 نقطة لكل ساعة حضور':'2 points per attendance hour',
+  'ضعف نقاط الساعة الفعلية':'Double the actual hour points',
+  'ضعف نقاط الجلسة':'Double the session points',
+  '50 نقطة في السنة الدراسية':'50 points per academic year',
+  '50 نقطة للعام الدراسي':'50 points per academic year',
+  'نصف نقطة لكل ساعة':'Half a point per hour',
+  '1 نقطة لكل ساعة':'1 point per hour',
+  '2 نقطة لكل ساعة':'2 points per hour',
+  '10 نقاط لكل امتحان':'10 points per exam',
+  '8 نقاط':'8 points',
+  '25 نقطة':'25 points',
+  '10 نقاط':'10 points',
+  '30 نقطة':'30 points',
+  '2 نقطة':'2 points',
+  '1 نقطة':'1 point',
+  'الإسكندرية':'Alexandria',
+  'القاهرة':'Cairo',
+  'طنطا':'Tanta'
+};
+var DATA_KEYS = Object.keys(DATA_EN).sort(function(a,b){ return b.length - a.length; });
 function enAuto(s){
   var out = s;
-  for (var ar in MONTHS_EN) out = out.split(ar).join(MONTHS_EN[ar]);
   out = out.replace(/لسه\. باقي (\d+) نقطة قبل 31 ديسمبر، والمجلس بيطلب نشاط في 3 سنين على الأقل من الخمس — إنت عندك نشاط في 4 سنين\./,
     'Not yet. You have $1 points left before 31 December, and the board requires activity in at least 3 of the 5 years - you have activity in 4.');
+  out = out.replace(/لسه\. باقي (\d+) نقطة قبل 31 ديسمبر/,'You have $1 points left before 31 December');
+  for (var i=0;i<DATA_KEYS.length;i++) out = out.split(DATA_KEYS[i]).join(DATA_EN[DATA_KEYS[i]]);
+  for (var ar in DAYS_EN) out = out.split(ar).join(DAYS_EN[ar]);
+  for (var m in MONTHS_EN) out = out.split(m).join(MONTHS_EN[m]);
   out = out.split('تعليم جماعي').join('Group learning').split('تعلم ذاتي').join('Self-learning').split('تقويم').join('Assessment');
   out = out.split('نقاط ثابتة').join('fixed points').split('ساعات').join('hours').split('ساعة').join('hour');
   out = out.split('مقالات').join('articles').split('نقطة').join('points').split('النهارده').join('Today');
