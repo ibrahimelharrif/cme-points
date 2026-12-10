@@ -427,6 +427,9 @@ html[dir="rtl"] body{line-height:1.75}
   .nav-actions .btn-light{display:none}
 }
 
+/* ---------- marquee stays an open band: rules above and below, no fill, no radius ---------- */
+.marquee{background:none;border-radius:0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);margin-inline:calc(50% - 50vw);padding-inline:0}
+
 /* ---------- 3D icon holders are circles; every card group swipes on phones ---------- */
 .f-ico,.s-ico,.ico3d{border-radius:50%}
 @media(max-width:760px){
