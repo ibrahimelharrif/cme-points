@@ -443,18 +443,20 @@ html[dir="rtl"] body{line-height:1.75}
 
 /* ---------- floating 3D icon beside the mockup (desktop) ---------- */
 .hero-badge{
-  position:absolute;left:22px;top:150px;z-index:5;width:76px;height:76px;
-  display:grid;place-items:center;background:none;border:0;
+  position:absolute;left:22px;top:150px;z-index:5;width:104px;height:104px;padding:14px;
+  display:grid;place-items:center;background:#fff;border:1px solid rgba(15,23,42,.09);
+  border-radius:26px;box-shadow:var(--sh);
   animation:heroFloat 7s ease-in-out infinite
 }
-.hero-badge img{display:block;width:76px;height:76px;filter:drop-shadow(0 18px 26px rgba(2,20,20,.5))}
+.hero-badge img{display:block;width:76px;height:76px;filter:none}
 @media (max-width:900px){.hero-badge{display:none}}
 @media (max-width:900px){
   .hero-badge{
-    display:grid;left:6px;right:auto;top:-2px;width:62px;height:62px;
+    display:grid;left:8px;right:auto;top:-8px;width:88px;height:88px;padding:12px;
+    border-radius:24px;
     animation:heroFloat 8s ease-in-out infinite
   }
-  .hero-badge img{width:62px;height:62px;filter:drop-shadow(0 12px 20px rgba(2,20,20,.42))}
+  .hero-badge img{width:62px;height:62px;filter:none}
 }
 @media (prefers-reduced-motion:reduce){.hero-badge{animation:none}}
 </style>
@@ -1175,4 +1177,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-       </html>
+  </html>
