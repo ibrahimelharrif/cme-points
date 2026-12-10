@@ -76,9 +76,11 @@ svg{display:block}
 .nav-item[aria-current="page"]{background:#fff;color:#0B5F58;font-weight:600;box-shadow:0 8px 18px rgba(8,12,36,.22)}
 .nav-item[aria-current="page"]:hover{background:#fff;color:#0B5F58}
 .nav-item .ico{flex:none;opacity:.9}
+.ico-wrap{position:relative;display:inline-grid;place-items:center;flex:none}
 .nav-badge{
-  margin-inline-start:auto;background:var(--coral);color:#fff;font-size:11px;font-weight:600;
-  min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 6px
+  position:absolute;top:-7px;inset-inline-start:-9px;background:var(--coral);color:#fff;
+  font-size:10px;font-weight:700;line-height:1;min-width:16px;height:16px;border-radius:99px;
+  display:grid;place-items:center;padding:0 4px;box-shadow:0 0 0 2px rgba(11,58,58,.55);pointer-events:none
 }
 .side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 4px;border-top:1px solid rgba(255,255,255,.12)}
 .avatar{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
@@ -671,15 +673,17 @@ function countUp(el, to, dur){
 
 /* ---------------- shell ---------------- */
 function renderNav(){
+  const badge = state.certs.filter(c => c.status === 'review').length;
+  const badgeHtml = badge ? '<span class="nav-badge">' + badge + '</span>' : '';
   const html = NAV.map(n =>
     '<button class="nav-item" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
-      svg(n.icon) + '<span>' + n.label + '</span>' +
-      (n.key === 'certificates' ? '<span class="nav-badge">' + state.certs.filter(c => c.status === 'review').length + '</span>' : '') +
+      '<span class="ico-wrap">' + svg(n.icon) + (n.key === 'alerts' ? badgeHtml : '') + '</span>' +
+      '<span>' + n.label + '</span>' +
     '</button>').join('');
   $('#nav').innerHTML = html;
   $('#tabbar').innerHTML = NAV.map(n =>
     '<button class="tab" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
-      svg(n.icon, 21) + '<span>' + n.label + '</span></button>').join('');
+      '<span class="ico-wrap">' + svg(n.icon, 21) + (n.key === 'alerts' ? badgeHtml : '') + '</span>' + '<span>' + n.label + '</span></button>').join('');
 }
 
 function setView(key, opts){
