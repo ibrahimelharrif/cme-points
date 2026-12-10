@@ -342,13 +342,16 @@ html[dir="rtl"] body{line-height:1.75}
 
 
 /* mobile menu */
-.nav-burger{display:none;width:40px;height:38px;border:0;border-radius:12px;background:rgba(15,23,42,.06);
-  padding:0;place-items:center;gap:4px;cursor:pointer;color:#0F172A}
-.nav-burger span{display:block;width:17px;height:2px;border-radius:2px;background:currentColor;
-  transition:transform .28s var(--ease),opacity .2s var(--ease)}
-.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-burger{display:none;position:relative;width:40px;height:38px;border:0;border-radius:12px;
+  background:rgba(15,23,42,.06);padding:0;cursor:pointer;color:#0F172A}
+.nav-burger span{position:absolute;left:11px;width:18px;height:2px;border-radius:2px;background:currentColor;
+  transition:top .26s var(--ease),transform .26s var(--ease),opacity .18s var(--ease)}
+.nav-burger span:nth-child(1){top:13px}
+.nav-burger span:nth-child(2){top:18px}
+.nav-burger span:nth-child(3){top:23px}
+.nav-burger[aria-expanded="true"] span:nth-child(1){top:18px;transform:rotate(45deg)}
 .nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(3){top:18px;transform:rotate(-45deg)}
 .mnav{position:fixed;z-index:60;inset-inline:14px;top:76px;background:#fff;border-radius:24px;padding:14px;
   box-shadow:0 30px 70px -30px rgba(2,20,20,.45),0 0 0 1px rgba(15,23,42,.08);
   display:grid;gap:2px;opacity:0;transform:translateY(-10px) scale(.99);pointer-events:none;
@@ -361,7 +364,7 @@ html[dir="rtl"] body{line-height:1.75}
 .mnav-cta .btn{background:#0B5F58;color:#fff;box-shadow:none;min-height:46px}
 .mnav-cta .btn:hover{background:#0A544D}
 @media (max-width:900px){
-  .nav-burger{display:grid}
+  .nav-burger{display:block}
   .nav-actions .btn-light{display:none}
 }
 </style>
@@ -810,6 +813,11 @@ function reveal(){
   panel.addEventListener('click', function(e){ if (e.target.closest('a')) close(false); });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') close();
+  });
+  document.addEventListener('mousedown', function(e){
+    if (burger.getAttribute('aria-expanded') !== 'true') return;
+    if (panel.contains(e.target) || burger.contains(e.target)) return;
+    close(false);
   });
   window.addEventListener('resize', function(){
     place();
