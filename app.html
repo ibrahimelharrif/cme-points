@@ -494,6 +494,12 @@ html[dir="rtl"] body{line-height:1.75}
 .ring svg{display:block}
 .ring b{position:absolute;font-family:var(--font-num);font-size:11px;font-weight:600;color:#0F172A;letter-spacing:0}
 @media(max-width:420px){.ring{width:40px;height:40px}.ring b{font-size:10px}}
+
+@media (max-width:430px){
+  .top-title h1{font-size:15px;letter-spacing:0}
+  .ring{display:none}
+  .top-actions{gap:4px}
+}
 </style>
 </head>
 <body>
@@ -1136,11 +1142,24 @@ var EN = {
 };
 var LANG = localStorage.getItem('cme.lang') || 'ar';
 var AR_STORE = new WeakMap();
+
+var MONTHS_EN = {'يناير':'January','فبراير':'February','مارس':'March','أبريل':'April','إبريل':'April','مايو':'May','يونيو':'June','يوليو':'July','أغسطس':'August','سبتمبر':'September','أكتوبر':'October','نوفمبر':'November','ديسمبر':'December'};
+function enAuto(s){
+  var out = s;
+  for (var ar in MONTHS_EN) out = out.split(ar).join(MONTHS_EN[ar]);
+  out = out.replace(/لسه\. باقي (\d+) نقطة قبل 31 ديسمبر، والمجلس بيطلب نشاط في 3 سنين على الأقل من الخمس — إنت عندك نشاط في 4 سنين\./,
+    'Not yet. You have $1 points left before 31 December, and the board requires activity in at least 3 of the 5 years - you have activity in 4.');
+  out = out.split('تعليم جماعي').join('Group learning').split('تعلم ذاتي').join('Self-learning').split('تقويم').join('Assessment');
+  out = out.split('نقاط ثابتة').join('fixed points').split('ساعات').join('hours').split('ساعة').join('hour');
+  out = out.split('مقالات').join('articles').split('نقطة').join('points').split('النهارده').join('Today');
+  return out;
+}
 function translateNode(n){
   if(!AR_STORE.has(n)) AR_STORE.set(n, n.nodeValue);
   const original = AR_STORE.get(n), key = original.trim();
   if(!key) return;
   if(LANG === 'en' && EN[key]) n.nodeValue = original.replace(key, EN[key]);
+  else if(LANG === 'en' && /[\u0600-\u06FF]/.test(original)) n.nodeValue = enAuto(original);
   else n.nodeValue = original;
 }
 function applyLang(){
