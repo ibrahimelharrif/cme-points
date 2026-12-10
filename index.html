@@ -621,9 +621,6 @@ function reveal(){
   });
 }
 
-document.getElementById('langBtn').addEventListener('click', toggleLang);
-window.addEventListener('hashchange', route);
-route();
 /* ---------- Arabic / English switch ---------- */
 const EN = {
 "DrPoints":"DrPoints","التعليم الطبي المستمر":"Continuing Medical Education",
@@ -717,6 +714,10 @@ function toggleLang(){
   LANG = LANG === 'en' ? 'ar' : 'en';
   localStorage.setItem('cme.lang', LANG);
   applyLang();
+document.getElementById('langBtn').addEventListener('click', toggleLang);
+window.addEventListener('hashchange', route);
+route();
+
 }
 applyLang();
 
