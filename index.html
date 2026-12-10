@@ -192,11 +192,10 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
 }
 
 /* ---------- landing mascot ---------- */
-.mascot{position:fixed;left:16px;bottom:16px;z-index:40;width:58px;height:58px;pointer-events:none;
+.mascot{position:fixed;left:6px;bottom:16px;z-index:40;width:58px;height:58px;pointer-events:none;
   filter:drop-shadow(0 14px 22px rgba(2,20,20,.45));transition:opacity .3s var(--ease);will-change:transform}
 .mascot svg{width:100%;height:100%;display:block;overflow:visible}
 .mascot .m-eye{transform-origin:center}
-@media (max-width:520px){.mascot{width:44px;height:44px;left:10px;bottom:10px}}
 @media (prefers-reduced-motion:reduce){.mascot{transition:none}}
 
 /* ---------- sections ---------- */
@@ -871,7 +870,7 @@ function reveal(){
   kick();
 })();
 
-/* ---------- landing mascot: walks along with the scroll ---------- */
+/* ---------- landing mascot: page gutter on desktop, inside the hero on phones ---------- */
 (function(){
   var m = document.getElementById('mascot');
   if (!m) return;
@@ -879,19 +878,56 @@ function reveal(){
   var raf = null;
   function place(){
     raf = null;
+    var hero = document.querySelector('.hero');
+    var wrap = document.querySelector('.wrap');
+    var hash = location.hash.replace(/^#/, '');
+    if ((hash !== '' && hash !== '/') || !hero || !wrap){ m.style.display = 'none'; return; }
     var doc = document.documentElement;
     var max = (doc.scrollHeight - window.innerHeight) || 1;
     var p = Math.max(0, Math.min(1, (window.pageYOffset || doc.scrollTop || 0) / max));
-    var vw = window.innerWidth || 400;
-    var size = m.offsetWidth || 58;
-    var travel = Math.max(0, vw - size - 32);
-    var x = reduce ? 0 : travel * p;
     var bob = reduce ? 0 : Math.sin(p * Math.PI * 6) * 4;
-    m.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + bob.toFixed(1) + 'px,0)';
+    var gutter = Math.max(0, wrap.getBoundingClientRect().left);
+    var size = Math.max(26, Math.min(58, gutter - 12));
+    if (gutter - size >= 10){
+      /* desktop: live in the page gutter and travel up it, so it can never cross a card */
+      m.style.display = '';
+      m.style.opacity = '1';
+      m.style.position = 'fixed';
+      m.style.width = size + 'px';
+      m.style.height = size + 'px';
+      m.style.left = Math.round((gutter - size) / 2) + 'px';
+      m.style.top = 'auto';
+      m.style.bottom = '16px';
+      var room = Math.max(0, window.innerHeight - size - 40);
+      var y = reduce ? 0 : -room * p;
+      m.style.transform = 'translate3d(0,' + (y + bob).toFixed(1) + 'px,0)';
+      return;
+    }
+    /* phones: sit inside the hero beside the badge, fade out as the hero leaves */
+    var badge = hero.querySelector('.badge');
+    var hr = hero.getBoundingClientRect();
+    var br = badge ? badge.getBoundingClientRect() : null;
+    var s = 36;
+    var left = br ? (br.left - s - 10) : 14;
+    var top = br ? (br.top - 4) : (hr.top + 60);
+    left = Math.max(8, left);
+    var fade = Math.max(0, Math.min(1, (hr.top + 300) / 300));
+    if (hr.bottom < 40 || fade <= 0.01){ m.style.display = 'none'; return; }
+    m.style.display = '';
+    m.style.position = 'fixed';
+    m.style.width = s + 'px';
+    m.style.height = s + 'px';
+    m.style.left = Math.round(left) + 'px';
+    m.style.top = Math.round(top) + 'px';
+    m.style.bottom = 'auto';
+    m.style.opacity = fade.toFixed(2);
+    m.style.transform = 'translate3d(0,' + bob.toFixed(1) + 'px,0)';
   }
   function onScroll(){ if (raf === null) raf = requestAnimationFrame(place); }
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', onScroll);
+  window.addEventListener('hashchange', onScroll);
+  window.addEventListener('load', onScroll);
   place();
 })();
 
@@ -1105,4 +1141,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-</html>
+        </html>
