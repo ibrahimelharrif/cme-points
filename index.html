@@ -107,6 +107,818 @@ svg{display:block}
 .card-head .link:hover{text-decoration:underline}
 .muted{color:var(--ink-3)}
 .stack{display:flex;flex-direction:column;gap:14px}
+.split2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.grid{display:grid;gap:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;
+  border-radius:var(--r-ctl);border:1px solid transparent;background:var(--accent);color:#fff;
+  font-size:14px;font-weight:600;cursor:pointer;transition:transform .16s var(--ease),background .18s var(--ease)
+}
+.btn:hover{background:#3149bd}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:#f7f9ff;border-color:#cfd6e8}
+.btn.sm{min-height:36px;padding:0 13px;font-size:12.5px;border-radius:10px}
+.pill{font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--line-2);color:var(--ink-2);white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:24px;background:var(--brand);color:#fff;
+  padding:22px 24px 20px;box-shadow:0 14px 30px rgba(30,42,90,.18)
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;color:rgba(255,255,255,.66)}
+.hero .pill{background:var(--amber);color:#3a2a08}
+.hero-main{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.hero-num{font-size:66px;line-height:1;font-weight:500;letter-spacing:-.03em}
+.hero-unit{font-size:13px;color:rgba(255,255,255,.7)}
+.bar{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px}
+.bar > i{
+  position:absolute;inset-inline-start:0;top:0;height:100%;border-radius:99px;background:var(--aqua);
+  transition:width .7s var(--ease)
+}
+.hero-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.82)}
+.hero-split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.hero-split div{padding:0 14px;border-inline-start:1px solid rgba(255,255,255,.14)}
+.hero-split div:first-child{border:0;padding-inline-start:0}
+.hero-split b{display:block;font-size:21px;font-weight:500;line-height:1.2}
+.hero-split span{font-size:11.5px;color:rgba(255,255,255,.62)}
+
+/* ---------- tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{
+  border:1px solid transparent;border-radius:var(--r-card);padding:15px 16px;display:flex;flex-direction:column;gap:6px;
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease)
+}
+.tile:hover{transform:translateY(-1px);box-shadow:var(--sh-hi)}
+.tile .t-ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.7)}
+.tile b{font-size:24px;font-weight:600;line-height:1.15}
+.tile span{font-size:12.5px;color:var(--ink-2)}
+.tile.lav{background:var(--lav)} .tile.lav b,.tile.lav .t-ico{color:var(--lav-ink)}
+.tile.mint{background:var(--mint)} .tile.mint b,.tile.mint .t-ico{color:var(--mint-ink)}
+.tile.sky{background:var(--sky)} .tile.sky b,.tile.sky .t-ico{color:var(--sky-ink)}
+
+/* ---------- donut ---------- */
+.donut-wrap{display:flex;align-items:center;gap:22px;padding:8px 18px 18px}
+.donut{position:relative;width:150px;height:150px;flex:none}
+.donut svg{transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:16;stroke-linecap:butt;transition:stroke-dasharray .8s var(--ease)}
+.donut-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.donut-mid b{font-size:26px;font-weight:600;line-height:1}
+.donut-mid span{font-size:11px;color:var(--ink-3)}
+.legend{display:flex;flex-direction:column;gap:9px;flex:1;min-width:0}
+.legend li{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-2)}
+.legend i{width:9px;height:9px;border-radius:3px;flex:none}
+.legend b{margin-inline-start:auto;color:var(--ink);font-weight:600}
+.legend em{font-style:normal;font-size:11.5px;color:var(--ink-3);min-width:34px;text-align:end}
+
+/* ---------- status ---------- */
+.status-card{padding:18px;display:flex;flex-direction:column;gap:12px}
+.status-card .s-head{display:flex;align-items:center;gap:10px}
+.status-card .s-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.status-card h2{font-size:15px;font-weight:600}
+.status-card p{font-size:13px;line-height:1.65;color:var(--ink-2)}
+.status-card.warn{background:#fdf7ea;border-color:#f3e3bf}
+.status-card.warn .s-ico{background:#f7e3b8;color:var(--amber-ink)}
+.status-card.ok{background:var(--mint);border-color:#c6ebdf}
+.status-card.ok .s-ico{background:#c9ebdf;color:var(--mint-ink)}
+
+/* ---------- rows / lists ---------- */
+.rows{padding:6px 0 4px}
+.row{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;
+  padding:13px 18px;border-top:1px solid var(--line-2)
+}
+.row:first-child{border-top:0}
+.row .r-date{font-size:12px;color:var(--ink-3);min-width:64px}
+.row .r-main{display:flex;flex-direction:column;gap:1px;min-width:0}
+.row .r-main b{font-size:13.5px;font-weight:600}
+.row .r-main span{font-size:11.5px;color:var(--ink-3)}
+.row .r-pts{font-size:12.5px;font-weight:500;color:var(--mint-ink);background:var(--mint);border-radius:8px;padding:2px 9px;justify-self:start}
+.tag{font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:99px}
+.tag.ok{background:var(--mint);color:var(--mint-ink)}
+.tag.wait{background:#fbf0d8;color:var(--amber-ink)}
+.tag.no{background:var(--danger-wash);color:var(--danger)}
+
+/* next activity */
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:16px 18px 18px}
+.next .n-tag{font-size:11px;font-weight:600;color:var(--accent)}
+.next b{font-size:15px;font-weight:600}
+.next .n-sub{font-size:12.5px;color:var(--ink-2)}
+.next .n-side{grid-row:1 / span 3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.next .n-pts{font-size:12px;color:var(--ink-3)}
+
+/* ---------- activities ---------- */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.search{
+  display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-ctl);padding:9px 12px;flex:1 1 240px;min-width:180px;color:var(--ink-3)
+}
+.search input{border:0;background:none;outline:none;font:inherit;font-size:13.5px;color:var(--ink);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  font-size:12.5px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-2);cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)
+}
+.chip:hover{border-color:#cfd6e8}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{
+  display:flex;align-items:flex-start;gap:12px;text-align:start;width:100%;padding:14px 15px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;cursor:pointer;
+  transition:transform .16s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)
+}
+.item:hover{transform:translateY(-1px);box-shadow:var(--sh-hi);border-color:#d5dced}
+.item .dot-c{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none}
+.item .i-main{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.item .i-main b{font-size:13.5px;font-weight:600}
+.item .i-main span{font-size:11.5px;color:var(--ink-3)}
+.item .i-chev{color:#b9c0d4;align-self:center;flex:none}
+
+/* ---------- detail ---------- */
+.detail-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{padding:18px;display:flex;flex-direction:column;gap:14px}
+.panel h2{font-size:15px;font-weight:600}
+.kv{display:flex;gap:8px;flex-wrap:wrap}
+.slider-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-2)}
+.slider-head b{color:var(--ink);font-size:14px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.steps{display:flex;flex-direction:column;gap:7px}
+.step{display:flex;justify-content:space-between;gap:12px;background:#f7f9ff;border-radius:12px;padding:10px 13px;font-size:13px;color:var(--ink-2)}
+.step b{color:var(--ink);font-weight:600}
+.step.cut{background:transparent;border:1px dashed #cfd6e8;color:var(--ink-3)}
+.step.result{background:var(--mint);color:var(--mint-ink)}
+.step.result b{color:var(--mint-ink);font-size:15px}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink-2);font-size:13px;cursor:pointer;padding:6px 0;border-radius:8px}
+.back:hover{color:var(--ink)}
+
+/* ---------- certs & alerts ---------- */
+.cert{display:flex;flex-direction:column;gap:9px;padding:15px 16px}
+.cert-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cert-top b{font-size:13.5px;font-weight:600}
+.cert-sub{font-size:11.5px;color:var(--ink-3)}
+.cert-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-2)}
+.alert{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.alert .a-ico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--line-2);color:var(--ink-2)}
+.alert.danger .a-ico{background:var(--danger-wash);color:var(--danger)}
+.alert.tip .a-ico{background:var(--mint);color:var(--mint-ink)}
+.alert b{font-size:13.5px;font-weight:600;display:block}
+.alert span{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.empty{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:20px;border:1px dashed #cfd6e8;border-radius:var(--r-card);background:var(--card)}
+.empty b{font-size:14px}
+.empty span{font-size:12.5px;color:var(--ink-2);line-height:1.65}
+
+/* ---------- toasts ---------- */
+.toasts{position:fixed;inset-inline-start:50%;transform:translateX(-50%);bottom:24px;display:flex;flex-direction:column;gap:8px;z-index:60;pointer-events:none}
+.toast{
+  background:var(--brand);color:#fff;border-radius:14px;padding:11px 16px;font-size:13px;font-weight:500;
+  box-shadow:0 12px 28px rgba(20,26,46,.24);display:flex;align-items:center;gap:9px
+}
+.toast .t-ok{width:20px;height:20px;border-radius:50%;background:var(--aqua);display:grid;place-items:center;flex:none;color:#06251f}
+
+/* ---------- mobile ---------- */
+.tabbar{display:none}
+@media (max-width:1023px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  .top{padding:14px 16px 12px}
+  .top-title h1{font-size:17px}
+  .content{padding:16px 16px 96px}
+  .hero{padding:18px 18px 16px;border-radius:20px}
+  .hero-num{font-size:50px}
+  .hero-split div{padding:0 10px}
+  .hero-split b{font-size:17px}
+  .split2{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tile{flex-direction:row;align-items:center;gap:12px;padding:13px 14px}
+  .tile b{font-size:20px;min-width:56px}
+  .tile span{font-size:12.5px}
+  .donut-wrap{flex-direction:column;align-items:stretch;gap:16px}
+  .donut{align-self:center}
+  .items{grid-template-columns:minmax(0,1fr)}
+  .detail-grid{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:auto minmax(0,1fr);gap:10px}
+  .row .r-pts{grid-column:2;justify-self:start;color:var(--ink-2);font-size:12.5px}
+  .next{grid-template-columns:minmax(0,1fr);gap:8px}
+  .next .n-side{grid-row:auto;grid-column:1;flex-direction:row;align-items:center;justify-content:space-between}
+  .tabbar{
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset-inline:0;bottom:0;z-index:40;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))
+  }
+  .tab{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;
+    border:0;background:none;border-radius:12px;font-size:10px;color:var(--ink-3);cursor:pointer;padding:6px 2px
+  }
+  .tab[aria-current="page"]{color:var(--brand);font-weight:600}
+  .tab .ico{color:inherit}
+  .toasts{bottom:88px;inset-inline:16px;transform:none;align-items:center}
+}
+
+/* ---------- motion ---------- */
+.view-in{animation:viewIn .26s var(--ease) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row-new{animation:rowIn .4s var(--ease) both}
+@keyframes rowIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.toast{animation:toastIn .28s var(--ease) both}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .donut circle{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.6 7v6.2c0 4 3.1 6.9 7.4 8.1 4.3-1.2 7.4-4.1 7.4-8.1V7z"/><path d="M8.9 12.2l2.2 2.2 4-4.3"/></svg>
+      </span>
+      <span class="brand-text"><b>نقاط CME</b><span>التعليم الطبي المستمر</span></span>
+    </div>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي"></nav>
+    <div class="side-foot">
+      <div class="avatar">أ.س</div>
+      <div class="who"><b>د. أحمد سمير</b><span>أخصائي أمراض جلدية</span></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div class="top-title"><h1 id="ttl">الرئيسية</h1><p id="sub">صباح الخير · دورة 2022 – 2026</p></div>
+      <div class="top-side">
+        <button class="icon-btn" id="bellBtn" aria-label="التنبيهات">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 4.4-1.8 5.6-1.8 5.6h15.6S18 13.4 18 9"/><path d="M10.2 19a2.1 2.1 0 0 0 3.6 0"/></svg>
+          <span class="dot"></span>
+        </button>
+        <div class="avatar-sm">أ.س</div>
+      </div>
+    </header>
+    <div class="content" id="view"></div>
+  </main>
+  <nav class="tabbar" id="tabbar" aria-label="التنقل"></nav>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+/* ---------------- icons ---------------- */
+const I = {
+  home:'M4 10.6 12 4l8 6.6M6.4 9.4V20h11.2V9.4',
+  grid:'M4 4.5h6v6H4zM14 4.5h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  doc:'M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4M9.5 12h5M9.5 15.5h5',
+  award:'M12 4a4.6 4.6 0 1 0 0 9.2A4.6 4.6 0 0 0 12 4zM8.6 12.4 7 20.5l5-2.6 5 2.6-1.6-8.1',
+  bell:'M18 9a6 6 0 1 0-12 0c0 4.4-1.8 5.6-1.8 5.6h15.6S18 13.4 18 9M10.2 19a2.1 2.1 0 0 0 3.6 0',
+  chev:'M14.5 6 8.5 12l6 6',
+  check:'M4.5 12.6 9.4 17.4 19.5 6.6',
+  plus:'M12 5.5v13M5.5 12h13',
+  clock:'M12 7.6V12l3 1.9M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z',
+  alert:'M12 4.2 3.4 19.8h17.2zM12 9.6v4.2M12 17.2h.01',
+  search:'M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.4-4.4',
+  target:'M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z',
+  trend:'M4 16.5 9.2 11l3.3 3.2L20 7M20 7h-4.6M20 7v4.4',
+  cal:'M4.8 6.6h14.4v13.2H4.8zM8.4 3.8v4M15.6 3.8v4M4.8 10.6h14.4'
+};
+const svg = (d, s=20) => '<svg class="ico" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+
+/* ---------------- data (rules from ehc.gov.eg) ---------------- */
+const CATS = {
+  group:{ label:'تعليم جماعي', color:'#3b57d6' },
+  self:{ label:'تعلم ذاتي', color:'#e0664f' },
+  assessment:{ label:'تقويم', color:'#e0a63c' }
+};
+
+const SPECIALTIES = [
+  { key:'medicine', short:'طب بشري', name:'الطب البشري', total:250,
+    rule:'250 نقطة في 5 سنين، ونشاط في 3 سنين على الأقل',
+    activities:[
+      { id:'m-int-conf', name:'مؤتمر دولي', cat:'group', unit:'hour', rate:2, cap:30, rateLabel:'2 نقطة لكل ساعة حضور', capLabel:'أقصى 30 نقطة للمؤتمر الواحد' },
+      { id:'m-local-conf', name:'مؤتمر محلي متخصص', cat:'group', unit:'hour', rate:1, cap:20, rateLabel:'1 نقطة لكل ساعة', capLabel:'أقصى 20 نقطة للمؤتمر الواحد' },
+      { id:'m-local-conf-2', name:'مؤتمر محلي غير متخصص', cat:'group', unit:'hour', rate:0.5, cap:15, rateLabel:'نصف نقطة لكل ساعة', capLabel:'أقصى 15 نقطة للمؤتمر الواحد' },
+      { id:'m-int-ws', name:'ورشة عمل دولية', cat:'group', unit:'hour', rate:1, cap:20, rateLabel:'1 نقطة لكل ساعة', capLabel:'أقصى 20 نقطة للورشة' },
+      { id:'m-local-ws', name:'ورشة عمل محلية', cat:'group', unit:'hour', rate:0.5, cap:15, rateLabel:'نصف نقطة لكل ساعة', capLabel:'أقصى 15 نقطة للورشة' },
+      { id:'m-speaker', name:'المتحدث في جلسة', cat:'group', unit:'fixed', fixed:10, rateLabel:'ضعف نقاط الجلسة', capLabel:'أقصى 10 نقاط إضافية' },
+      { id:'m-degree', name:'ماجستير أو دكتوراه أو بورد أو زمالة', cat:'self', unit:'fixed', fixed:50, rateLabel:'50 نقطة في السنة الدراسية', capLabel:'لكل سنة دراسية' },
+      { id:'m-book', name:'قراءة كتاب طبي', cat:'self', unit:'fixed', fixed:8, rateLabel:'8 نقاط', capLabel:'بتتحسب إلكترونيًا' },
+      { id:'m-guide', name:'قراءة دليل إرشادي من موقع المجلس', cat:'self', unit:'fixed', fixed:2, rateLabel:'2 نقطة', capLabel:'لكل دليل' },
+      { id:'m-journal', name:'قراءة عدد دورية طبية', cat:'self', unit:'fixed', fixed:1, rateLabel:'1 نقطة', capLabel:'لكل عدد' },
+      { id:'m-int-pub', name:'نشر دولي', cat:'self', unit:'fixed', fixed:25, rateLabel:'25 نقطة', capLabel:'لكل بحث' },
+      { id:'m-local-pub', name:'نشر محلي', cat:'self', unit:'fixed', fixed:10, rateLabel:'10 نقاط', capLabel:'لكل بحث' },
+      { id:'m-cog', name:'التقويم المعرفي', cat:'assessment', unit:'hour', rate:2, rateLabel:'2 نقطة لكل ساعة', capLabel:'الصفحة مش بتذكر سقف' },
+      { id:'m-self-assess', name:'التقويم الذاتي والجودة والاعتماد', cat:'assessment', unit:'hour', rate:2, rateLabel:'2 نقطة لكل ساعة', capLabel:'الصفحة مش بتذكر سقف' }
+    ]},
+  { key:'pharmacy', short:'صيدلة', name:'الصيدلة', total:200,
+    rule:'200 نقطة في 5 أعوام، ونشاط في 3 أعوام على الأقل',
+    activities:[
+      { id:'p-conf', name:'مؤتمر متخصص، حضور فعلي أو افتراضي', cat:'group', unit:'hour', rate:2, cap:20, rateLabel:'2 نقطة لكل ساعة', capLabel:'أقصى 20 نقطة للمؤتمر' },
+      { id:'p-course', name:'دورة تدريبية أو ورشة عمل', cat:'group', unit:'hour', rate:2, cap:20, rateLabel:'2 نقطة لكل ساعة', capLabel:'أقصى 20 نقطة للدورة' },
+      { id:'p-lecture', name:'محاضرة أو ندوة', cat:'group', unit:'hour', rate:2, cap:10, rateLabel:'2 نقطة لكل ساعة', capLabel:'أقصى 10 نقاط' },
+      { id:'p-trainer', name:'المدرب في دورة أو ورشة', cat:'group', unit:'fixed', fixed:40, rateLabel:'ضعف نقاط الساعة الفعلية', capLabel:'أقصى 40 نقطة إضافية' },
+      { id:'p-phd', name:'دكتوراه أو ماجستير في التخصص', cat:'self', unit:'fixed', fixed:50, rateLabel:'50 نقطة للعام الدراسي', capLabel:'أقصى 3 أعوام' },
+      { id:'p-int-pub', name:'نشر بحث في مجلة دولية', cat:'self', unit:'fixed', fixed:30, rateLabel:'30 نقطة', capLabel:'لكل بحث' },
+      { id:'p-exam', name:'المشاركة في امتحان مهني معتمد', cat:'assessment', unit:'fixed', fixed:10, cap:30, rateLabel:'10 نقاط لكل امتحان', capLabel:'أقصى 30 في العام' }
+    ]},
+  { key:'physiotherapy', short:'علاج طبيعي', name:'العلاج الطبيعي', total:0, empty:true,
+    rule:'صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط منشور', activities:[] }
+];
+
+const state = {
+  view:'home',
+  spec:'medicine',
+  earned:97,
+  years:[{y:2022,p:12},{y:2023,p:34},{y:2024,p:41},{y:2025,p:10},{y:2026,p:0}],
+  cats:{ group:62, self:25, assessment:10 },
+  certs:[
+    { id:'c1', title:'مؤتمر الجمعية المصرية للقلب', provider:'الجمعية المصرية للقلب', date:'مارس 2025', points:24, status:'counted' },
+    { id:'c2', title:'ورشة عمل محلية: أساسيات السونار', provider:'مستشفى طنطا الجامعي', date:'أغسطس 2025', points:12, status:'counted' },
+    { id:'c3', title:'مؤتمر السكر والغدد الصماء', provider:'الجمعية العربية للسكر', date:'نوفمبر 2026', points:20, status:'review' },
+    { id:'c4', title:'دورة تدريبية أونلاين', provider:'منصة تدريب خاصة', date:'يوليو 2026', points:0, status:'rejected', reason:'النشاط مش معتمد مسبقًا من المجلس' }
+  ],
+  recent:[
+    { date:'28 نوفمبر', name:'ورشة جراحة الجلد الجزئي', meta:'تعليم جماعي · 3 ساعات', pts:4 },
+    { date:'20 نوفمبر', name:'ندوة الصدفية: ما بعد البيولوجي', meta:'تعليم جماعي · 2 ساعة', pts:2 },
+    { date:'15 نوفمبر', name:'مؤتمر أمراض الجلد السنوي', meta:'تعليم جماعي · 6 ساعات', pts:6 },
+    { date:'8 نوفمبر', name:'ورشة التحمل بالليزر', meta:'تعليم جماعي · 2 ساعة', pts:4 },
+    { date:'30 أكتوبر', name:'ملخص الأكاديمية الأمريكية للأمراض الجلدية', meta:'تعلم ذاتي · 3 مقالات', pts:3 }
+  ],
+  search:'',
+  filter:'all',
+  picked:'m-int-conf',
+  hours:6,
+  added:false
+};
+
+const spec = () => SPECIALTIES.find(s => s.key === state.spec);
+const actById = (id) => spec().activities.find(a => a.id === id);
+const DAYS_LEFT = 21;
+const CYCLE = '2022 – 2026';
+const fmt = (n) => (Math.round(n * 10) / 10).toString();
+
+/* ---------------- helpers ---------------- */
+const $ = (s) => document.querySelector(s);
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+const NAV = [
+  { key:'home', label:'الرئيسية', icon:I.home },
+  { key:'activities', label:'الأنشطة', icon:I.grid },
+  { key:'certificates', label:'شهاداتي', icon:I.award },
+  { key:'alerts', label:'التنبيهات', icon:I.bell }
+];
+const TITLES = {
+  home:['الرئيسية','صباح الخير · دورة ' + CYCLE],
+  activities:['الأنشطة','كل نشاط بمعدله وسقفه قبل ما تضيفه'],
+  detail:['تفاصيل النشاط','احسب النقاط قبل ما ترفع الشهادة'],
+  certificates:['شهاداتي','اللي محتسب، واللي لسه بيتراجع، والمرفوض'],
+  alerts:['التنبيهات','حاجات محتاجة منك قرار قبل 31 ديسمبر']
+};
+
+function toast(text){
+  const wrap = $('#toasts');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = '<span class="t-ok">' + svg(I.check, 12) + '</span><span>' + esc(text) + '</span>';
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.transition = 'opacity .25s ease, transform .25s ease'; el.style.opacity = '0'; el.style.transform = 'translateY(6px)'; }, 2600);
+  setTimeout(() => el.remove(), 2950);
+}
+
+function countUp(el, to, dur){
+  if (!el) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const from = Number(el.dataset.v || 0);
+  el.dataset.v = to;
+  el.textContent = fmt(to);
+  if (reduce || dur === 0) return;
+  const t0 = performance.now();
+  function tick(t){
+    const k = Math.min(1, (t - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(from + (to - from) * e);
+    if (k < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------------- shell ---------------- */
+function renderNav(){
+  const html = NAV.map(n =>
+    '<button class="nav-item" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
+      svg(n.icon) + '<span>' + n.label + '</span>' +
+      (n.key === 'certificates' ? '<span class="nav-badge">' + state.certs.filter(c => c.status === 'review').length + '</span>' : '') +
+    '</button>').join('');
+  $('#nav').innerHTML = html;
+  $('#tabbar').innerHTML = NAV.map(n =>
+    '<button class="tab" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
+      svg(n.icon, 21) + '<span>' + n.label + '</span></button>').join('');
+}
+
+function setView(key, opts){
+  const changed = state.view !== key;
+  state.view = key;
+  if (key !== 'detail') state.added = false;
+  const t = TITLES[key] || TITLES.home;
+  $('#ttl').textContent = t[0];
+  $('#sub').textContent = t[1];
+  renderNav();
+  const v = $('#view');
+  v.innerHTML = render();
+  v.classList.remove('view-in');
+  void v.offsetWidth;
+  if (changed || (opts && opts.animate)) v.classList.add('view-in');
+  v.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  bind();
+  if (key === 'home') animateHome();
+  if (key === 'detail') animateDetail();
+}
+
+function render(){
+  if (state.view === 'home') return viewHome();
+  if (state.view === 'activities') return viewActivities();
+  if (state.view === 'detail') return viewDetail();
+  if (state.view === 'certificates') return viewCerts();
+  return viewAlerts();
+}
+
+/* ---------------- views ---------------- */
+function specChips(){
+  return '<div class="chips" role="group" aria-label="التخصص">' + SPECIALTIES.map(s =>
+    '<button class="chip" data-spec="' + s.key + '" aria-pressed="' + (s.key === state.spec) + '">' + s.short + '</button>').join('') + '</div>';
+}
+
+function donutSVG(){
+  const total = Object.values(state.cats).reduce((a,b)=>a+b,0) || 1;
+  const C = 2 * Math.PI * 52;
+  let acc = 0;
+  const rings = Object.keys(CATS).map(k => {
+    const len = (state.cats[k] / total) * C;
+    const off = -acc;
+    acc += len;
+    return '<circle cx="75" cy="75" r="52" stroke="' + CATS[k].color + '" stroke-dasharray="0 ' + C.toFixed(1) + '" data-len="' + len.toFixed(1) + '" data-off="' + off.toFixed(1) + '" style="stroke-dashoffset:' + off.toFixed(1) + '"></circle>';
+  }).join('');
+  return '<div class="donut"><svg width="150" height="150" viewBox="0 0 150 150">' +
+    '<circle cx="75" cy="75" r="52" stroke="#eef1f8" stroke-dasharray="' + C.toFixed(1) + ' 0"></circle>' + rings +
+    '</svg><div class="donut-mid"><b>' + fmt(state.earned) + '</b><span>نقطة</span></div></div>';
+}
+
+function viewHome(){
+  const s = spec();
+  const total = s.total || 0;
+  const earned = state.earned;
+  const remaining = Math.max(0, total - earned);
+  const pct = total ? Math.min(100, Math.round(earned / total * 100)) : 0;
+  const yearsOn = state.years.filter(y => y.p > 0).length;
+  const review = state.certs.filter(c => c.status === 'review');
+  const reviewPts = review.reduce((a,c) => a + c.points, 0);
+  const met = total > 0 && earned >= total;
+  const catTotal = Object.values(state.cats).reduce((a,b)=>a+b,0) || 1;
+
+  if (s.empty){
+    return '<div class="stack view-in">' + specChips() +
+      '<div class="empty"><b>مفيش قواعد منشورة للعلاج الطبيعي</b>' +
+      '<span>صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط ولا سقوف. التطبيق بيقول كده بدل ما يخترع أرقام.</span></div></div>';
+  }
+
+  return '<div class="stack view-in">' + specChips() + '' +
+
+  '<section class="hero">' +
+    '<div class="hero-top"><span>دورتك ' + CYCLE + '</span><span class="pill">باقي ' + DAYS_LEFT + ' يوم</span></div>' +
+    '<div class="hero-main"><b class="hero-num" id="heroNum" data-v="0">0</b><span class="hero-unit">من ' + total + ' نقطة</span></div>' +
+    '<div class="bar"><i id="heroBar" style="width:0%"></i></div>' +
+    '<div class="hero-foot"><span>' + remaining + ' نقطة باقية</span><span>' + pct + '%</span></div>' +
+    '<div class="hero-split">' +
+      '<div><b>' + earned + '</b><span>مؤكدة</span></div>' +
+      '<div><b>' + reviewPts + '</b><span>قيد المراجعة</span></div>' +
+      '<div><b>' + yearsOn + ' من 5</b><span>سنين فيها نشاط</span></div>' +
+    '</div>' +
+  '</section>' +
+
+  '<div class="tiles">' +
+    '<div class="tile lav"><span class="t-ico">' + svg(I.doc, 17) + '</span><b>' + review.length + '</b><span>شهادة بانتظار المراجعة</span></div>' +
+    '<div class="tile mint"><span class="t-ico">' + svg(I.target, 17) + '</span><b>' + remaining + '</b><span>نقطة باقية قبل 31 ديسمبر</span></div>' +
+    '<div class="tile sky"><span class="t-ico">' + svg(I.trend, 17) + '</span><b>' + pct + '%</b><span>من نقاط الدورة</span></div>' +
+  '</div>' +
+
+  '<div class="grid split2">' +
+    '<section class="card">' +
+      '<div class="card-head"><h2>توزيع نقاطك حسب النوع</h2></div>' +
+      '<div class="donut-wrap">' + donutSVG() +
+        '<ul class="legend">' + Object.keys(CATS).map(k =>
+          '<li><i style="background:' + CATS[k].color + '"></i><span>' + CATS[k].label + '</span><b>' + state.cats[k] + '</b><em>' + Math.round(state.cats[k] / catTotal * 100) + '%</em></li>').join('') +
+        '</ul>' +
+      '</div>' +
+    '</section>' +
+    '<section class="card status-card ' + (met ? 'ok' : 'warn') + '">' +
+      '<div class="s-head"><span class="s-ico">' + svg(met ? I.check : I.alert, 18) + '</span><h2>' + (met ? 'الشرط متحقق' : 'هل استوفيت شرط المجلس؟') + '</h2></div>' +
+      '<p>' + (met
+        ? 'أيوه. رصيدك ' + earned + ' نقطة من ' + total + '، والشرط متحقق قبل نهاية الدورة.'
+        : 'لسه. باقي <b>' + remaining + ' نقطة</b> قبل 31 ديسمبر، والمجلس بيطلب نشاط في 3 سنين على الأقل من الخمس — إنت عندك نشاط في ' + yearsOn + ' سنين.') + '</p>' +
+      '<p class="muted" style="font-size:11.5px">' + s.rule + '.</p>' +
+      '<div><button class="btn sm" data-nav="activities">شوف الأنشطة اللي بتنقصك</button></div>' +
+    '</section>' +
+  '</div>' +
+
+  '<section class="card">' +
+    '<div class="card-head"><h2>أقرب نشاط جيب لك نقاط</h2><button class="link" data-nav="activities">كل الأنشطة</button></div>' +
+    '<div class="next">' +
+      '<span class="n-tag">الأربعاء 15 ديسمبر · القاهرة</span>' +
+      '<b>مؤتمر أمراض الجلدية السنوي</b>' +
+      '<span class="n-sub">مؤتمر دولي · 6 ساعات · أقصى 30 نقطة</span>' +
+      '<div class="n-side"><span class="n-pts">12 نقطة لو حضرت</span><button class="btn sm" data-pick="m-int-conf">احسبها</button></div>' +
+    '</div>' +
+  '</section>' +
+
+  '<section class="card">' +
+    '<div class="card-head"><h2>آخر النشاطات</h2><button class="link" data-nav="certificates">كل الشهادات</button></div>' +
+    '<div class="rows">' + state.recent.map(r =>
+      '<div class="row"><span class="r-date">' + r.date + '</span>' +
+      '<span class="r-main"><b>' + r.name + '</b><span>' + r.meta + '</span></span>' +
+      '<span class="r-pts">+' + r.pts + '</span></div>').join('') +
+    '</div>' +
+  '</section>' +
+
+  '</div>';
+}
+
+function viewActivities(){
+  const s = spec();
+  if (s.empty){
+    return '<div class="stack view-in">' + specChips() +
+      '<div class="empty"><b>مفيش جدول نقاط للعلاج الطبيعي</b><span>المجلس لسه ما نشرش قواعد التخصص ده، فمفيش نشاط نقدر نحسبه.</span></div></div>';
+  }
+  const q = state.search.trim();
+  const list = s.activities.filter(a => (state.filter === 'all' || a.cat === state.filter) && (!q || a.name.includes(q)));
+  return '<div class="stack view-in">' + specChips() +
+    '<div class="toolbar">' +
+      '<label class="search">' + svg(I.search, 17) + '<input id="q" type="search" placeholder="دوّر على نشاط" value="' + esc(q) + '" aria-label="بحث في الأنشطة"></label>' +
+      '<div class="chips">' +
+        '<button class="chip" data-chip="all" aria-pressed="' + (state.filter === 'all') + '">الكل</button>' +
+        Object.keys(CATS).map(k => '<button class="chip" data-chip="' + k + '" aria-pressed="' + (state.filter === k) + '">' + CATS[k].label + '</button>').join('') +
+      '</div>' +
+      '<span class="muted" style="font-size:12px;margin-inline-start:auto">' + list.length + ' نشاط</span>' +
+    '</div>' +
+    '<div class="items">' + list.map(a =>
+      '<button class="item" data-pick="' + a.id + '">' +
+        '<span class="dot-c" style="background:' + CATS[a.cat].color + '"></span>' +
+        '<span class="i-main"><b>' + a.name + '</b><span>' + a.rateLabel + ' · ' + a.capLabel + '</span></span>' +
+        '<span class="i-chev">' + svg(I.chev, 16) + '</span>' +
+      '</button>').join('') +
+    '</div>' +
+    (list.length ? '' : '<div class="empty"><b>مفيش نشاط بالاسم ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع.</span></div>') +
+  '</div>';
+}
+
+function calcFor(a, hours){
+  if (a.unit === 'fixed') return { raw:a.fixed, pts:a.fixed, capped:false };
+  const raw = hours * a.rate;
+  const pts = a.cap ? Math.min(raw, a.cap) : raw;
+  return { raw:raw, pts:pts, capped: a.cap ? raw > a.cap : false };
+}
+
+function viewDetail(){
+  const s = spec();
+  const a = actById(state.picked) || s.activities[0];
+  if (!a) return '<div class="empty"><b>مفيش نشاط</b></div>';
+  const c = calcFor(a, state.hours);
+  return '<div class="stack view-in">' +
+    '<button class="back" data-back="1">' + svg(I.chev, 16) + '<span>رجوع للأنشطة</span></button>' +
+    '<div class="detail-grid">' +
+      '<section class="card panel">' +
+        '<div><span class="pill" style="background:' + CATS[a.cat].color + '1f;color:' + CATS[a.cat].color + '">' + CATS[a.cat].label + '</span></div>' +
+        '<h2>' + a.name + '</h2>' +
+        '<div class="kv"><span class="pill">' + a.rateLabel + '</span><span class="pill">' + a.capLabel + '</span></div>' +
+        (a.unit === 'hour'
+          ? '<div class="slider-head"><span>عدد الساعات</span><b id="hVal">' + state.hours + '</b></div>' +
+            '<input id="hRange" type="range" min="1" max="20" step="1" value="' + state.hours + '" aria-label="عدد الساعات">'
+          : '<p class="muted" style="font-size:13px">النشاط ده بنقاط ثابتة، مفيش ساعات تتحسب.</p>') +
+        '<div class="steps" id="calcSteps">' + stepsHTML(a, c) + '</div>' +
+      '</section>' +
+      '<section class="card panel">' +
+        '<h2>النتيجة</h2>' +
+        '<div class="step result"><span>النقاط اللي هتتحسب</span><b id="resultPts">' + fmt(c.pts) + ' نقطة</b></div>' +
+        (state.added
+          ? '<div class="status-card ok" style="padding:14px"><div class="s-head"><span class="s-ico">' + svg(I.check, 17) + '</span><h2 style="font-size:13.5px">اتضاف للنشاطات</h2></div><p style="font-size:12.5px">الرصيد بقى ' + state.earned + ' نقطة. الشهادة بتتحسب بعد مراجعة المجلس.</p></div>' +
+            '<button class="btn ghost" data-nav="home">شوف رصيدك</button>'
+          : '<button class="btn" data-add="1">' + svg(I.plus, 17) + ' أضف النشاط</button>') +
+        '<p class="muted" style="font-size:11.5px;line-height:1.7">الأرقام دي من جدول المجلس للأطباء البشريين، والسقوف بتتقصّ تلقائيًا.</p>' +
+      '</section>' +
+    '</div>' +
+  '</div>';
+}
+
+function stepsHTML(a, c){
+  let out = '';
+  if (a.unit === 'hour'){
+    out += '<div class="step"><span>' + state.hours + ' ساعة × ' + a.rate + '</span><b>' + fmt(c.raw) + '</b></div>';
+    if (c.capped) out += '<div class="step cut"><span>السقف بيقصّ الناتج</span><b>' + a.cap + '</b></div>';
+  } else {
+    out += '<div class="step"><span>نقاط ثابتة للنشاط</span><b>' + a.fixed + '</b></div>';
+  }
+  return out;
+}
+
+function viewCerts(){
+  const labels = { counted:'محتسبة', review:'قيد المراجعة', rejected:'مرفوضة' };
+  const cls = { counted:'ok', review:'wait', rejected:'no' };
+  return '<div class="stack view-in">' +
+    state.certs.map(c =>
+      '<section class="card cert">' +
+        '<div class="cert-top"><b>' + c.title + '</b><span class="tag ' + cls[c.status] + '">' + labels[c.status] + '</span></div>' +
+        '<div class="cert-sub">' + c.provider + ' · ' + c.date + '</div>' +
+        '<div class="cert-foot"><span>' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
+          (c.status === 'review' ? '<button class="btn sm ghost" data-approve="' + c.id + '">اعتماد</button>' : '') +
+          (c.status === 'rejected' ? '<span style="color:var(--danger)">' + c.reason + '</span>' : '') +
+        '</div>' +
+      '</section>').join('') +
+  '</div>';
+}
+
+function viewAlerts(){
+  const alerts = [
+    { tone:'danger', ico:I.alert, title:'باقي ' + DAYS_LEFT + ' يوم على نهاية دورتك', body:'الدورة بتقفل 31 ديسمبر 2026، وناقصك ' + Math.max(0, (spec().total||0) - state.earned) + ' نقطة.' },
+    { tone:'note', ico:I.doc, title:'شهادة «مؤتمر السكر والغدد» قيد المراجعة', body:'مرفوعة من 5 أيام، والمجلس بيراجع الاعتماد المسبق للنشاط.' },
+    { tone:'tip', ico:I.clock, title:'الويبنار مبيزيدش عن 50% من ساعاتك', body:'ده شرط المجلس في الطب البشري، والتطبيق بيحسبه معاك أول بأول.' },
+    { tone:'note', ico:I.cal, title:'نشاط جديد في تخصصك', body:'مؤتمر القاهرة الدولي للباطنة، 18 ساعة معتمدة، والتسجيل بيقفل 30 ديسمبر.' }
+  ];
+  return '<div class="stack view-in">' + alerts.map(a =>
+    '<div class="alert ' + (a.tone === 'danger' ? 'danger' : a.tone === 'tip' ? 'tip' : '') + '">' +
+      '<span class="a-ico">' + svg(a.ico, 17) + '</span>' +
+      '<div><b>' + a.title + '</b><span>' + a.body + '</span></div>' +
+    '</div>').join('') + '</div>';
+}
+
+/* ---------------- animation hooks ---------------- */
+function animateHome(){
+  const s = spec();
+  const total = s.total || 0;
+  const pct = total ? Math.min(100, state.earned / total * 100) : 0;
+  const num = $('#heroNum');
+  if (num){ num.dataset.v = 0; countUp(num, state.earned, 700); }
+  const bar = $('#heroBar');
+  if (bar){ bar.style.width = '0%'; requestAnimationFrame(() => { bar.style.width = pct.toFixed(1) + '%'; }); }
+  document.querySelectorAll('.donut circle[data-len]').forEach(c => {
+    requestAnimationFrame(() => { c.setAttribute('stroke-dasharray', c.dataset.len + ' ' + (2 * Math.PI * 52).toFixed(1)); });
+  });
+}
+
+function animateDetail(){
+  const el = $('#resultPts');
+  if (el) countUp(el, Number(el.textContent.replace(/[^\d.]/g, '')) || 0, 0);
+}
+
+/* ---------------- binding ---------------- */
+function bind(){
+  const view = $('#view');
+  view.onclick = (e) => {
+    const nav = e.target.closest('[data-nav]');
+    if (nav){ setView(nav.dataset.nav); return; }
+    const pick = e.target.closest('[data-pick]');
+    if (pick){ state.picked = pick.dataset.pick; state.added = false; setView('detail'); return; }
+    const back = e.target.closest('[data-back]');
+    if (back){ setView('activities'); return; }
+    const chip = e.target.closest('[data-chip]');
+    if (chip){ state.filter = chip.dataset.chip; refreshActivities(); return; }
+    const sp = e.target.closest('[data-spec]');
+    if (sp){ state.spec = sp.dataset.spec; state.filter = 'all'; state.search = ''; setView('home'); return; }
+    const ap = e.target.closest('[data-approve]');
+    if (ap){
+      const c = state.certs.find(x => x.id === ap.dataset.approve);
+      if (c && c.status === 'review'){
+        c.status = 'counted';
+        state.earned += c.points;
+        state.recent.unshift({ date:'النهارده', name:c.title, meta:'شهادة معتمدة', pts:c.points });
+        toast('اتعمدت: ' + c.title + ' — ' + c.points + ' نقطة');
+        setView('certificates');
+      }
+      return;
+    }
+    const add = e.target.closest('[data-add]');
+    if (add){
+      const a = actById(state.picked);
+      const c = calcFor(a, state.hours);
+      state.earned += c.pts;
+      state.cats[a.cat] += c.pts;
+      const y = state.years.find(y => y.y === 2026); if (y) y.p += c.pts;
+      state.recent.unshift({ date:'النهارده', name:a.name, meta:CATS[a.cat].label + ' · ' + (a.unit === 'hour' ? state.hours + ' ساعات' : 'نقاط ثابتة'), pts:c.pts });
+      state.added = true;
+      toast('أُضيف: ' + a.name + ' — ' + fmt(c.pts) + ' نقطة');
+      setView('detail', { animate:true });
+      return;
+    }
+  };
+
+  const range = $('#hRange');
+  if (range){
+    range.oninput = () => {
+      state.hours = Number(range.value);
+      const a = actById(state.picked);
+      const c = calcFor(a, state.hours);
+      const hv = $('#hVal'); if (hv) hv.textContent = state.hours;
+      const steps = $('#calcSteps'); if (steps) steps.innerHTML = stepsHTML(a, c);
+      const res = $('#resultPts'); if (res) res.textContent = fmt(c.pts) + ' نقطة';
+    };
+  }
+
+  const q = $('#q');
+  if (q){
+    q.oninput = () => { state.search = q.value; refreshActivities(true); };
+  }
+}
+
+function refreshActivities(keepFocus){
+  const s = spec();
+  const q = state.search.trim();
+  const list = s.activities.filter(a => (state.filter === 'all' || a.cat === state.filter) && (!q || a.name.includes(q)));
+  const wrap = document.querySelector('#view .items');
+  if (!wrap) return;
+  wrap.innerHTML = list.map(a =>
+    '<button class="item" data-pick="' + a.id + '">' +
+      '<span class="dot-c" style="background:' + CATS[a.cat].color + '"></span>' +
+      '<span class="i-main"><b>' + a.name + '</b><span>' + a.rateLabel + ' · ' + a.capLabel + '</span></span>' +
+      '<span class="i-chev">' + svg(I.chev, 16) + '</span>' +
+    '</button>').join('');
+  const counter = document.querySelector('#view .toolbar .muted');
+  if (counter) counter.textContent = list.length + ' نشاط';
+  document.querySelectorAll('#view [data-chip]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chip === state.filter)));
+  if (keepFocus && q){ const input = $('#q'); input.focus(); input.setSelectionRange(q.length, q.length); }
+}
+
+/* ---------------- boot ---------------- */
+$('#bellBtn').addEventListener('click', () => setView('alerts'));
+setView('home');
+</script>
+</body>
+</html>
+h1,h2,.brand-text b,.next b,.item .i-main b,.cert-top b,.alert b,.row .r-main b,.status-card h2{
+  font-family:var(--font-display);font-weight:700;letter-spacing:0;line-height:1.45
+}
+.hero-num,.tile b,.donut-mid b,.hero-split b,.row .r-pts,.step b,.legend b,.hero-unit,.next .n-pts,.hero-foot span{
+  font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:-.01em
+}
+.hero-num{letter-spacing:-.03em}
+button{font:inherit;color:inherit}
+h1,h2,h3,p,ul{margin:0}
+ul{list-style:none;padding:0}
+svg{display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh;min-height:100dvh}
+.side{
+  background:var(--brand);color:#eef1ff;display:flex;flex-direction:column;
+  padding:20px 14px 14px;gap:22px;position:sticky;top:0;height:100vh;height:100dvh;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 6px 0}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.12);
+  display:grid;place-items:center;color:#fff;flex:none
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-text b{font-size:15px;font-weight:600;letter-spacing:.01em}
+.brand-text span{font-size:11px;color:rgba(238,241,255,.6)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav-item{
+  display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:0;border-radius:12px;
+  background:none;color:rgba(238,241,255,.78);text-align:start;cursor:pointer;font-size:14px;
+  transition:background .18s var(--ease),color .18s var(--ease)
+}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-item[aria-current="page"]{background:rgba(255,255,255,.13);color:#fff;font-weight:600}
+.nav-item .ico{flex:none;opacity:.9}
+.nav-badge{
+  margin-inline-start:auto;background:var(--coral);color:#fff;font-size:11px;font-weight:600;
+  min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 6px
+}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 4px;border-top:1px solid rgba(255,255,255,.12)}
+.avatar{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.who{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.who b{font-size:12.5px;font-weight:600}
+.who span{font-size:10.5px;color:rgba(238,241,255,.6)}
+
+.main{display:flex;flex-direction:column;min-width:0}
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 30px 16px;border-bottom:1px solid var(--line);background:var(--card);
+  position:sticky;top:0;z-index:5
+}
+.top-title h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.top-title p{font-size:12.5px;color:var(--ink-3);margin-top:1px}
+.top-side{display:flex;align-items:center;gap:9px;flex:none}
+.icon-btn{
+  position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);display:grid;place-items:center;cursor:pointer;transition:border-color .18s var(--ease),transform .18s var(--ease)
+}
+.icon-btn:hover{border-color:#cfd6e8}
+.icon-btn:active{transform:scale(.96)}
+.dot{position:absolute;top:9px;inset-inline-end:10px;width:7px;height:7px;border-radius:50%;background:var(--coral);border:1.5px solid #fff}
+.avatar-sm{width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:600;flex:none}
+.content{padding:24px 30px 40px;max-width:1180px;width:100%}
+
+/* ---------- shared ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 0}
+.card-head h2{font-size:14.5px;font-weight:600}
+.card-head .link{font-size:12px;color:var(--accent);background:none;border:0;cursor:pointer;padding:4px 2px;border-radius:6px}
+.card-head .link:hover{text-decoration:underline}
+.muted{color:var(--ink-3)}
+.stack{display:flex;flex-direction:column;gap:14px}
 .grid{display:grid;gap:14px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 18px;
