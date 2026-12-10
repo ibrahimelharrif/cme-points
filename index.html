@@ -338,6 +338,30 @@ html[dir="rtl"] .auth-card h1{font-family:"Amiri","IBM Plex Sans Arabic",serif;l
 html[dir="rtl"] h1,html[dir="rtl"] .hero h1{line-height:1.28}
 html[dir="rtl"] h2,html[dir="rtl"] .sec{line-height:1.34}
 html[dir="rtl"] body{line-height:1.75}
+
+/* mobile menu */
+.nav-burger{display:none;width:40px;height:38px;border:0;border-radius:12px;background:rgba(15,23,42,.06);
+  padding:0;place-items:center;gap:4px;cursor:pointer}
+.nav-burger span{display:block;width:17px;height:2px;border-radius:2px;background:#0F172A;
+  transition:transform .28s var(--ease),opacity .2s var(--ease)}
+.nav-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{position:fixed;z-index:60;inset-inline:14px;top:76px;background:#fff;border-radius:24px;padding:14px;
+  box-shadow:0 30px 70px -30px rgba(2,20,20,.45),0 0 0 1px rgba(15,23,42,.08);
+  display:grid;gap:2px;opacity:0;transform:translateY(-10px) scale(.99);pointer-events:none;
+  transition:opacity .26s var(--ease),transform .26s var(--ease)}
+.mnav[hidden]{display:none}
+.mnav.open{opacity:1;transform:none;pointer-events:auto}
+.mnav a{padding:13px 12px;border-radius:14px;font-size:15px;font-weight:500;color:#0F172A}
+.mnav a:hover{background:#F1F6F7}
+.mnav-cta{display:grid;gap:8px;margin-top:8px;padding-top:10px;border-top:1px solid rgba(15,23,42,.08)}
+.mnav-cta .btn{background:#0B5F58;color:#fff;box-shadow:none;min-height:44px}
+.mnav-cta .btn:hover{background:#0A544D}
+@media (max-width:900px){
+  .nav-burger{display:grid}
+  .nav-actions .btn-light{display:none}
+}
 </style>
 </head>
 <body>
@@ -356,10 +380,24 @@ html[dir="rtl"] body{line-height:1.75}
       </div>
       <div class="nav-actions">
         <button class="btn btn-lang" id="langBtn" type="button" aria-label="اللغة">EN</button>
+        <button class="nav-burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav">
+          <span></span><span></span><span></span>
+        </button>
         <a class="btn btn-light" href="#/login">تسجيل الدخول</a>
         <a class="btn btn-light" href="#/signup">إنشاء حساب</a>
       </div>
     </nav>
+    <div class="mnav" id="mnav" hidden>
+      <a href="./">الرئيسية</a>
+      <a href="#numbers">الأرقام</a>
+      <a href="#features">المزايا</a>
+      <a href="#how">إزاي بيشتغل</a>
+      <a href="#specs">التخصصات</a>
+      <div class="mnav-cta">
+        <a class="btn btn-light" href="#/login">تسجيل الدخول</a>
+        <a class="btn btn-light" href="#/signup">إنشاء حساب</a>
+      </div>
+    </div>
   </div>
   <main id="root"></main>
   <footer>
@@ -455,41 +493,123 @@ function viewLanding(){
     '<p class="hero-note">نسخة تجريبية كاملة على المتصفح — من غير بيانات حقيقية.</p>' +
     '</div>' +
     '<div class="hero-art">' +
-      '<div class="hero-ill" role="img" aria-label="رسم توضيحي: شهادة وسجل نقاط وقرص تقدم">
-<svg viewBox="0 0 720 470" fill="none" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="hRing" x1="330" y1="90" x2="610" y2="380" gradientUnits="userSpaceOnUse"><stop stop-color="#99F6E4"/><stop offset=".45" stop-color="#2DD4BF"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
-<linearGradient id="hDisc" x1="400" y1="150" x2="540" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#12324F"/><stop offset="1" stop-color="#0B2B3A"/></linearGradient>
-<linearGradient id="hCard" x1="90" y1="150" x2="300" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8F4F3"/></linearGradient>
-<linearGradient id="hPill" x1="470" y1="360" x2="600" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#5EEAD4"/><stop offset="1" stop-color="#14B8A6"/></linearGradient>
-<radialGradient id="hGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(430 235) scale(230 210)"><stop stop-color="#5EEAD4" stop-opacity=".42"/><stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/></radialGradient>
-<radialGradient id="hShadow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 410) scale(230 34)"><stop stop-color="#04201F" stop-opacity=".5"/><stop offset="1" stop-color="#04201F" stop-opacity="0"/></radialGradient>
-</defs>
-<circle cx="430" cy="235" r="205" fill="url(#hGlow)"/>
-<ellipse cx="370" cy="410" rx="230" ry="30" fill="url(#hShadow)"/>
-<g transform="rotate(-7 190 235)">
-<rect x="66" y="150" width="250" height="176" rx="26" fill="url(#hCard)"/>
-<rect x="66.9" y="150.9" width="248.2" height="174.2" rx="25.4" stroke="#0B5F58" stroke-opacity=".10" stroke-width="1.8"/>
-<rect x="96" y="182" width="96" height="13" rx="6.5" fill="#0B5F58" fill-opacity=".82"/>
-<rect x="96" y="208" width="164" height="9" rx="4.5" fill="#0F172A" fill-opacity=".18"/>
-<rect x="96" y="226" width="132" height="9" rx="4.5" fill="#0F172A" fill-opacity=".13"/>
-<rect x="96" y="244" width="150" height="9" rx="4.5" fill="#0F172A" fill-opacity=".13"/>
-<circle cx="262" cy="288" r="17" fill="#0D9488" fill-opacity=".14"/>
-<path d="M254 288.5l5.6 5.6L271 282" stroke="#0B5F58" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<circle cx="430" cy="235" r="112" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="24"/>
-<path d="M430 123a112 112 0 0 1 79.2 191.2" stroke="url(#hRing)" stroke-width="24" stroke-linecap="round"/>
-<circle cx="430" cy="235" r="86" fill="url(#hDisc)"/>
-<circle cx="430" cy="235" r="86" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="1.6"/>
-<path d="M430 193v84M388 235h84" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/>
-<g transform="rotate(18 528 372)">
-<rect x="470" y="352" width="120" height="42" rx="21" fill="#FFFFFF"/>
-<path d="M470 373a21 21 0 0 1 21-21h39v42h-39a21 21 0 0 1-21-21Z" fill="url(#hPill)"/>
-</g>
-<circle cx="612" cy="196" r="9" fill="#99F6E4"/>
-<circle cx="638" cy="286" r="6" fill="#5EEAD4" fill-opacity=".8"/>
-<circle cx="300" cy="108" r="7" fill="#5EEAD4" fill-opacity=".7"/>
-</svg></div>' +
+      '
+      <div class="nav-actions">
+        <button class="btn btn-lang" id="langBtn" type="button" aria-label="اللغة">EN</button>
+        <button class="nav-burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav">
+          <span></span><span></span><span></span>
+        </button>
+        <a class="btn btn-light" href="#/login">تسجيل الدخول</a>
+        <a class="btn btn-light" href="#/signup">إنشاء حساب</a>
+      </div>
+    </nav>
+    <div class="mnav" id="mnav" hidden>
+      <a href="./">الرئيسية</a>
+      <a href="#numbers">الأرقام</a>
+      <a href="#features">المزايا</a>
+      <a href="#how">إزاي بيشتغل</a>
+      <a href="#specs">التخصصات</a>
+      <div class="mnav-cta">
+        <a class="btn btn-light" href="#/login">تسجيل الدخول</a>
+        <a class="btn btn-light" href="#/signup">إنشاء حساب</a>
+      </div>
+    </div>
+  </div>
+  <main id="root"></main>
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="./"><span class="brand-mark"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16 2.2c6.5 0 11.8 5.2 11.8 11.7 0 4.9-2.9 8.9-6.6 13.1l-3.5 4a2.3 2.3 0 0 1-3.4 0l-3.5-4C7.1 22.8 4.2 18.8 4.2 13.9 4.2 7.4 9.5 2.2 16 2.2Zm-1.6 5.4v3.6h-3.6a1.4 1.4 0 0 0-1.4 1.4v.8a1.4 1.4 0 0 0 1.4 1.4h3.6v3.6a1.4 1.4 0 0 0 1.4 1.4h.8a1.4 1.4 0 0 0 1.4-1.4v-3.6h3.6a1.4 1.4 0 0 0 1.4-1.4v-.8a1.4 1.4 0 0 0-1.4-1.4h-3.6V7.6a1.4 1.4 0 0 0-1.4-1.4h-.8a1.4 1.4 0 0 0-1.4 1.4Z"/></svg><span><b class="wordmark">DrPoints</b></span></a>
+          <p class="foot-tag">متابعة نقاط التعليم الطبي المستمر: شهاداتك في مكان واحد، وحساب على قواعد المجلس، وناقصك كام قبل ما الدورة تخلص.</p>
+        </div>
+        <nav class="foot-col" aria-label="الموقع">
+          <h4>الموقع</h4>
+          <a href="./">الرئيسية</a>
+          <a href="#numbers">الأرقام</a>
+          <a href="#features">المزايا</a>
+          <a href="#how">الخطوات</a>
+          <a href="#specs">التخصصات</a>
+        </nav>
+        <nav class="foot-col" aria-label="الحساب">
+          <h4>الحساب</h4>
+          <a href="#/signup">إنشاء حساب</a>
+          <a href="#/login">تسجيل الدخول</a>
+          <a href="app.html">الداشبورد</a>
+        </nav>
+        <div class="foot-col">
+          <h4>النسخة</h4>
+          <p class="foot-meta">نسخة تجريبية للعرض. الحساب والكود بيتموا على المتصفح بس، مفيش سيرفر ولا إيميل حقيقي.</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 DrPoints</span>
+        <span>الأرقام قواعد استرشادية. راجع دايماً قواعد المجلس الأعلى للتخصصات الطبية.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+<script>
+/* ---------- demo auth store (client-side only) ---------- */
+const DEMO_CODE = '482913';
+const DEMO_ACCOUNTS = [
+  { name:'د. محمد', email:'doctor@cme.demo', pass:'Cme2026!', role:'doctor' },
+  { name:'د. سارة', email:'pharmacist@cme.demo', pass:'Cme2026!', role:'pharmacist' }
+];
+const store = {
+  accounts(){
+    try { return JSON.parse(localStorage.getItem('cme.accounts') || '[]'); } catch(e){ return []; }
+  },
+  save(list){ localStorage.setItem('cme.accounts', JSON.stringify(list)); },
+  seed(){
+    const cur = store.accounts();
+    const missing = DEMO_ACCOUNTS.filter(d => !cur.some(a => a.email === d.email));
+    if (missing.length) store.save(cur.concat(missing));
+  },
+  find(email){
+    const all = store.accounts();
+    const seeded = DEMO_ACCOUNTS.find(a => a.email === email);
+    return all.find(a => a.email === email) || seeded || null;
+  },
+  signIn(acc){ localStorage.setItem('cme.session', JSON.stringify({ email:acc.email, name:acc.name, role:acc.role, at:Date.now() })); },
+  session(){ try { return JSON.parse(localStorage.getItem('cme.session') || 'null'); } catch(e){ return null; } },
+  pending(){ try { return JSON.parse(sessionStorage.getItem('cme.pending') || 'null'); } catch(e){ return null; } },
+  setPending(v){ sessionStorage.setItem('cme.pending', JSON.stringify(v)); }
+};
+store.seed();
+
+const ROLES = { doctor:{ label:'طبيب', sub:'بشري أو أسنان' }, pharmacist:{ label:'صيدلي', sub:'صيدلة إكلينيكية أو عامة' } };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- small icons ---------- */
+const ico = (d, s=20) => '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+const I = {
+  calc:'M4 5h16v14H4z M8 9h8 M8 13h3 M14 13h2 M8 17h3 M14 17h2',
+  pie:'M12 3a9 9 0 1 0 9 9h-9z',
+  bell:'M18 9a6 6 0 1 0-12 0c0 4.4-1.8 5.6-1.8 5.6h15.6S18 13.4 18 9 M10.2 19a2.1 2.1 0 0 0 3.6 0',
+  doc:'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5',
+  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21c0-4 3.6-6 8-6s8 2 8 6',
+  pill:'M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7z M7 10l7 7',
+  check:'M4 12.5l5 5L20 6.5'
+};
+
+/* ---------- views ---------- */
+function viewLanding(){
+  return '' +
+  '<section class="hero"><div class="wrap"><div class="hero-grid">' +
+    '<div class="hero-copy">' +
+    '<span class="badge">متابعة نقاط التعليم الطبي المستمر</span>' +
+    '<h1>نقاطك كلها في مكان واحد<em>من غير ورق ولا حسابات</em></h1>' +
+    '<p>تطبيق بيجمع شهاداتك، ويحسب نقاطك على قواعد المجلس، ويقولك ناقصك كام قبل ما الدورة تخلص — قبل ما تتقفل في مشكلة تجديد.</p>' +
+    '<div class="hero-cta">' +
+      '<a class="btn btn-solid" href="#/signup">إنشاء حساب</a>' +
+      '<a class="btn btn-solid" href="#/login">تسجيل الدخول</a>' +
+    '</div>' +
+    '<p class="hero-note">نسخة تجريبية كاملة على المتصفح — من غير بيانات حقيقية.</p>' +
+    '</div>' +
+    '<div class="hero-art">' +
+      '<div class="hero-ill" role="img" aria-label="رسم توضيحي: شهادة وسجل نقاط وقرص تقدم"><svg viewBox="0 0 720 470" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hRing" x1="330" y1="90" x2="610" y2="380" gradientUnits="userSpaceOnUse"><stop stop-color="#99F6E4"/><stop offset=".45" stop-color="#2DD4BF"/><stop offset="1" stop-color="#0D9488"/></linearGradient><linearGradient id="hDisc" x1="400" y1="150" x2="540" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#12324F"/><stop offset="1" stop-color="#0B2B3A"/></linearGradient><linearGradient id="hCard" x1="90" y1="150" x2="300" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8F4F3"/></linearGradient><linearGradient id="hPill" x1="470" y1="360" x2="600" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#5EEAD4"/><stop offset="1" stop-color="#14B8A6"/></linearGradient><radialGradient id="hGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(430 235) scale(230 210)"><stop stop-color="#5EEAD4" stop-opacity=".42"/><stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/></radialGradient><radialGradient id="hShadow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 410) scale(230 34)"><stop stop-color="#04201F" stop-opacity=".5"/><stop offset="1" stop-color="#04201F" stop-opacity="0"/></radialGradient></defs><circle cx="430" cy="235" r="205" fill="url(#hGlow)"/><ellipse cx="370" cy="410" rx="230" ry="30" fill="url(#hShadow)"/><g data-depth="-18"><g transform="rotate(-7 190 235)"><rect x="66" y="150" width="250" height="176" rx="26" fill="url(#hCard)"/><rect x="66.9" y="150.9" width="248.2" height="174.2" rx="25.4" stroke="#0B5F58" stroke-opacity=".10" stroke-width="1.8"/><rect x="96" y="182" width="96" height="13" rx="6.5" fill="#0B5F58" fill-opacity=".82"/><rect x="96" y="208" width="164" height="9" rx="4.5" fill="#0F172A" fill-opacity=".18"/><rect x="96" y="226" width="132" height="9" rx="4.5" fill="#0F172A" fill-opacity=".13"/><rect x="96" y="244" width="150" height="9" rx="4.5" fill="#0F172A" fill-opacity=".13"/><circle cx="262" cy="288" r="17" fill="#0D9488" fill-opacity=".14"/><path d="M254 288.5l5.6 5.6L271 282" stroke="#0B5F58" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></g><g data-depth="8"><circle cx="430" cy="235" r="112" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="24"/><path d="M430 123a112 112 0 0 1 79.2 191.2" stroke="url(#hRing)" stroke-width="24" stroke-linecap="round"/><circle cx="430" cy="235" r="86" fill="url(#hDisc)"/><circle cx="430" cy="235" r="86" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="1.6"/><path d="M430 193v84M388 235h84" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/></g><g data-depth="26"><g transform="rotate(18 528 372)"><rect x="470" y="352" width="120" height="42" rx="21" fill="#FFFFFF"/><path d="M470 373a21 21 0 0 1 21-21h39v42h-39a21 21 0 0 1-21-21Z" fill="url(#hPill)"/></g></g><g data-depth="34"><circle cx="612" cy="196" r="9" fill="#99F6E4"/><circle cx="638" cy="286" r="6" fill="#5EEAD4" fill-opacity=".8"/><circle cx="300" cy="108" r="7" fill="#5EEAD4" fill-opacity=".7"/></g></svg></div>' +
     '<div class="mock"><div class="mock-in">' +
       '<div class="mock-top"><span class="mock-tag">دورة 2022 – 2026</span><span>باقي 21 يوم</span></div>' +
       '<div class="mock-num">97 <span>من 250 نقطة</span></div>' +
@@ -738,6 +858,76 @@ function reveal(){
   window.addEventListener('load', sweep);
   setTimeout(sweep, 900);
 }
+
+
+/* ---------- mobile menu ---------- */
+(function(){
+  const burger = document.getElementById('burger');
+  const panel = document.getElementById('mnav');
+  if (!burger || !panel) return;
+  let lastFocus = null;
+  const open = () => {
+    lastFocus = document.activeElement;
+    panel.hidden = false;
+    requestAnimationFrame(() => panel.classList.add('open'));
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    const first = panel.querySelector('a');
+    if (first) first.focus({preventScroll:true});
+  };
+  const close = (returnFocus) => {
+    panel.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    setTimeout(() => { panel.hidden = true; }, 240);
+    if (returnFocus !== false && lastFocus) lastFocus.focus({preventScroll:true});
+  };
+  burger.addEventListener('click', () => {
+    burger.getAttribute('aria-expanded') === 'true' ? close() : open();
+  });
+  panel.addEventListener('click', (e) => { if (e.target.closest('a')) close(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') close();
+  });
+  // keep the panel clear of the sticky header and close it if the viewport grows
+  const place = () => {
+    const nav = document.querySelector('.nav');
+    if (nav) panel.style.top = Math.round(nav.getBoundingClientRect().bottom + 10) + 'px';
+  };
+  window.addEventListener('resize', () => {
+    place();
+    if (window.innerWidth > 900 && burger.getAttribute('aria-expanded') === 'true') close(false);
+  });
+  window.addEventListener('scroll', () => {
+    if (burger.getAttribute('aria-expanded') === 'true') close(false);
+  }, {passive:true});
+  place();
+})();
+
+/* ---------- hero illustration: scroll-linked depth ---------- */
+(function(){
+  const art = document.querySelector('.hero-ill');
+  if (!art || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layers = [...art.querySelectorAll('[data-depth]')];
+  if (!layers.length) return;
+  layers.forEach(l => { l.style.willChange = 'transform'; });
+  let raf = null;
+  const apply = () => {
+    raf = null;
+    const r = art.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const center = r.top + r.height / 2;
+    const p = Math.max(-1, Math.min(1, (vh / 2 - center) / (vh / 2 + r.height / 2)));
+    layers.forEach(l => {
+      const d = parseFloat(l.dataset.depth) || 0;
+      l.style.transform = 'translate3d(0,' + (p * d).toFixed(2) + 'px,0)';
+    });
+  };
+  const onScroll = () => { if (raf === null) raf = requestAnimationFrame(apply); };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  apply();
+})();
 
 /* ---------- Arabic / English switch ---------- */
 var EN = {
