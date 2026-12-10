@@ -24,6 +24,7 @@
   --sh-hi:0 1px 2px rgba(15, 23, 42,.06), 0 28px 60px -34px rgba(15, 23, 42,.55);
   --ease:cubic-bezier(.44,0,.56,1);
   --font-ui:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-ar:Arial, "Helvetica Neue", Helvetica, "Segoe UI", Roboto, "Noto Sans Arabic", "Geeza Pro", "Droid Arabic Naskh", sans-serif;
   --font-display:"Amiri","IBM Plex Sans Arabic",serif;
   --font-num:"IBM Plex Mono","IBM Plex Sans Arabic",ui-monospace,monospace;
 }
@@ -466,6 +467,24 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .rv{opacity:0;transform:translateY(20px)}
 .rv.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.band-track{animation:none}}
+
+/* ---------- Arabic type: Arial (user choice), Latin untouched ---------- */
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select{font-family:var(--font-ar);letter-spacing:0}
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .wordmark,
+html[dir="rtl"] .hero h1,
+html[dir="rtl"] .sec,
+html[dir="rtl"] .cta h2,
+html[dir="rtl"] .auth-card h1{font-family:var(--font-ar);letter-spacing:0;font-weight:700}
+html[dir="rtl"] h1,html[dir="rtl"] .hero h1{line-height:1.28}
+html[dir="rtl"] h2,html[dir="rtl"] .sec{line-height:1.34}
+html[dir="rtl"] body{line-height:1.75}
 </style>
 </head>
 <body>
