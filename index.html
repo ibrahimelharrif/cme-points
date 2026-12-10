@@ -693,6 +693,19 @@ function reveal(){
     if (el.getBoundingClientRect().top < vh * 0.94) requestAnimationFrame(() => el.classList.add('in'));
     else io.observe(el);
   });
+  // safety net: a fast jump (anchor link, scrollbar drag, deep link) can skip an element
+  // entirely so it never intersects. Reveal anything at or above the viewport bottom.
+  const sweep = () => {
+    const h = window.innerHeight || 800;
+    document.querySelectorAll('.rv:not(.in)').forEach(el => {
+      if (el.getBoundingClientRect().top < h * 0.98) el.classList.add('in');
+    });
+  };
+  window.addEventListener('scroll', sweep, {passive:true});
+  window.addEventListener('hashchange', sweep);
+  window.addEventListener('resize', sweep);
+  window.addEventListener('load', sweep);
+  setTimeout(sweep, 900);
 }
 
 /* ---------- Arabic / English switch ---------- */
@@ -806,4 +819,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-                    </html>
+    </html>
