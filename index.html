@@ -93,8 +93,8 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
 .hero{padding:74px 0 30px;text-align:center;color:#fff}
 .hero-grid{display:grid;gap:30px;align-items:center}
 .hero-art{position:relative}
-.hero-ill{width:100%;max-width:600px;margin-inline:auto}
-.hero-ill svg{width:100%;height:auto;display:block}
+.hero-img{width:100%;height:auto;display:block;border-radius:30px;
+  box-shadow:0 40px 80px -40px rgba(2,20,20,.9),0 0 0 1px rgba(255,255,255,.14)}
 .badge{
   display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;
   background:rgba(255,255,255,.94);color:#0F172A;font-size:11.5px;font-weight:600;
@@ -123,9 +123,12 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
   .hero-art{padding-bottom:10px}
 }
 @media(max-width:1023px){
-  .hero-art{margin:30px 0 0;position:relative}
-  .hero-ill{max-width:min(100%,470px);margin-inline:auto}
-  .hero .mock{position:relative;margin:-34px auto 0;width:min(330px,88%);z-index:2}
+  .hero-art{margin:36px calc(50% - 50vw) 0;position:relative;padding-bottom:4px}
+  .hero-img{width:100%;height:clamp(210px,54vw,330px);object-fit:cover;object-position:56% 42%;
+    border-radius:0;box-shadow:none}
+  .hero-art::after{content:"";position:absolute;inset-inline:0;bottom:0;height:66%;pointer-events:none;
+    background:linear-gradient(to top,#0B5F58 4%,rgba(11,95,88,.62) 44%,rgba(11,95,88,0) 100%)}
+  .hero .mock{position:relative;margin:-62px auto 0;width:min(330px,88%);z-index:2}
 }
 
 /* ---------- phone / progress mock ---------- */
