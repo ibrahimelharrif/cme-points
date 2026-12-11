@@ -207,11 +207,12 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
 .ann i::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:currentColor}
 .ann.r i::after{left:-2px}
 .ann.l i::after{right:-2px}
-.ann b{font-weight:600}
+.ann b{font-weight:600;color:#fff;background:rgba(6,44,46,.62);padding:3px 8px;border-radius:99px;line-height:1.35}
 .ann .l-short{display:none}
 @media(max-width:1023px){
   .ann{font-size:8.5px}
   .ann-in{gap:4px}
+  .ann b{padding:2px 6px}
   .ann i{--lw:8px}
   .ann i::after{width:4px;height:4px;margin-top:-2px}
   .ann .l-long{display:none}
@@ -1247,4 +1248,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-          </html>
+       </html>
