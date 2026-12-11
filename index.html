@@ -146,7 +146,8 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
   .hero-stat{
     position:absolute;right:calc(50% + 116px);top:-21px;width:290px;z-index:2;display:block;
     background:#fff;border:1px solid rgba(15,23,42,.09);border-radius:24px;
-    box-shadow:0 1px 2px rgba(15,23,42,.05),0 26px 54px -30px rgba(2,20,20,.85);padding:16px 16px 15px;text-align:start;color:#0F172A
+    box-shadow:0 1px 2px rgba(15,23,42,.05),0 26px 54px -30px rgba(2,20,20,.85);padding:16px 16px 15px;text-align:start;color:#0F172A;
+    transform:translateX(calc((var(--sc,1) - 1) * -160px))
   }
 }
 .hs-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:#45607A}
@@ -1224,4 +1225,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-        </html>
+    </html>
