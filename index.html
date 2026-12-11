@@ -128,7 +128,7 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
 .hero p.hero-note{margin:14px 0 0;max-width:none;font-size:12px;line-height:1.5;color:#fff;display:inline-flex;align-items:center;padding:5px 12px;border-radius:99px;background:rgba(6,44,46,.62)}
 
 @media(min-width:1024px){
-  .hero{padding:62px 0 140px;text-align:center}
+  .hero{padding:62px 0 150px;text-align:center}
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px;justify-items:center;align-items:start}
   .hero-copy{max-width:840px;margin-inline:auto}
   .hero h1{font-size:clamp(44px,4.2vw,62px);line-height:1.2;max-width:none;margin:22px auto 0;text-wrap:balance}
@@ -136,7 +136,7 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
   .hero-cta{justify-content:center;gap:14px;margin-top:34px}
   .hero-cta .btn{min-height:54px;padding:17px 34px;font-size:16.5px}
   .hero-note{margin-inline:auto}
-  .hero-art{width:100%;padding-bottom:4px;margin-top:clamp(0px,calc(100vh - 670px),560px)}
+  .hero-art{width:100%;padding-bottom:4px;margin-top:24px}
   .hero-ill{max-width:520px;margin-inline:auto;--pk:1.42}
   .hero .mock{position:relative;margin:-78px auto 0;width:272px;z-index:2}
 }
@@ -162,9 +162,9 @@ html[dir="rtl"] .nav-links{font-size:15px;letter-spacing:.01em}
 .hs-bar{height:6px;border-radius:99px;background:#E6EDF2;margin-top:13px;overflow:hidden}
 .hs-bar i{display:block;height:100%;width:39%;border-radius:99px;background:linear-gradient(90deg,#14B8A6,#99F6E4)}
 @media(max-width:1023px){
-  .hero{padding:62px 0 100px}
+  .hero{padding:62px 0 90px}
   .hero-ill{--pk:1.24}
-  .hero-art{margin:clamp(0px,calc(100vh - 606px),560px) 0 0;position:relative}
+  .hero-art{margin:28px 0 0;position:relative}
   .hero-ill{max-width:min(100%,460px);margin-inline:auto}
   .hero .mock{position:relative;margin:-52px auto 0;width:min(330px,88%);z-index:2}
 }
@@ -917,7 +917,7 @@ function reveal(){
 /* ---------- hero mockup: peeks from the fold, grows with scroll, settles back ---------- */
 (function(){
   var root = document.documentElement;
-  var RANGE = 880;
+  var RANGE = 520;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     root.style.setProperty('--hp', '1'); root.style.setProperty('--sc', '1'); root.style.setProperty('--inv', '1'); return;
   }
@@ -1220,4 +1220,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-                              </html>
+        </html>
