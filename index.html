@@ -423,8 +423,8 @@ footer{background:#fff;border-top:1px solid rgba(15,23,42,.08);padding:0 0 34px;
   .nav-actions .btn{padding:0 12px;min-height:38px;font-size:12.5px;white-space:nowrap}
   .nav-actions{gap:6px}
   .btn-lang{min-height:34px;padding:0 10px;font-size:12px}
-  .hero-cta{flex-direction:column;align-items:stretch;gap:12px}
-  .hero-cta .btn{flex:0 0 auto;width:100%}
+  .hero-cta{flex-direction:column;align-items:center;gap:12px}
+  .hero-cta .btn{flex:0 0 auto;width:auto}
   .roles{grid-template-columns:1fr}
   .auth-card{padding:24px 18px 20px;border-radius:26px}
 }
@@ -646,8 +646,8 @@ function viewLanding(){
     '<h1>نقاطك كلها في مكان واحد</h1>' +
     '<p>منصة بتجمع نشاطات التطوير المهني المستمر، ويحسب نقاطك على قواعد المجلس الصحي</p>' +
     '<div class="hero-cta">' +
-      '<a class="btn btn-ghost" href="#/signup">إنشاء حساب</a>' +
-      '<a class="btn btn-solid" href="#/login">تسجيل الدخول</a>' +
+      '<a class="btn btn-solid" href="#/signup">إنشاء حساب</a>' +
+      '<a class="btn btn-ghost" href="#/login">تسجيل الدخول</a>' +
     '</div>' +
     '<p class="hero-note">نسخة تجريبية كاملة على المتصفح — من غير بيانات حقيقية.</p>' +
     '</div>' +
@@ -1224,4 +1224,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-  </html>
+            </html>
