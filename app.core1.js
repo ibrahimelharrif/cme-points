@@ -134,7 +134,7 @@ function setView(key, opts){
   state.view = key;
   if (changed && !window.__histNav){ try{ history.pushState({ v:key }, '', '#/' + key); }catch(e){} }
   window.__histNav = false;
-  const t = TITLES[key] || TITLES.home;
+  const t = (key === 'account' && state.signup) ? ['إنشاء حساب','أربع خطوات وتدخل على حسابك'] : (TITLES[key] || TITLES.home);
   $('#ttl').textContent = (key === 'home') ? TITLES.homeName : t[0];
   $('#sub').textContent = t[1];
   renderNav();
@@ -806,13 +806,16 @@ function settingsCard(){
       }).join('') + '</div></div>' +
   '</section>';
 }
+function accHead(){
+  return state.signup ? '' : (specLabel() + settingsCard());
+}
 function viewAccount(){
   const lic = LICENCE || '';
   const step = accStep();
   if ((!lic || state.signup) && step < 5){
     const d = accDraft();
     if (step === 1){
-      return '<div class="stack view-in">' + specLabel() + settingsCard() + accCard(
+      return '<div class="stack view-in">' + accHead() + accCard(
         '<div class="card-head"><h2>اختار تخصصك</h2></div>' +
         '<p class="muted tiny">كل تخصص ليه جدول نقاط وسقوف مختلفة، والتخصص بيتحدد مرة واحدة.</p>' +
         '<div class="acc-specs">' + SPECIALTIES.map(function(sp){
@@ -821,7 +824,7 @@ function viewAccount(){
         '<div class="acc-actions"><button class="btn" onclick="if(!accDraft().spec){toast(\'اختار تخصصك الأول\');}else{accGo(2);}">التالي</button></div>', 1);
     }
     if (step === 2){
-      return '<div class="stack view-in">' + specLabel() + settingsCard() + accCard(
+      return '<div class="stack view-in">' + accHead() + accCard(
         '<div class="card-head"><h2>بياناتك</h2></div>' +
         '<p class="muted tiny">' + (d.spec ? (SPECIALTIES.find(function(x){return x.key===d.spec;})||{}).name : '') + '</p>' +
         '<div class="acc-field"><label class="acc-lab" for="accName">الاسم</label><input class="lic-in" id="accName" value="' + esc(d.name || '') + '"><div class="acc-err" id="ae-accName"></div></div>' +
@@ -850,7 +853,7 @@ function viewAccount(){
     ['التخصص', liName(s.name)],
     ['رقم الموبايل', accountPhone() ? '<span dir="ltr">' + esc(accountPhone()) + '</span>' : '—']
   ];
-  return '<div class="stack view-in">' + specLabel() + settingsCard() +
+  return '<div class="stack view-in">' + accHead() +
     '<section class="card acc-card">' +
       '<div class="card-head"><h2>بياناتك</h2></div>' +
       rows.map(function(r){ return '<div class="acc-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') +
