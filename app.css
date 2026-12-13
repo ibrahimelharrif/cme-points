@@ -694,3 +694,5 @@ html[dir="rtl"] body{line-height:1.75}
 .src-line{text-align:center;padding:2px 6px 6px;letter-spacing:0}
 .src-line a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .plat-sub.is-asked{background:transparent;border-color:var(--line);color:var(--ink-2);display:inline-flex;align-items:center;gap:5px}
+.tag.smp{background:var(--lav);color:var(--lav-ink);border:1px solid rgba(11,95,88,.18)}
+.evt-tags{display:inline-flex;align-items:center;gap:6px}
