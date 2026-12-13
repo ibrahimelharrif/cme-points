@@ -707,3 +707,5 @@ html[dir="rtl"] body{line-height:1.75}
 .cert-dl:active{transform:scale(.96)}
 .head-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .btn.ghost.sm{min-height:36px;padding:0 14px;font-size:12.5px;gap:6px;display:inline-flex;align-items:center}
+.btn.ghost.danger{color:var(--danger);border-color:rgba(180,60,60,.28)}
+.btn.ghost.danger:hover{background:var(--danger-wash)}
