@@ -3,6 +3,7 @@ function evtSheetHTML(){
   if (!it) return '';
   const s = spec();
   const rows = rowsOfKind(state.spec, it.kind);
+  const one = rowForItem(state.spec, it);
   const fact = (k, v) => '<div class="fact"><span>' + k + '</span><b>' + v + '</b></div>';
   return '<div class="sheet-bg" data-sheetclose="1"></div>' +
     '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + it.name + '">' +
@@ -13,10 +14,10 @@ function evtSheetHTML(){
         fact('المكان', (it.gov && it.gov !== it.place) ? it.place + ' · ' + it.gov : it.place) +
         fact('التاريخ', it.date) +
         fact('المدة', it.hours ? it.hours + ' ساعة' : 'مش مرتبط بساعات') +
-        fact('النقاط', rateSummary(rows)) +
-        fact('التسجيل', 'من صفحة الجهة، ويقفل قبل النشاط بـ 3 أيام') +
+        fact('النقاط', one ? (one[1] + (one[2] ? ' · ' + one[2] : '')) : rateSummary(rows)) +
+        fact('التسجيل', 'من الجهة اللي بتنظّم النشاط') +
       '</div>' +
-      (rows.length > 1 ? '<div class="evt-rules">' + rows.map(r => '<span>' + r[0] + ' · ' + r[1] + ' · ' + r[2] + '</span>').join('') + '</div>' : '') +
+      (!one && rows.length > 1 ? '<div class="evt-rules">' + rows.map(r => '<span>' + r[0] + ' · ' + r[1] + (r[2] ? ' · ' + r[2] : '') + '</span>').join('') + '</div>' : '') +
       '<div class="sheet-acts"><button class="btn" data-evtreg="' + it.id + '">سجّل في النشاط</button><button class="btn ghost" data-sheetclose="1">إغلاق</button></div>' +
     '</div>';
 }
@@ -342,7 +343,7 @@ var EN = {
 "ابدأ بدورتك الحالية":"Start your current cycle","وشوف ناقصك كام":"and see what is missing",
 "حساب تجريبي في دقيقة: اختار طبيب أو صيدلي، إيميل وباسورد، وكود تحقق بيظهرلك على الشاشة.":"A demo account in a minute: pick doctor or pharmacist, email and password, and a code shown on screen.",
 "عندي حساب":"I have an account","الرئيسية":"Home","الداشبورد":"Dashboard","الأنشطة":"Activities","شهاداتي":"Certificates","التنبيهات":"Alerts",
-"أحدث الأنشطة":"Latest activities","مسجّلة":"Recorded","من شهاداتك":"from your certificates","تخصصك من التسجيل":"your specialty, set at registration","شهاداتك محفوظة عندك بنقاطها":"Your certificates, saved with their points","المنصات والمراكز المعتمدة":"Platforms and centres","طريقة حساب النقاط":"How points work","المراكز":"Centres","طريقة الحساب":"How it works",
+"أحدث الأنشطة":"Latest activities","مؤتمرات":"Conferences","ورش عمل":"Workshops","دورات":"Courses","محاضرات":"Lectures","ندوات":"Seminars","أيام علمية":"Scientific days","الجيزة":"Giza","القليوبية":"Qalyubia","الشرقية":"Sharqia","المنوفية":"Monufia","البحيرة":"Beheira","المنيا":"Minya","سوهاج":"Sohag","مسجّلة":"Recorded","من شهاداتك":"from your certificates","تخصصك من التسجيل":"your specialty, set at registration","شهاداتك محفوظة عندك بنقاطها":"Your certificates, saved with their points","المنصات والمراكز المعتمدة":"Platforms and centres","طريقة حساب النقاط":"How points work","المراكز":"Centres","طريقة الحساب":"How it works",
 "مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته":"Conferences and workshops open now, plus what you logged","الجهات اللي نشاطها بيتحسب، مرتبة بالفئة":"Bodies whose activity counts, grouped by category","إزاي النقطة بتتحسب، والسقف بيقصّ إمتى":"How a point is counted, and when the cap bites",
 "جهة في الدليل":"bodies listed","الكل":"All","جهة":"bodies","متاح":"Open","حتى":"up to","نشاط متاح":"activities open","الجدول مش متاح":"Table not available",
 "آخر النشاطات المسجلة":"Recently logged","أضف شهادة":"Add certificate","شهادة":"certificates","صفر نقطة":"zero points",
