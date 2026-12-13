@@ -713,6 +713,9 @@ try{
   const whoSub = document.querySelector('.who span'); if (whoSub) whoSub.textContent = spec().name;
 }catch(e){}
 try{
+  if ((location.hash || '').replace(/^#\/?/, '') === 'signup'){
+    state.signup = true; state.accStep = 1; state.accDraft = {}; state.view = 'account';
+  }
   const rv = routeFromHash();
   if (rv) state.view = rv;
   state.view = state.view || 'home';
