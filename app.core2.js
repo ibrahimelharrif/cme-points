@@ -690,7 +690,7 @@ var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click'
   var b = document.getElementById(id);
   if (b) b.addEventListener('click', function(){
     try{ localStorage.removeItem('cme.session'); }catch(e){}
-    location.href = 'auth.html#/login';
+    location.href = './#/login';
   });
 });
 try{
