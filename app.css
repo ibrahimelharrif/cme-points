@@ -740,3 +740,5 @@ html[dir="rtl"] body{line-height:1.75}
 .acc-actions{display:flex;gap:10px;margin-top:8px}
 .acc-actions .btn{flex:1}
 .btn.ghost{background:#fff;color:#0B5F58;border:1px solid #D9E2E6}
+
+.acc-card{padding-bottom:18px}
