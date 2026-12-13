@@ -49,7 +49,7 @@ const TITLES = {
   get homeName(){ return 'أهلا ' + displayName(); },
   activities:['أحدث الأنشطة','مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته'],
   centers:['المنصات والمراكز المعتمدة','منصات مذكورة في صفحات المجلس، والفئات جاهزة لسجل الجهات'],
-  calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والسقف بيقصّ إمتى'],
+  calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والحد الأقصى بيقصّ إمتى'],
   certificates:['شهاداتي','شهاداتك محفوظة عندك بنقاطها'],
   account:['الإعدادات','اللغة، الثيم، وتاريخ ترخيصك'],
   alerts:['التنبيهات','حاجات محتاجة منك قرار قبل ' + (LICENCE ? cycleEndLabel() : 'نهاية النقاط')]
@@ -638,12 +638,12 @@ function ruleDetail(r, t){
   else if (/ساعة/.test(rate)) lines.push('الحساب بالساعة: ' + rate + '، والمدة بتتحسب من الشهادة.');
   else if (/لكل/.test(rate)) lines.push('الحساب لكل نشاط مش لكل ساعة: ' + rate + '.');
   else if (rate) lines.push('القيمة في الجدول: ' + rate + '.');
-  if (/أقصى/.test(cap)) lines.push('السقف بيلغي الزيادة: ' + cap + '، وأي حاجة فوقه مش بتتحسب.');
+  if (/أقصى/.test(cap)) lines.push('الحد الأقصى بيلغي الزيادة: ' + cap + '، وأي حاجة فوقه مش بتتحسب.');
   else if (cap) lines.push('الشرط المرتبط بالبند: ' + cap + '.');
   return '<div class="rule-detail">' +
       '<div class="rd-line"><span>نص المجلس</span><b>' + r[0] + '</b></div>' +
       '<div class="rd-line"><span>النقاط</span><b>' + rate + '</b></div>' +
-      (cap ? '<div class="rd-line"><span>السقف / الشرط</span><b>' + cap + '</b></div>' : '') +
+      (cap ? '<div class="rd-line"><span>الحد الأقصى / الشرط</span><b>' + cap + '</b></div>' : '') +
       lines.map(x => '<p class="rd-note">' + x + '</p>').join('') +
       '<p class="rd-src">المصدر: <span dir="ltr">' + t.url + '</span></p>' +
     '</div>';
