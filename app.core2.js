@@ -8,8 +8,8 @@ function evtSheetHTML(){
   return '<div class="sheet-bg" data-sheetclose="1"></div>' +
     '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + it.name + '">' +
       '<div class="sheet-grip"></div>' +
-      '<div class="sheet-h"><b>' + it.name + '</b><span class="evt-kind">' + KIND_LABEL[it.kind] + '</span></div>' +
-      '<div class="sheet-meta">' + it.org + '</div>' +
+      '<div class="sheet-h"><b>' + it.name + '</b><span class="tag smp">نموذج</span></div>' +
+      '<div class="sheet-meta">' + it.org + ' · نموذج للعرض، مش نشاط معتمد على صفحات المجلس</div>' +
       '<div class="evt-facts">' +
         fact('المكان', (it.gov && it.gov !== it.place) ? it.place + ' · ' + it.gov : it.place) +
         fact('التاريخ', it.date) +
