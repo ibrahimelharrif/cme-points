@@ -576,7 +576,7 @@ textarea.input{resize:vertical;min-height:64px}
 .band-track span{font-family:var(--font-display);font-size:58px;line-height:1.15;color:#0F172A;font-weight:700}
 .band-track i{font-style:normal;font-size:40px;color:var(--deep-a);opacity:.55}
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.side{background:var(--shell)}
+.side{background:var(--brand)}
 .brand{color:#fff}
 .nav-item{border-radius:14px}
 .nav-item[aria-current="page"]{background:#fff;color:var(--deep-b)}
