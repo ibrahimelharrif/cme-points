@@ -62,15 +62,10 @@ function viewLogin(){
 function route(){
   const h = (location.hash || '#/').replace(/^#/, '');
   const root = $('#root');
-  if (h === '/signup' || h === '/verify'){
-    if (h === '/verify'){ const p = store.pending() || {}; p.step = 3; store.setPending(p); }
-    root.innerHTML = viewSignup();
-    document.title = 'إنشاء حساب — DrPoints';
-    bindSignup();
-  } else if (h === '/login'){
-    root.innerHTML = viewLogin();
-    document.title = 'تسجيل الدخول — DrPoints';
-    bindLogin();
+  if (h === '/signup' || h === '/verify' || h === '/login'){
+    /* no account screens any more: the app opens on its tabs */
+    location.replace('app.html#/home');
+    return;
   } else {
     root.innerHTML = viewLanding();
     document.title = 'DrPoints — رصيدك من التعليم الطبي المستمر في مكان واحد';
