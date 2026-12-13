@@ -749,11 +749,16 @@ function viewCerts(){
   const pts = state.certs.reduce((a,c) => a + (c.points || 0), 0);
   const tiles = state.certs.map(c =>
     '<div class="card cert" data-cert="' + c.id + '" role="button" tabindex="0" aria-label="' + esc(certLine(c.title)) + '">' +
-      '<span class="cert-top"><b>' + certLine(c.title) + '</b></span>' +
-      '<span class="cert-sub">' + esc(c.provider || '') + ' · ' + esc(c.date || '') + '</span>' +
-      '<span class="cert-foot"><span class="pts-pill">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
-        '<span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span>' +
-        '<button class="cert-dl" data-dl="' + c.id + '" aria-label="تحميل" title="تحميل">' + svg(DL_ICON, 14) + '</button></span>' +
+      '<span class="cert-thumb">' + (c.img ? '<img src="' + c.img + '" alt="صورة الشهادة">' : sic('certificates', 20)) + '</span>' +
+      '<span class="cert-body">' +
+        '<span class="cert-top"><b>' + certLine(c.title) + '</b><span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span></span>' +
+        '<span class="cert-sub">' + esc(c.provider || '') + ' · ' + esc(c.date || '') + '</span>' +
+        '<span class="cert-foot"><span class="pts-pill">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
+          '<span class="cert-acts">' +
+            '<button class="cert-dl" data-dl="' + c.id + '" aria-label="تحميل الشهادة" title="تحميل">' + svg(DL_ICON, 15) + '</button>' +
+            '<span class="cert-more">' + svg(I.chev, 14) + '</span>' +
+          '</span></span>' +
+      '</span>' +
     '</div>').join('');
   return '<div class="stack view-in certs">' +
     '<section class="card certs-head">' +
@@ -763,6 +768,6 @@ function viewCerts(){
         '<button class="btn" data-addcert="1">' + svg(I.plus, 17) + ' أضف شهادة</button>' +
       '</div></div>' +
     '</section>' +
-    '<div class="certs-grid">' + tiles + '</div>' +
+    tiles +
   '</div>';
 }
