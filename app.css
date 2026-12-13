@@ -723,3 +723,20 @@ html[dir="rtl"] body{line-height:1.75}
 .acc-row span{color:var(--ink-3)}
 .acc-row b{font-weight:600;color:var(--ink)}
 .acc-cycle{margin-top:10px;border-top:1px solid var(--line-2);padding-top:6px}
+
+/* account creation wizard */
+.acc-dots{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+.acc-dots i{width:6px;height:6px;border-radius:99px;background:var(--line-2)}
+.acc-dots i.on{background:#0B5F58}
+.acc-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 16px}
+.acc-spec{padding:15px 10px;border-radius:16px;border:1px solid #D9E2E6;background:#fff;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
+.acc-spec[aria-pressed="true"]{border-color:#0B5F58;background:#E6F6F2;color:#0B5F58}
+.acc-field{margin-bottom:12px}
+.acc-lab{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.acc-field .lic-in{width:100%}
+.acc-err{display:none;font-size:11.5px;color:#B42318;margin-top:5px}
+.acc-field.bad .acc-err{display:block}
+.acc-field.bad .lic-in{border-color:#B42318}
+.acc-actions{display:flex;gap:10px;margin-top:8px}
+.acc-actions .btn{flex:1}
+.btn.ghost{background:#fff;color:#0B5F58;border:1px solid #D9E2E6}
