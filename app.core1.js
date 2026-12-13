@@ -635,6 +635,7 @@ function licencePointer(){
     '<button class="btn sm" data-nav="account">افتح الإعدادات</button></section>';
 }
 function accDraft(){ state.accDraft = state.accDraft || {}; return state.accDraft; }
+function accDemoCode(){ var d = accDraft(); if (!d.code) d.code = String(Math.floor(100000 + Math.random() * 900000)); return d.code; }
 function accStep(){ return state.accStep || 1; }
 function accPickSpec(k){ accDraft().spec = k; setView('account', { animate:false }); accTop(); }
 function accTop(){ try{ window.scrollTo({ top:0, left:0, behavior:'auto' }); }catch(e){ window.scrollTo(0,0); } }
@@ -671,12 +672,21 @@ function accValidate2(){
 }
 function accValidate3(){
   var d = accDraft();
+  var el = document.getElementById('accCode');
+  var v = ((el && el.value) || '').replace(/\D/g, '');
+  if (v.length !== 6){ accSetErr('accCode', 'اكتب الست أرقام اللي فوق'); accFocusFirstBad(); return; }
+  if (v !== accDemoCode()){ accSetErr('accCode', 'الكود مش مطابق، بص على الكود الظاهر فوق'); accFocusFirstBad(); return; }
+  accSetErr('accCode', '');
+  accGo(4);
+}
+function accValidate4(){
+  var d = accDraft();
   var lic = (document.getElementById('accLic') || {}).value || '';
   if (!lic) { accSetErr('accLic', 'تاريخ الإصدار مطلوب، والنقاط بتتحسب منه'); accFocusFirstBad(); return; }
   var dt = new Date(lic + 'T00:00:00'), now = new Date();
   if (isNaN(dt.getTime())) { accSetErr('accLic', 'التاريخ مش مفهوم'); accFocusFirstBad(); return; }
   if (dt.getTime() > now.getTime()) { accSetErr('accLic', 'التاريخ في المستقبل، اكتب تاريخ الإصدار'); accFocusFirstBad(); return; }
-  if (dt.getFullYear() < 1960) { accSetErr('accLic', 'التاريخ قديم بشكل غير منطقي'); accFocusFirstBad(); return; }
+  if (dt.getFullYear() < 1960) { accSetErr('accLic', 'تاريخ قديم بشكل غير منطقي'); accFocusFirstBad(); return; }
   accSetErr('accLic', '');
   d.lic = lic;
   try{
@@ -687,11 +697,12 @@ function accValidate3(){
     localStorage.setItem('cme.session', JSON.stringify({ name:d.name, email:d.email, spec:d.spec }));
     localStorage.setItem('cme.licence', lic);
   }catch(e){}
-  state.accStep = 4;
+  state.signup = false; state.accStep = 1; state.accDraft = {};
+  try{ location.hash = '#/home'; }catch(e){}
   location.reload();
 }
 function accCard(inner, step){
-  var dots = '<div class="acc-dots"><i class="' + (step>=1?'on':'') + '"></i><i class="' + (step>=2?'on':'') + '"></i><i class="' + (step>=3?'on':'') + '"></i></div>';
+  var dots = '<div class="acc-dots"><i class="' + (step>=1?'on':'') + '"></i><i class="' + (step>=2?'on':'') + '"></i><i class="' + (step>=3?'on':'') + '"></i><i class="' + (step>=4?'on':'') + '"></i></div>';
   return '<section class="card acc-card">' + dots + inner + '</section>';
 }
 
@@ -715,7 +726,7 @@ function settingsCard(){
 function viewAccount(){
   const lic = LICENCE || '';
   const step = accStep();
-  if (!lic && step < 4){
+  if ((!lic || state.signup) && step < 5){
     const d = accDraft();
     if (step === 1){
       return '<div class="stack view-in">' + specLabel() + settingsCard() + accCard(
@@ -736,11 +747,19 @@ function viewAccount(){
         '<div class="acc-field"><label class="acc-lab" for="accPass">كلمة السر</label><input class="lic-in" id="accPass" type="password" dir="ltr"><div class="acc-err" id="ae-accPass"></div></div>' +
         '<div class="acc-actions"><button class="btn sm ghost" onclick="accGo(1)">رجوع</button><button class="btn sm" onclick="accValidate2()">التالي</button></div>', 2);
     }
-    return '<div class="stack view-in">' + specLabel() + settingsCard() + accCard(
-      '<div class="card-head"><h2>تاريخ إصدار ترخيص المزاولة</h2></div>' +
+    if (step === 3){
+      return '<div class="stack view-in">' + specLabel() + accCard(
+        '<div class="card-head"><h2>كود التحقق</h2></div>' +
+        '<p class="muted tiny">بنأكد إن ' + (d.phone ? esc(d.phone) : 'رقمك') + ' و' + (d.email ? esc(d.email) : 'إيميلك') + ' بتوعك.</p>' +
+        '<div class="demo-note"><b>ديمو</b><span>مفيش سيرفر ولا إيميل ولا رسالة في النسخة دي، فالكود ظاهر هنا بدل ما يتبعت: <b dir="ltr">' + accDemoCode() + '</b></span></div>' +
+        '<div class="acc-field"><label class="acc-lab" for="accCode">الكود</label><input class="lic-in" id="accCode" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000" autocomplete="one-time-code"><div class="acc-err" id="ae-accCode"></div></div>' +
+        '<div class="acc-actions"><button class="btn sm ghost" onclick="accGo(2)">رجوع</button><button class="btn sm" onclick="accValidate3()">تأكيد</button></div>', 3);
+    }
+    return '<div class="stack view-in">' + specLabel() + accCard(
+      '<div class="card-head"><h2>تاريخ مزاولة المهنة</h2></div>' +
       '<p class="muted tiny">نقاطك الخمس سنين بتبدأ من التاريخ ده، وطلب التجديد قبله بـ ٦ شهور.</p>' +
       '<div class="acc-field"><label class="acc-lab" for="accLic">التاريخ</label><input class="lic-in" id="accLic" type="date" lang="ar" value="' + esc(d.lic || '') + '"><div class="acc-err" id="ae-accLic"></div></div>' +
-      '<div class="acc-actions"><button class="btn sm ghost" onclick="accGo(2)">رجوع</button><button class="btn sm" onclick="accValidate3()">احفظ وابدأ</button></div>', 3);
+      '<div class="acc-actions"><button class="btn sm ghost" onclick="accGo(3)">رجوع</button><button class="btn sm" onclick="accValidate4()">تم</button></div>', 4);
   }
   const s = spec();
   const rows = [
