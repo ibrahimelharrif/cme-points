@@ -69,7 +69,7 @@ function countUp(el, to, dur){
 
 /* ---------------- shell ---------------- */
 function renderNav(){
-  const badge = state.certs.filter(c => c.status === 'review').length;
+  const badge = 0;
   const badgeHtml = badge ? '<span class="nav-badge">' + badge + '</span>' : '';
   const html = NAV.map(n =>
     '<button class="nav-item" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
@@ -193,8 +193,7 @@ function viewHome(){
   const remaining = Math.max(0, total - earned);
   const pct = total ? Math.min(100, Math.round(earned / total * 100)) : 0;
   const yearsOn = state.years.filter(y => y.p > 0).length;
-  const review = state.certs.filter(c => c.status === 'review');
-  const reviewPts = review.reduce((a,c) => a + c.points, 0);
+  const recPts = state.certs.reduce((a,c) => a + (c.points || 0), 0);
   const met = total > 0 && earned >= total;
   const catTotal = Object.values(state.cats).reduce((a,b)=>a+b,0) || 1;
 
@@ -213,7 +212,7 @@ function viewHome(){
     '<div class="hero-foot"><span>' + remaining + ' نقطة باقية</span><span>' + pct + '%</span></div>' +
     '<div class="hero-split">' +
       '<div><b>' + earned + '</b><span>مؤكدة</span></div>' +
-      '<div><b>' + reviewPts + '</b><span>قيد المراجعة</span></div>' +
+      '<div><b>' + recPts + '</b><span>من شهاداتك</span></div>' +
       '<div><b>' + yearsOn + ' من 5</b><span>سنين فيها نشاط</span></div>' +
     '</div>' +
   '</section>' +
@@ -535,15 +534,14 @@ function viewCalc(){
   return '<div class="stack view-in">' + specLabel() + intro + groups + notes + shared + '</div>';
 }
 
-const CERT_LABELS = { counted:'محتسبة', review:'قيد المراجعة', rejected:'مرفوضة' };
-const CERT_CLS = { counted:'ok', review:'wait', rejected:'no' };
+const CERT_LABELS = { recorded:'مسجّلة' };
+const CERT_CLS = { recorded:'ok' };
 
 function viewCerts(){
-  const counted = state.certs.filter(c => c.status === 'counted').length;
-  const review = state.certs.filter(c => c.status === 'review').length;
+  const pts = state.certs.reduce((a,c) => a + (c.points || 0), 0);
   return '<div class="stack view-in certs">' +
     '<section class="card certs-head">' +
-      '<div class="ch"><div><b>' + state.certs.length + ' شهادة</b><span>' + counted + ' محتسبة · ' + review + ' قيد المراجعة</span></div>' +
+      '<div class="ch"><div><b>' + state.certs.length + ' شهادة</b><span>محفوظة عندك · ' + pts + ' نقطة</span></div>' +
       '<button class="btn" data-addcert="1">' + svg(I.plus, 17) + ' أضف شهادة</button></div>' +
     '</section>' +
     state.certs.map(c =>
