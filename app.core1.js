@@ -51,6 +51,7 @@ const TITLES = {
   calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والسقف بيقصّ إمتى'],
   certificates:['شهاداتي','شهاداتك محفوظة عندك بنقاطها'],
   account:['الإعدادات','اللغة، الثيم، وتاريخ ترخيصك'],
+  login:['تسجيل الدخول','ادخل بحسابك اللي على الجهاز ده'],
   alerts:['التنبيهات','حاجات محتاجة منك قرار قبل ' + (LICENCE ? cycleEndLabel() : 'نهاية النقاط')]
 };
 
@@ -83,6 +84,7 @@ function countUp(el, to, dur){
 
 /* ---------------- shell ---------------- */
 function renderNav(){
+  if (state.view === 'login'){ try{ $('#nav').innerHTML = ''; $('#tabbar').innerHTML = ''; }catch(e){} return; }
   const badge = 0;
   const badgeHtml = badge ? '<span class="nav-badge">' + badge + '</span>' : '';
   const html = NAV.map(n =>
@@ -123,7 +125,7 @@ window.addEventListener('resize', () => syncBand(), { passive:true });
 window.addEventListener('load', () => syncBand());
 
 /* ---- one hash address per tab: reload, bookmark, share, and back all work ---- */
-const ROUTE_KEYS = ['home','activities','centers','certificates','account','calc','alerts'];
+const ROUTE_KEYS = ['home','activities','centers','certificates','account','calc','alerts','login'];
 function routeFromHash(){ const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTE_KEYS.indexOf(h) > -1 ? h : ''; }
 
 function setView(key, opts){
@@ -159,6 +161,7 @@ function render(){
   if (state.view === 'calc') return viewCalc();
   if (state.view === 'certificates') return viewCerts();
   if (state.view === 'account') return viewAccount();
+  if (state.view === 'login') return viewSignin();
   return viewAlerts();
 }
 
@@ -263,7 +266,7 @@ function viewHome(){
       '<span>' + (s.demo ? 'الجدول مش مضاف هنا لسه، والتطبيق بيقول كده بدل ما يخترع أرقام.' : 'صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط ولا سقوف. التطبيق بيقول كده بدل ما يخترع أرقام.') + '</span></div></div>';
   }
 
-  return '<div class="stack view-in">' + themeStrip() + specLabel() + lvlRow() +
+  return '<div class="stack view-in">' + specLabel() + lvlRow() +
 
   '<section class="hero">' +
     '<div class="hero-top"><span>' + (LICENCE ? 'نقاطك ' + CYCLE : 'حدد تاريخ إصدار ترخيصك') + '</span>' + (LICENCE ? '<span class="pill">باقي ' + DAYS_LEFT + ' يوم</span>' : '') + '</div>' +
@@ -689,21 +692,74 @@ function accValidate4(){
   if (dt.getFullYear() < 1960) { accSetErr('accLic', 'تاريخ قديم بشكل غير منطقي'); accFocusFirstBad(); return; }
   accSetErr('accLic', '');
   d.lic = lic;
-  try{
-    var list = JSON.parse(localStorage.getItem('cme.accounts') || '[]');
-    list = (Array.isArray(list) ? list : []).filter(function(a){ return a && a.email !== d.email; });
-    list.push({ name:d.name, email:d.email, phone:d.phone, spec:d.spec, licence:lic, at:Date.now() });
-    localStorage.setItem('cme.accounts', JSON.stringify(list));
-    localStorage.setItem('cme.session', JSON.stringify({ name:d.name, email:d.email, spec:d.spec }));
-    localStorage.setItem('cme.licence', lic);
-  }catch(e){}
-  state.signup = false; state.accStep = 1; state.accDraft = {};
-  try{ location.hash = '#/home'; }catch(e){}
-  location.reload();
+  sha256hex(String(d.pass || '')).then(function(h){
+    try{
+      var list = JSON.parse(localStorage.getItem('cme.accounts') || '[]');
+      list = (Array.isArray(list) ? list : []).filter(function(a){ return a && a.email !== d.email; });
+      list.push({ name:d.name, email:d.email, phone:d.phone, spec:d.spec, pass:h, licence:lic, at:Date.now() });
+      localStorage.setItem('cme.accounts', JSON.stringify(list));
+      localStorage.setItem('cme.session', JSON.stringify({ name:d.name, email:d.email, spec:d.spec }));
+      localStorage.setItem('cme.licence', lic);
+    }catch(e){}
+    state.signup = false; state.accStep = 1; state.accDraft = {};
+    try{ location.hash = '#/home'; }catch(e){}
+    location.reload();
+  });
 }
 function accCard(inner, step){
   var dots = '<div class="acc-dots"><i class="' + (step>=1?'on':'') + '"></i><i class="' + (step>=2?'on':'') + '"></i><i class="' + (step>=3?'on':'') + '"></i><i class="' + (step>=4?'on':'') + '"></i></div>';
   return '<section class="card acc-card">' + dots + inner + '</section>';
+}
+
+/* ---------- sign in ---------- */
+function accountsOnDevice(){ try{ var l = JSON.parse(localStorage.getItem('cme.accounts') || '[]'); return Array.isArray(l) ? l : []; }catch(e){ return []; } }
+function sha256hex(str){
+  var enc = new TextEncoder().encode(str);
+  if (window.crypto && crypto.subtle && crypto.subtle.digest){
+    return crypto.subtle.digest('SHA-256', enc).then(function(buf){
+      var b = Array.prototype.map.call(new Uint8Array(buf), function(x){ return ('00' + x.toString(16)).slice(-2); });
+      return b.join('');
+    });
+  }
+  return Promise.resolve('plain:' + str);
+}
+function viewSignin(){
+  var has = accountsOnDevice().length > 0;
+  return '<div class="stack view-in signin-stack">' +
+    '<div class="signin-brand"><img class="signin-logo" src="' + (document.querySelector('.top-logo') ? document.querySelector('.top-logo').src : '') + '" alt=""><b>DrPoints</b></div>' +
+    '<section class="card acc-card signin-card">' +
+      '<div class="card-head"><h2>تسجيل الدخول</h2></div>' +
+      '<p class="muted tiny">ادخل بالإيميل وكلمة السر اللي سجلت بيهم على الجهاز ده.</p>' +
+      (has ? '' : '<div class="demo-note"><b>ملاحظة</b><span>مفيش حساب محفوظ على الجهاز ده. اعمل حساب الأول وبعدها ادخل.</span></div>') +
+      '<div class="acc-field"><label class="acc-lab" for="siEmail">البريد الإلكتروني</label><input class="lic-in" id="siEmail" type="email" dir="ltr" autocomplete="username"><div class="acc-err" id="ae-siEmail"></div></div>' +
+      '<div class="acc-field"><label class="acc-lab" for="siPass">كلمة السر</label><input class="lic-in" id="siPass" type="password" dir="ltr" autocomplete="current-password"><div class="acc-err" id="ae-siPass"></div></div>' +
+      '<div class="acc-actions"><button class="btn sm" onclick="doSignin()">دخول</button></div>' +
+      '<p class="signin-alt">مالكش حساب؟ <button type="button" class="link" onclick="startSignup()">إنشاء حساب</button></p>' +
+    '</section></div>';
+}
+function startSignup(){ state.signup = true; state.accStep = 1; state.accDraft = {}; setView('account'); accTop(); }
+function doSignin(){
+  var em = ((document.getElementById('siEmail') || {}).value || '').trim().toLowerCase();
+  var pw = (document.getElementById('siPass') || {}).value || '';
+  accSetErr('siEmail', ''); accSetErr('siPass', '');
+  var okFields = true;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ accSetErr('siEmail', 'اكتب بريدك الإلكتروني'); okFields = false; }
+  if (!pw){ accSetErr('siPass', 'اكتب كلمة السر'); okFields = false; }
+  if (!okFields){ accFocusFirstBad(); return; }
+  var list = accountsOnDevice();
+  if (!list.length){ accSetErr('siPass', 'مفيش حساب على الجهاز ده، اعمل حساب جديد'); accFocusFirstBad(); return; }
+  var acc = list.filter(function(a){ return a && String(a.email || '').toLowerCase() === em; })[0];
+  if (!acc){ accSetErr('siEmail', 'مفيش حساب بالبريد ده على الجهاز'); accFocusFirstBad(); return; }
+  if (!acc.pass){ accSetErr('siPass', 'الحساب ده قديم ومفيهوش كلمة سر، اعمل حساب جديد'); accFocusFirstBad(); return; }
+  sha256hex(pw).then(function(h){
+    if (h !== acc.pass){ accSetErr('siPass', 'البريد أو كلمة السر مش صح'); accFocusFirstBad(); return; }
+    try{
+      localStorage.setItem('cme.session', JSON.stringify({ name:acc.name, email:acc.email, spec:acc.spec }));
+      if (acc.licence) localStorage.setItem('cme.licence', acc.licence);
+    }catch(e){}
+    try{ location.hash = '#/home'; }catch(e){}
+    location.reload();
+  });
 }
 
 /* ---------- settings: language + theme ---------- */
@@ -716,7 +772,18 @@ function themeStrip(){
 }
 function themeNow(){ try{ return localStorage.getItem('cme.theme') || 'green'; }catch(e){ return 'green'; } }
 function setTheme(k){ try{ localStorage.setItem('cme.theme', k); }catch(e){} document.documentElement.setAttribute('data-theme', k); }
-function pickTheme(k){ setTheme(k); setView(state.view || 'account', { animate:false, keepScroll:true }); }
+function pickTheme(k, closePop){ setTheme(k); setView(state.view || 'account', { animate:false, keepScroll:true }); if (closePop) togglePalette(false); }
+function togglePalette(force){
+  var el = document.getElementById('swPop');
+  if (!el){ el = document.createElement('div'); el.id = 'swPop'; document.body.appendChild(el); }
+  el.className = 'sw-pop';
+  el.innerHTML = '<span class="sw-pop-lab">الثيم</span>' + themeList().map(function(t){
+    return '<button class="sw sm" type="button" aria-pressed="' + (themeNow() === t[0] ? 'true' : 'false') + '" title="' + t[1] + '" aria-label="' + t[1] + '" style="--sw:' + t[2] + '" onclick="pickTheme(\'' + t[0] + '\', true)"><i></i></button>';
+  }).join('');
+  var open = (typeof force === 'boolean') ? force : !el.classList.contains('on');
+  el.classList.toggle('on', open);
+  return open;
+}
 function settingsCard(){
   var cur = themeNow();
   return '<section class="card acc-card set-card">' +
