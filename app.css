@@ -510,8 +510,8 @@ textarea.input{resize:vertical;min-height:64px}
 .avatar-sm{background:var(--deep-b)}
 .hero{
   border-radius:28px;padding:24px 22px 20px;
-  background:rgba(255,255,255,.10);
-  border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(16px) saturate(140%);
+  background:var(--deep-b);
+  border:1px solid rgba(255,255,255,.14);
   box-shadow:0 40px 80px -44px rgba(2, 20, 20,.75), inset 0 1px 0 rgba(255,255,255,.22)
 }
 .hero-top{font-size:11px;color:rgba(255,255,255,.94)}
@@ -545,7 +545,7 @@ textarea.input{resize:vertical;min-height:64px}
 .tile.lav,.tile.sky{background:#F2F6F7;color:var(--ink)}
 .tile.mint{background:var(--mint);border:1px solid rgba(11,95,88,.14);border-radius:var(--r-card);color:var(--ink);box-shadow:none}
 .tile.mint b{color:var(--mint-ink)}
-.tile.mint span{color:rgba(255,255,255,.92)}
+.tile.mint span{color:var(--ink-2)}
 .tile.mint .t-ico{background:none;color:var(--mint-ink)}
 .card{border-radius:26px;border:1px solid rgba(15, 23, 42,.09);background:#fff;box-shadow:var(--sh)}
 .card-head h2{font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.15}
