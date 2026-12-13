@@ -111,7 +111,7 @@ function setView(key, opts){
   bind();
   if (window.__lang) applyLang();
   renderSheet();
-  revealInit(v);
+  if (key !== 'calc') revealInit(v);
   if (key === 'home') animateHome();
 }
 
@@ -665,4 +665,4 @@ function viewCerts(){
         '</span>' +
       '</button>').join('') +
   '</div>';
-}
+                  }
