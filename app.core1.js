@@ -257,19 +257,26 @@ function viewHome(){
   '</div>';
 }
 
+function rowForItem(specKey, it){
+  const rows = rowsOfKind(specKey, it.kind);
+  if (!it.sub) return null;
+  for (const r of rows) if (r[0].indexOf(it.sub) > -1) return r;
+  return null;
+}
+
 function feedItems(){
   const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const d = (n) => { const x = new Date(Date.now() + n*86400000); return x.getDate() + ' ' + M[x.getMonth()]; };
   return [
-    { id:'f1', kind:'conf', name:'مؤتمر القاهرة الدولي للباطنة', hours:18, date:d(6), place:'القاهرة', gov:'القاهرة', org:'جمعية الباطنة المصرية' },
-    { id:'f2', kind:'workshop', name:'ورشة السونار التداخلية', hours:8, date:d(11), place:'الإسكندرية', gov:'الإسكندرية', org:'مركز التدريب الجامعي' },
-    { id:'f3', kind:'seminar', name:'ندوة الصدفية: ما بعد البيولوجي', hours:3, date:d(14), place:'أونلاين', gov:null, org:'الجمعية المصرية للجلد' },
-    { id:'f5', kind:'conf', name:'مؤتمر أمراض القلب التداخلية', hours:16, date:d(27), place:'الغردقة', gov:'البحر الأحمر', org:'جمعية القلب' },
-    { id:'f6', kind:'course', name:'دورة ECG للممارسين', hours:6, date:d(3), place:'أونلاين', gov:null, org:'أكاديمية التدريب الطبي' },
-    { id:'f7', kind:'conf', name:'مؤتمر طنطا للجهاز الهضمي', hours:9, date:d(33), place:'طنطا', gov:'الغربية', org:'جامعة طنطا' },
-    { id:'f8', kind:'course', name:'دورة التجميل غير الجراحي', hours:5, date:d(40), place:'المنصورة', gov:'الدقهلية', org:'كلية الطب — المنصورة' },
-    { id:'f9', kind:'lecture', name:'محاضرة: إدارة الضغط في العيادة', hours:2, date:d(21), place:'أونلاين', gov:null, org:'الجمعية المصرية لارتفاع الضغط' },
-    { id:'f10', kind:'sciDay', name:'يوم علمي: رعاية المريض المزمن', hours:6, date:d(9), place:'القاهرة', gov:'القاهرة', org:'هيئة التمريض' }
+    { id:'f1', sub:'مؤتمر دولي', kind:'conf', name:'مؤتمر القاهرة الدولي للباطنة', hours:18, date:d(6), place:'القاهرة', gov:'القاهرة', org:'جمعية الباطنة المصرية' },
+    { id:'f2', sub:'ورشة محلية', kind:'workshop', name:'ورشة السونار التداخلية', hours:8, date:d(11), place:'الإسكندرية', gov:'الإسكندرية', org:'مركز التدريب الجامعي' },
+    { id:'f3', sub:'ندوات علمية', kind:'seminar', name:'ندوة الصدفية: ما بعد البيولوجي', hours:3, date:d(14), place:'أونلاين', gov:null, org:'الجمعية المصرية للجلد' },
+    { id:'f5', sub:'مؤتمر دولي', kind:'conf', name:'مؤتمر أمراض القلب التداخلية', hours:16, date:d(27), place:'الغردقة', gov:'البحر الأحمر', org:'جمعية القلب' },
+    { id:'f6', sub:'دورات وورش عمل', kind:'course', name:'دورة ECG للممارسين', hours:6, date:d(3), place:'أونلاين', gov:null, org:'أكاديمية التدريب الطبي' },
+    { id:'f7', sub:'مؤتمر محلي متخصص', kind:'conf', name:'مؤتمر طنطا للجهاز الهضمي', hours:9, date:d(33), place:'طنطا', gov:'الغربية', org:'جامعة طنطا' },
+    { id:'f8', sub:'دورات وورش عمل', kind:'course', name:'دورة التجميل غير الجراحي', hours:5, date:d(40), place:'المنصورة', gov:'الدقهلية', org:'كلية الطب — المنصورة' },
+    { id:'f9', sub:'محاضرات وندوات', kind:'lecture', name:'محاضرة: إدارة الضغط في العيادة', hours:2, date:d(21), place:'أونلاين', gov:null, org:'الجمعية المصرية لارتفاع الضغط' },
+    { id:'f10', sub:'يوم علمي', kind:'sciDay', name:'يوم علمي: رعاية المريض المزمن', hours:6, date:d(9), place:'القاهرة', gov:'القاهرة', org:'هيئة التمريض' }
   ];
 }
 
@@ -293,7 +300,7 @@ function viewActivities(){
       '<div class="evt-top"><span class="evt-date">' + it.date + '</span><span class="evt-kind">' + KIND_LABEL[it.kind] + '</span></div>' +
       '<b>' + it.name + '</b>' +
       '<span class="evt-meta">' + it.org + ' · ' + it.place + (it.hours ? ' · ' + it.hours + ' ساعة' : '') + '</span>' +
-      '<div class="evt-foot"><span class="evt-pts">' + rateSummary(rows) + '</span>' +
+      '<div class="evt-foot"><span class="evt-pts">' + (rowForItem(state.spec, it) ? (rowForItem(state.spec, it)[1] + (rowForItem(state.spec, it)[2] ? ' · ' + rowForItem(state.spec, it)[2] : '')) : rateSummary(rows)) + '</span>' +
       '<span class="evt-more">' + svg(I.chev, 15) + '</span></div>' +
     '</article>';
   }).join('');
@@ -352,11 +359,10 @@ function platformsCard(){
     const rate = r ? ' · ' + r[1] + (r[2] ? ' · ' + r[2] : '') : '';
     return '<a class="plat" href="' + p.url + '" target="_blank" rel="noopener">' +
       '<span class="p-main">' +
-        '<b>' + p.name + '</b>' +
+        '<b>' + p.name + '<span class="p-go">' + svg("M9.5 14.5 14.5 9.5M10.5 9.5h4v4", 14) + '</span></b>' +
         '<span class="p-sub">' + sp.name + ' · ' + p.type + rate + '</span>' +
         '<span class="p-note">' + p.note + '</span>' +
       '</span>' +
-      '<span class="p-go">' + svg("M9.5 14.5 14.5 9.5M10.5 9.5h4v4", 16) + '</span>' +
     '</a>';
   }).join('');
   return '<section class="card">' +
