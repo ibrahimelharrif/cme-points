@@ -550,8 +550,8 @@ html[dir="rtl"] body{line-height:1.75}
         <button class="nav-burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav">
           <span></span><span></span><span></span>
         </button>
-        <a class="btn btn-light" href="app.html#/home">تسجيل الدخول</a>
-        <a class="btn btn-light" href="app.html#/home">إنشاء حساب</a>
+        <a class="btn btn-light" href="auth.html#/signin">تسجيل الدخول</a>
+        <a class="btn btn-light" href="auth.html">إنشاء حساب</a>
       </div>
     </nav>
     <div class="mnav" id="mnav" hidden>
@@ -561,8 +561,8 @@ html[dir="rtl"] body{line-height:1.75}
       <a href="#how">إزاي بيشتغل</a>
       <a href="#specs">التخصصات</a>
       <div class="mnav-cta">
-        <a class="btn btn-light" href="app.html#/home">تسجيل الدخول</a>
-        <a class="btn btn-light" href="app.html#/home">إنشاء حساب</a>
+        <a class="btn btn-light" href="auth.html#/signin">تسجيل الدخول</a>
+        <a class="btn btn-light" href="auth.html">إنشاء حساب</a>
       </div>
     </div>
   </div>
@@ -584,8 +584,8 @@ html[dir="rtl"] body{line-height:1.75}
         </nav>
         <nav class="foot-col" aria-label="الحساب">
           <h4>الحساب</h4>
-          <a href="app.html#/home">إنشاء حساب</a>
-          <a href="app.html#/home">تسجيل الدخول</a>
+          <a href="auth.html">إنشاء حساب</a>
+          <a href="auth.html#/signin">تسجيل الدخول</a>
           <a href="app.html">الداشبورد</a>
         </nav>
         <div class="foot-col">
@@ -663,8 +663,8 @@ function viewLanding(){
     '<h1>نقاطك كلها في مكان واحد</h1>' +
     '<p>منصة بتجمع نشاطات التطوير المهني المستمر، ويحسب نقاطك على قواعد المجلس الصحي</p>' +
     '<div class="hero-cta">' +
-      '<a class="btn btn-ghost" href="app.html#/home">إنشاء حساب</a>' +
-      '<a class="btn btn-solid" href="app.html#/home">تسجيل الدخول</a>' +
+      '<a class="btn btn-ghost" href="auth.html">إنشاء حساب</a>' +
+      '<a class="btn btn-solid" href="auth.html#/signin">تسجيل الدخول</a>' +
     '</div>' +
     '<p class="hero-note">نسخة تجريبية كاملة على المتصفح — من غير بيانات حقيقية.</p>' +
     '</div>' +
@@ -749,7 +749,7 @@ function viewLanding(){
       '<h2>ابدأ بدورتك الحالية <em>وشوف ناقصك كام</em></h2>' +
       '<p>حساب تجريبي في دقيقة: اختار طبيب أو صيدلي، إيميل وباسورد، وكود تحقق بيظهرلك على الشاشة.</p>' +
       '<div class="cta-actions">' +
-        '<a class="btn btn-primary" href="app.html#/home">إنشاء حساب</a>' +
+        '<a class="btn btn-primary" href="auth.html">إنشاء حساب</a>' +
         '<a class="btn btn-ghost" href="app.html#/home">عندي حساب</a>' +
       '</div>' +
     '</div>' +
@@ -774,7 +774,7 @@ function viewSignup(){
       '</div>' +
       '<div class="err" id="err"></div>' +
       '<button class="btn btn-primary btn-block" id="next1" style="margin-top:20px">التالي</button>' +
-      '<p class="auth-foot">عندك حساب؟ <a href="app.html#/home">تسجيل الدخول</a></p>'
+      '<p class="auth-foot">عندك حساب؟ <a href="auth.html#/signin">تسجيل الدخول</a></p>'
     );
   }
   if (step === 2){
@@ -811,7 +811,7 @@ function viewLogin(){
     '</div>' +
     '<div class="err" id="err"></div>' +
     '<button class="btn btn-primary btn-block" id="login" style="margin-top:20px">دخول</button>' +
-    '<p class="auth-foot">مالكش حساب؟ <a href="app.html#/home">إنشاء حساب</a></p>'
+    '<p class="auth-foot">مالكش حساب؟ <a href="auth.html">إنشاء حساب</a></p>'
   );
 }
 
@@ -819,8 +819,11 @@ function viewLogin(){
 function route(){
   const h = (location.hash || '#/').replace(/^#/, '');
   const root = $('#root');
-  if (h === '/signup' || h === '/verify' || h === '/login'){
-    location.replace('app.html?t=' + Date.now() + '#/home');
+  if (h === '/signup' || h === '/verify'){
+    location.replace('auth.html');
+    return;
+  } else if (h === '/login'){
+    location.replace('auth.html#/signin');
     return;
   } else {
     root.innerHTML = viewLanding();
