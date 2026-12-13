@@ -607,6 +607,7 @@ const DEMO_ACCOUNTS = [
   { name:'د. محمد', email:'doctor@cme.demo', pass:'Cme2026!', spec:'medicine' },
   { name:'د. سارة', email:'pharmacist@cme.demo', pass:'Cme2026!', spec:'pharmacy' }
 ];
+let MEM_PENDING = null;
 const store = {
   accounts(){
     try { return JSON.parse(localStorage.getItem('cme.accounts') || '[]'); } catch(e){ return []; }
@@ -624,8 +625,9 @@ const store = {
   },
   signIn(acc){ localStorage.setItem('cme.session', JSON.stringify({ email:acc.email, name:acc.name, role:acc.role, spec:acc.spec, at:Date.now() })); },
   session(){ try { return JSON.parse(localStorage.getItem('cme.session') || 'null'); } catch(e){ return null; } },
-  pending(){ try { return JSON.parse(sessionStorage.getItem('cme.pending') || 'null'); } catch(e){ return null; } },
-  setPending(v){ sessionStorage.setItem('cme.pending', JSON.stringify(v)); }
+  /* the draft lives in memory only: every visit starts at step 1 (college picker) */
+  pending(){ return MEM_PENDING; },
+  setPending(v){ MEM_PENDING = v; }
 };
 store.seed();
 
@@ -810,6 +812,7 @@ function viewLogin(){
 /* every fresh entry into the auth page starts at the first step: a draft only
    resumes inside the same signup attempt, never across visits */
 try{ sessionStorage.removeItem('cme.pending'); }catch(e){}
+MEM_PENDING = null;
 
 /* ---------- router ---------- */
 function route(){
@@ -1245,4 +1248,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-    </html>
+  </html>
