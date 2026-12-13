@@ -1787,10 +1787,19 @@ var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click'
 });
 try{
   const sess = JSON.parse(localStorage.getItem('cme.session') || 'null');
-  if (sess && sess.spec && SPECIALTIES.some(x => x.key === sess.spec)) state.spec = sess.spec;
-  if (sess && sess.name){
-    const who = document.querySelector('.who b'); if (who) who.textContent = sess.name;
-    const av = document.querySelector('.avatar'); if (av) av.textContent = sess.name.replace(/^د\.?\s*/, '').slice(0, 1) || 'م';
+  let acc = null;
+  try{
+    if (sess && sess.email){
+      const list = JSON.parse(localStorage.getItem('cme.accounts') || '[]');
+      acc = list.find(a => a && a.email === sess.email) || null;
+    }
+  }catch(e){}
+  const sessSpec = (sess && sess.spec) || (acc && acc.spec) || null;
+  if (sessSpec && SPECIALTIES.some(x => x.key === sessSpec)) state.spec = sessSpec;
+  const sessName = (sess && sess.name) || (acc && acc.name) || null;
+  if (sessName){
+    const who = document.querySelector('.who b'); if (who) who.textContent = sessName;
+    const av = document.querySelector('.avatar'); if (av) av.textContent = sessName.replace(/^د\.?\s*/, '').slice(0, 1) || 'م';
     const av2 = document.querySelector('.avatar-sm'); if (av2) av2.textContent = av ? av.textContent : 'م';
   }
   const whoSub = document.querySelector('.who span'); if (whoSub) whoSub.textContent = spec().name;
@@ -1799,4 +1808,4 @@ try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-    </html>
+      </html>
