@@ -418,10 +418,6 @@ function viewCenters(){
       '<span class="s-ico">' + sic('centers', 20) + '</span></div>' +
       '<div class="chips">' + CENTER_CATS.map(c => '<button class="chip" data-ccat="' + c.key + '" aria-pressed="false">' + c.label + '</button>').join('') + '</div>' +
     '</section>' +
-    '<section class="card">' +
-      '<div class="card-head"><h2>الجهات بتتعتمد إزاي</h2></div>' +
-      '<div class="rows">' + EHC_SHARED.providers.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
-    '</section>' +
     '<div class="empty"><b>مفيش جهات منشورة ' + liName(spec().name) + '</b><span>المجلس مش بينشر سجل الجهات المعتمدة، ومش بنعرض أسماء من غير سجل. الفئات دي جاهزة أول ما ينشر.</span></div>' +
   '</div>';
 }
