@@ -166,8 +166,12 @@ function bind(){
     if (chip){
       state.filter = chip.dataset.chip;
       setView('activities', { animate:false });
-      const on = document.querySelector('.chips .chip[aria-pressed="true"]');
-      if (on && on.scrollIntoView) on.scrollIntoView({ inline:'center', block:'nearest', behavior:'auto' });
+      const row = document.querySelector('.chips');
+      const on = row && row.querySelector('.chip[aria-pressed="true"]');
+      if (row && on){
+        const dist = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+        row.scrollLeft = (getComputedStyle(row).direction === 'rtl' ? -1 : 1) * Math.max(0, dist);
+      }
       return;
     }
     const evt = e.target.closest('[data-evt]');
