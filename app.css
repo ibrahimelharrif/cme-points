@@ -845,3 +845,5 @@ html[data-theme="dark"] .top-title p{color:var(--ink-3)}
 html[data-theme="dark"] .spec-label{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10);color:var(--ink-2)}
 html[data-theme="dark"] .tile{background:#131C2B;border-color:rgba(255,255,255,.08)}
 html[data-theme="dark"] .tile span{color:var(--ink-3)}
+.cat-delivery{margin:0 4px 10px;padding:9px 12px;border-radius:12px;background:rgba(13,148,136,.07);border:1px solid rgba(13,148,136,.14);color:var(--ink-2);font-size:11.5px;line-height:1.5}
+html[data-theme="dark"] .cat-delivery{background:rgba(153,246,228,.07);border-color:rgba(153,246,228,.16);color:var(--ink-2)}
