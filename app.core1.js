@@ -726,7 +726,6 @@ function sha256hex(str){
 function viewSignin(){
   var has = accountsOnDevice().length > 0;
   return '<div class="stack view-in signin-stack">' +
-    '<div class="signin-brand"><img class="signin-logo" src="' + (document.querySelector('.top-logo') ? document.querySelector('.top-logo').src : '') + '" alt=""><b>DrPoints</b></div>' +
     '<section class="card acc-card signin-card">' +
       '<div class="card-head"><h2>تسجيل الدخول</h2></div>' +
       '<p class="muted tiny">ادخل بالإيميل وكلمة السر اللي سجلت بيهم على الجهاز ده.</p>' +
@@ -734,7 +733,7 @@ function viewSignin(){
       '<div class="acc-field"><label class="acc-lab" for="siEmail">البريد الإلكتروني</label><input class="lic-in" id="siEmail" type="email" dir="ltr" autocomplete="username"><div class="acc-err" id="ae-siEmail"></div></div>' +
       '<div class="acc-field"><label class="acc-lab" for="siPass">كلمة السر</label><input class="lic-in" id="siPass" type="password" dir="ltr" autocomplete="current-password"><div class="acc-err" id="ae-siPass"></div></div>' +
       '<div class="acc-actions"><button class="btn sm" onclick="doSignin()">دخول</button></div>' +
-      '<p class="signin-alt">مالكش حساب؟ <button type="button" class="link" onclick="startSignup()">إنشاء حساب</button></p>' +
+      '<p class="signin-alt">مالكش حساب؟ <button type="button" class="link-inline" onclick="startSignup()">إنشاء حساب</button></p>' +
     '</section></div>';
 }
 function startSignup(){ state.signup = true; state.accStep = 1; state.accDraft = {}; setView('account'); accTop(); }
