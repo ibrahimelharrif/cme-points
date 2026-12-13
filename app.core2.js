@@ -22,10 +22,45 @@ function evtSheetHTML(){
     '</div>';
 }
 
+
+function subSheetHTML(){
+  const sh = state.sheet || {};
+  const p = PLATFORMS.find(x => x.name === sh.plat);
+  if (!p) return '';
+  const sp = SPECIALTIES.find(x => x.key === p.spec) || { name:'' };
+  const r = platRow(p.spec, p.row);
+  const asked = !!(state.subReq && state.subReq[p.name]);
+  const rateBlock = p.rate
+    ? '<div class="sub-rate"><div class="sr-line"><span>السعر من خلالنا</span><b>' + p.rate.price + '</b></div>' +
+      (p.rate.discount ? '<div class="sr-line"><span>الخصم</span><b>' + p.rate.discount + '</b></div>' : '') +
+      (p.rate.note ? '<p class="sr-note">' + p.rate.note + '</p>' : '') + '</div>'
+    : '<p class="sub-norate">السعر والخصم بيتأكدوا مع الجهة، ومفيش رقم بنقوله قبل ما يبقى فيه اتفاق. ابعت الطلب وهنرجعلك بالعرض.</p>';
+  return '<div class="sheet-bg" data-sheetclose="1"></div>' +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="اشتراك في ' + esc(p.name) + '">' +
+      '<div class="sheet-grip"></div>' +
+      '<div class="sheet-h"><b>' + esc(p.name) + '</b><span class="tag ok">' + sp.name + '</span></div>' +
+      '<div class="sheet-meta">' + p.type + (r ? ' · ' + r[1] + (r[2] ? ' · ' + r[2] : '') : '') + '</div>' +
+      '<div class="sub-what">' +
+        '<b>إيه اللي بيوصلك من خلالنا</b>' +
+        '<span>اشتراك على المنصة بسعر متفَق عليه معانا، بدل سعر القائمة.</span>' +
+        '<span>مساعدة في اختيار النشاط اللي بيتحسب في جدول تخصصك.</span>' +
+        '<span>الشهادة بتتسجل في شهاداتك هنا بنقاطها.</span>' +
+      '</div>' +
+      rateBlock +
+      '<div class="sheet-acts">' +
+        (asked
+          ? '<button class="btn" disabled>الطلب اتسجل</button>'
+          : '<button class="btn" data-subreq="' + esc(p.name) + '">ابعت طلب الاشتراك</button>') +
+        '<button class="btn ghost" data-sheetclose="1">إغلاق</button>' +
+      '</div>' +
+    '</div>';
+}
+
 function sheetHTML(){
   const sh = state.sheet;
   if (!sh) return '';
   if (sh.type === 'add') return addSheetHTML();
+  if (sh.type === 'sub') return subSheetHTML();
   if (sh.type === 'evt') return evtSheetHTML();
   const c = state.certs.find(x => x.id === sh.id);
   if (!c) return '';
@@ -292,6 +327,16 @@ document.addEventListener('click', (e) => {
   if (rule){ const id = rule.dataset.rule; state.openRule = (state.openRule === id) ? null : id; setView('calc', { animate:false }); return; }
   const addc = e.target.closest('[data-addcert]');
   if (addc){ state.sheet = { type:'add' }; state.tmpImg = null; renderSheet(); return; }
+  const sub = e.target.closest('[data-subplat]');
+  if (sub){ state.sheet = { type:'sub', plat: sub.dataset.subplat }; renderSheet(); return; }
+  const subreq = e.target.closest('[data-subreq]');
+  if (subreq){
+    state.subReq = state.subReq || {};
+    state.subReq[subreq.dataset.subreq] = true;
+    toast('طلبك اتسجل: ' + subreq.dataset.subreq);
+    renderSheet();
+    return;
+  }
   const addt = e.target.closest('[data-addtype]');
   if (addt){ state.sheet = { type:'add', preset: addt.dataset.addtype }; state.tmpImg = null; renderSheet(); return; }
   const cert = e.target.closest('[data-cert]');
