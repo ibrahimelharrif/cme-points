@@ -263,11 +263,28 @@ document.addEventListener('click', (e) => {
   if (reg){ state.sheet = null; renderSheet(); toast('التسجيل بيتم من صفحة الجهة — النسخة التجريبية مش بتسجل فعليًا'); return; }
   const rule = e.target.closest('[data-rule]');
   if (rule){
+    // toggle in place: no re-render, no scroll change, no motion of any kind
     const id = rule.dataset.rule;
-    state.openRule = (state.openRule === id) ? null : id;
-    const y = window.scrollY;
-    setView('calc', { animate:false, keepScroll:true });
-    window.scrollTo({ top: y, behavior:'auto' });
+    const wasOpen = rule.getAttribute('aria-expanded') === 'true';
+    const shut = (b) => {
+      const d = b.nextElementSibling;
+      if (d && d.classList.contains('rule-detail')) d.remove();
+      b.setAttribute('aria-expanded', 'false');
+    };
+    document.querySelectorAll('.rule[aria-expanded="true"]').forEach(shut);
+    if (wasOpen){ state.openRule = null; return; }
+    const parts = id.split(':');
+    const idx = Number(parts.pop());
+    const gkey = parts.join(':');
+    const tb = ehcOf(state.spec);
+    const g = (tb && tb.groups) ? tb.groups.find(x => x.key === gkey) : null;
+    const row = (g && g.rows) ? g.rows[idx] : null;
+    if (!row) return;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = ruleDetail(row, tb);
+    rule.insertAdjacentElement('afterend', tmp.firstElementChild);
+    rule.setAttribute('aria-expanded', 'true');
+    state.openRule = id;
     return;
   }
   const addc = e.target.closest('[data-addcert]');
