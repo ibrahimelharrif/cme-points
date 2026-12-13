@@ -129,6 +129,7 @@ const ROUTE_KEYS = ['home','activities','centers','certificates','account','calc
 function routeFromHash(){ const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTE_KEYS.indexOf(h) > -1 ? h : ''; }
 
 function setView(key, opts){
+  try{ var _p = document.getElementById('swPop'); if (_p) _p.classList.remove('on'); }catch(e){}
   const changed = state.view !== key;
   state.view = key;
   if (changed && !window.__histNav){ try{ history.pushState({ v:key }, '', '#/' + key); }catch(e){} }
@@ -781,6 +782,16 @@ function togglePalette(force){
   }).join('');
   var open = (typeof force === 'boolean') ? force : !el.classList.contains('on');
   el.classList.toggle('on', open);
+  if (open){
+    var m = document.querySelector('.top-brand');
+    if (m){
+      var r = m.getBoundingClientRect();
+      el.style.top = Math.round(r.bottom + 8) + 'px';
+      el.style.right = Math.max(10, Math.round(window.innerWidth - r.right)) + 'px';
+      el.style.left = 'auto';
+      el.style.insetInlineStart = 'auto';
+    }
+  }
   return open;
 }
 function settingsCard(){
