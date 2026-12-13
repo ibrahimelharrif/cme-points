@@ -290,33 +290,58 @@ function ruleForItem(s, it){
 function viewActivities(){
   const s = spec();
   const q = state.search.trim();
+  const cats = allCats(state.spec);
   const kinds = attendKinds(state.spec);
-  if (state.filter !== 'all' && kinds.indexOf(state.filter) < 0) state.filter = 'all';
+  if (state.filter !== 'all' && !cats.some(c => c.key === state.filter)) state.filter = 'all';
+  const active = cats.find(c => c.key === state.filter) || null;
   const all = feedItems().filter(it => kinds.indexOf(it.kind) > -1);
   const list = all.filter(it => (state.filter === 'all' || it.kind === state.filter) && (state.gov === 'all' || it.gov === state.gov) && (!q || it.name.includes(q)));
   const cards = list.map(it => {
     const rows = rowsOfKind(state.spec, it.kind);
+    const one = rowForItem(state.spec, it);
     return '<article class="evt" data-evt="' + it.id + '" role="button" tabindex="0" aria-label="' + it.name + '">' +
       '<div class="evt-top"><span class="evt-date">' + it.date + '</span><span class="evt-kind">' + KIND_LABEL[it.kind] + '</span></div>' +
       '<b>' + it.name + '</b>' +
       '<span class="evt-meta">' + it.org + ' · ' + it.place + (it.hours ? ' · ' + it.hours + ' ساعة' : '') + '</span>' +
-      '<div class="evt-foot"><span class="evt-pts">' + (rowForItem(state.spec, it) ? (rowForItem(state.spec, it)[1] + (rowForItem(state.spec, it)[2] ? ' · ' + rowForItem(state.spec, it)[2] : '')) : rateSummary(rows)) + '</span>' +
+      '<div class="evt-foot"><span class="evt-pts">' + (one ? (one[1] + (one[2] ? ' · ' + one[2] : '')) : rateSummary(rows)) + '</span>' +
       '<span class="evt-more">' + svg(I.chev, 15) + '</span></div>' +
     '</article>';
   }).join('');
+
+  const chips = '<button class="chip" data-chip="all" aria-pressed="' + (state.filter === 'all') + '">الكل</button>' +
+    cats.map(c => {
+      const n = c.attendable ? all.filter(it => it.kind === c.key).length : null;
+      return '<button class="chip" data-chip="' + c.key + '" aria-pressed="' + (state.filter === c.key) + '">' + c.label +
+        (n === null ? '<i class="c">+</i>' : '<i class="c">' + n + '</i>') + '</button>';
+    }).join('');
+
+  let body;
+  if (!cats.length){
+    body = '<div class="empty"><b>قواعد التخصص ده لسه مش منشورة</b><span>مفيش جدول أنشطة منشور من المجلس، فلما ينشر هنعرض كل فئاته هنا.</span></div>';
+  } else if (active && !active.attendable){
+    const first = active.rows[0];
+    body = '<section class="card">' +
+      '<div class="card-head"><h2>' + active.label + '</h2><span class="card-sub">' + active.rows.length + ' بند في جدولك</span></div>' +
+      '<div class="rows">' + active.rows.map(r => '<div class="row"><span class="r-main"><span class="r-line"><b>' + r[0] + '</b></span><span>' + r[1] + (r[2] ? ' · ' + r[2] : '') + '</span></span></div>').join('') + '</div>' +
+      '<p class="muted tiny">' + (active.why || 'نشاط مش بيتحضر، بيتحسب بالشهادة.') + '</p>' +
+      '<div class="sheet-acts" style="padding:0 16px 16px"><button class="btn" data-addtype="' + esc(first[0]) + '">' + svg(I.plus, 16) + ' أضف شهادة ' + active.label + '</button></div>' +
+    '</section>';
+  } else {
+    body = (cards
+      ? '<div class="evts">' + cards + '</div>'
+      : '<div class="empty"><b>مفيش نشاط بالفلتر ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع أو المحافظة.</span></div>');
+  }
+
+  const miss = missingCats(state.spec);
   return '<div class="stack view-in">' + specLabel() +
     '<div class="toolbar">' +
       '<label class="search">' + svg(I.search, 17) + '<input id="q" type="search" placeholder="دوّر على نشاط" value="' + esc(q) + '" aria-label="بحث في الأنشطة"></label>' +
       '<select class="input sel-gov" id="gov" aria-label="فلترة حسب المحافظة">' + govOptions(state.gov, all) + '</select>' +
-      '<div class="chips">' +
-        '<button class="chip" data-chip="all" aria-pressed="' + (state.filter === 'all') + '">الكل</button>' +
-        attendKinds(state.spec).map(k => '<button class="chip" data-chip="' + k + '" aria-pressed="' + (state.filter === k) + '">' + KIND_LABEL[k] + '<i class="c">' + all.filter(it => it.kind === k).length + '</i></button>').join('') +
-      '</div>' +
+      '<div class="chips">' + chips + '</div>' +
     '</div>' +
-    '<div class="feed-count">' + list.length + ' نشاط متاح · نماذج للعرض</div>' +
-    (kinds.length
-      ? (cards ? '<div class="evts">' + cards + '</div>' : '<div class="empty"><b>مفيش نشاط بالفلتر ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع أو المحافظة.</span></div>')
-      : '<div class="empty"><b>قواعد التخصص ده لسه مش منشورة</b><span>مفيش جدول نشاطات منشور من المجلس، فلما ينشر هنضيف أنواع الأنشطة هنا.</span></div>') +
+    '<div class="feed-count">' + (active && !active.attendable ? active.label + ' · بيتحسب بالشهادة' : list.length + ' نشاط متاح · نماذج للعرض') + '</div>' +
+    body +
+    (miss.length && cats.length ? '<p class="muted tiny">مفيش في جدول تخصصك: ' + miss.join('، ') + '</p>' : '') +
   '</div>';
 }
 
@@ -468,6 +493,71 @@ function rowKind(name){
   if (/ندو/.test(name)) return 'seminar';
   return null;                                               /* not attendable: goes to the certificate flow */
 }
+
+/* every category a specialty's table can contain, in display order */
+const CAT_DEFS = [
+  { key:'conf',     label:'مؤتمرات',              attendable:true,  re:/مؤتمر/ },
+  { key:'workshop', label:'ورش عمل',              attendable:true,  re:/ورش/ },
+  { key:'sciDay',   label:'أيام علمية',           attendable:true,  re:/يوم علمي/ },
+  { key:'elearn',   label:'تعلم إلكتروني',        attendable:false, re:/تعلم إلكتروني|إلكتروني|ويبينار/,
+    why:'دورة أو ويبينار أونلاين. بيتحسب بشهادته، مش بتحضره في مكان.' },
+  { key:'course',   label:'دورات',                attendable:true,  re:/دور/ },
+  { key:'lecture',  label:'محاضرات',              attendable:true,  re:/محاضر/ },
+  { key:'seminar',  label:'ندوات',                attendable:true,  re:/ندو/ },
+  { key:'research', label:'نشر بحث',              attendable:false, re:/نشر|بحث/,
+    why:'بحث منشور باسمك في مجلة. بيتحسب بعد النشر، ومفيش نشاط تحضره.' },
+  { key:'review',   label:'تحكيم',                attendable:false, re:/تحكيم/,
+    why:'التحكيم معناه إنك تراجع بحث حد تاني لمجلة أو مؤتمر وتقيّمه. بيتحسب لكل تحكيم.' },
+  { key:'book',     label:'فصل في كتاب',          attendable:false, re:/كتاب|فصل/,
+    why:'فصل كتبته في كتاب علمي، أو كتاب شاركت في تأليفه.' },
+  { key:'degree',   label:'درجات أكاديمية',       attendable:false, re:/ماجستير|دكتوراه|بورد|دبلوم|زمالة|برنامج معتمد|دراسات عليا/,
+    why:'درجة أو برنامج أكاديمي معتمد. بيتحسب لكل عام دراسي.' },
+  { key:'exam',     label:'امتحانات وتقييم',      attendable:false, re:/امتحان|تقييم|جودة/,
+    why:'امتحان مهني معتمد، أو نشاط تقييم وجودة في مكان العمل.' },
+  { key:'reading',  label:'قراءة موجّهة',         attendable:false, re:/قراءة/,
+    why:'قراءة كتاب أو دليل من المجلس.' },
+  { key:'speaker',  label:'التحدث والتدريب',      attendable:false, re:/متحدث|مدرب/,
+    why:'إنك تكون المتحدث أو المدرب في النشاط. النقاط بتبقى مضاعفة.' },
+  { key:'committee',label:'لجان وعضويات',         attendable:false, re:/لجنة|عضوية/,
+    why:'عضوية لجنة مهنية أو جودة.' },
+  { key:'training', label:'تدريب وإشراف',         attendable:false, re:/إشراف|تدريب تمريض/,
+    why:'تدريب أو إشراف على هيئة التمريض.' },
+  { key:'organizing',label:'تنظيم أنشطة',         attendable:false, re:/تنظيم/,
+    why:'تنظيم مؤتمر أو نشاط علمي.' },
+  { key:'initiative',label:'مبادرات وقوافل',      attendable:false, re:/مبادرة|قوافل/,
+    why:'مبادرة أو قافلة طبية وطنية.' },
+  { key:'protocol', label:'بروتوكولات',           attendable:false, re:/بروتوكول/,
+    why:'بروتوكول رعاية كتبته أو شاركت فيه.' },
+  { key:'soft',     label:'مهارات حياتية',        attendable:false, re:/مهارات حياتية/,
+    why:'كورس مهارات حياتية معتمد.' },
+  { key:'mandatory',label:'كورسات إلزامية',       attendable:false, re:/إلزامية/,
+    why:'كورس إلزامي مطلوب من المجلس.' }
+];
+
+function catOf(label){
+  for (const c of CAT_DEFS) if (c.re.test(label)) return c;
+  return null;
+}
+
+/* every category present in this specialty's own table, in table order */
+function allCats(key){
+  const out = [];
+  ehcRows(key).forEach(r => {
+    const c = catOf(r[0]);
+    if (!c) return;
+    let hit = out.find(x => x.key === c.key);
+    if (!hit){ hit = { key:c.key, label:c.label, attendable:c.attendable, why:c.why || '', rows:[] }; out.push(hit); }
+    hit.rows.push(r);
+  });
+  return out;
+}
+/* categories the table does not cover, named plainly instead of shown empty */
+function missingCats(key){
+  const have = allCats(key).map(c => c.key);
+  const core = ['conf','workshop','research','elearn','review','book','exam'];
+  return CAT_DEFS.filter(c => core.indexOf(c.key) > -1 && have.indexOf(c.key) < 0).map(c => c.label);
+}
+
 function attendKinds(key){
   const out = [];
   ehcRows(key).forEach(r => { const k = rowKind(r[0]); if (k && out.indexOf(k) < 0) out.push(k); });
