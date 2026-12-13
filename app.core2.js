@@ -169,8 +169,8 @@ function bind(){
       const row = document.querySelector('.chips');
       const on = row && row.querySelector('.chip[aria-pressed="true"]');
       if (row && on){
-        const dist = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
-        row.scrollLeft = (getComputedStyle(row).direction === 'rtl' ? -1 : 1) * Math.max(0, dist);
+        const rr = row.getBoundingClientRect(), cr = on.getBoundingClientRect();
+        row.scrollLeft += (cr.left - rr.left) - (rr.width - cr.width) / 2;
       }
       return;
     }
