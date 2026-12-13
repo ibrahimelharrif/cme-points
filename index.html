@@ -823,9 +823,8 @@ function route(){
     location.replace('app.html#/signup');
     return;
   } else if (h === '/login'){
-    root.innerHTML = viewLogin();
-    document.title = 'تسجيل الدخول — DrPoints';
-    bindLogin();
+    location.replace('app.html#/login');
+    return;
   } else {
     root.innerHTML = viewLanding();
     document.title = 'DrPoints — رصيدك من التعليم الطبي المستمر في مكان واحد';
@@ -1252,4 +1251,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-</html>
+    </html>
