@@ -763,7 +763,7 @@ function authShell(inner){
 function viewSignup(){
   const p = store.pending() || {};
   const step = p.step || 1;
-  const dots = '<div class="steps-dots"><i class="'+(step>=1?'on':'')+'"></i><i class="'+(step>=2?'on':'')+'"></i><i class="'+(step>=3?'on':'')+'"></i></div>';
+  const dots = '<div class="steps-dots"><i class="'+(step>=1?'on':'')+'"></i><i class="'+(step>=2?'on':'')+'"></i></div>';
   if (step === 1){
     return authShell(
       '<h1>إنشاء حساب</h1><p class="lead">اختار كليتك — كل كلية ليها جدول نقاط وسقوف مختلفة.</p>' + dots +
@@ -777,26 +777,18 @@ function viewSignup(){
       '<p class="auth-foot">عندك حساب؟ <a href="auth.html#/signin">تسجيل الدخول</a></p>'
     );
   }
-  if (step === 2){
-    const nurse = p.spec === 'nursing';
-    const nameVal = p.name ? p.name : (nurse ? '' : 'د. ');
-    return authShell(
-      '<h1>بياناتك</h1><p class="lead">'+(SPEC_LABEL[p.spec] || '')+' — الإيميل والباسورد للدخول بعد كده.</p>' + dots +
-      '<div class="field"><label for="name">الاسم</label><input class="input" id="name" value="'+esc(nameVal)+'" placeholder="'+(nurse ? 'الاسم' : 'د. محمد')+'" autocomplete="name"></div>' +
-      '<div class="field"><label for="email">الإيميل</label><input class="input" id="email" type="email" dir="ltr" value="'+esc(p.email||'')+'" placeholder="you@example.com" autocomplete="email"></div>' +
-      '<div class="field"><label for="pass">الباسورد</label><input class="input" id="pass" type="password" dir="ltr" value="'+esc(p.pass||'')+'" placeholder="8 حروف على الأقل" autocomplete="new-password"></div>' +
-      '<div class="err" id="err"></div>' +
-      '<button class="btn btn-primary btn-block" id="next2" style="margin-top:20px">كمّل التسجيل</button>' +
-      '<p class="auth-foot"><a href="app.html#/home" id="back1">رجوع</a></p>'
-    );
-  }
-  const email = (store.pending() || {}).email || '';
+  const nurse = p.spec === 'nursing';
+  const nameVal = p.name ? p.name : (nurse ? '' : 'د. ');
   return authShell(
-    '<h1>خطوة أخيرة</h1><p class="lead">دوس تأكيد وهتدخل على حسابك على طول.</p>' + dots +
-    '<div class="field"><label for="code">كود التحقق</label><input class="input code-input" id="code" inputmode="numeric" maxlength="6" value="'+DEMO_CODE+'" autocomplete="one-time-code"></div>' +
+    '<h1>بياناتك</h1><p class="lead">'+(SPEC_LABEL[p.spec] || '')+' — الإيميل والباسورد للدخول بعد كده.</p>' + dots +
+    '<div class="field"><label for="name">الاسم</label><input class="input" id="name" value="'+esc(nameVal)+'" placeholder="'+(nurse ? 'الاسم' : 'د. محمد')+'" autocomplete="name"></div>' +
+    '<div class="field"><label for="email">الإيميل</label><input class="input" id="email" type="email" dir="ltr" value="'+esc(p.email||'')+'" placeholder="you@example.com" autocomplete="email"></div>' +
+    '<div class="field"><label for="phone">رقم الموبايل</label><input class="input" id="phone" type="tel" dir="ltr" inputmode="tel" value="'+esc(p.phone||'')+'" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
+    '<div class="field"><label for="pass">الباسورد</label><input class="input" id="pass" type="password" dir="ltr" value="'+esc(p.pass||'')+'" placeholder="8 حروف على الأقل" autocomplete="new-password"></div>' +
+    '<div class="field"><label for="lic">تاريخ مزاولة المهنة</label><input class="input" id="lic" type="date" lang="ar" value="'+esc(p.lic||'')+'"><div class="hint">نقاطك الخمس سنين بتبدأ من التاريخ ده، وطلب التجديد قبله بـ 6 شهور.</div></div>' +
     '<div class="err" id="err"></div>' +
-    '<button class="btn btn-primary btn-block" id="verify" style="margin-top:20px">تأكيد وإنشاء الحساب</button>' +
-    '<p class="auth-foot"><a href="app.html#/home" id="back2">رجوع</a></p>'
+    '<button class="btn btn-primary btn-block" id="done2" style="margin-top:20px">تم</button>' +
+    '<p class="auth-foot"><a href="#" id="back1">رجوع</a></p>'
   );
 }
 
@@ -859,36 +851,35 @@ function bindSignup(){
   }
   if (p.step === 2){
     $('#back1').addEventListener('click', (ev) => { ev.preventDefault(); store.setPending({ spec: p.spec, step: 1 }); route(); });
-    $('#next2').addEventListener('click', () => {
+    $('#done2').addEventListener('click', () => {
       let name = $('#name').value.trim();
       if (p.spec === 'nursing') name = name.replace(/^د\.?\s*/, '').trim();
       else if (name && !/^د\.?\s/.test(name)) name = 'د. ' + name;
       const email = $('#email').value.trim().toLowerCase();
+      const phone = ($('#phone').value || '').trim();
       const pass = $('#pass').value;
+      const lic = $('#lic').value || '';
       if (name.length < 2) return showErr('اكتب اسمك.');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showErr('الإيميل مش صحيح.');
+      if (!/^(?:\+?20|0)?1[0125]\d{8}$/.test(phone)) return showErr('رقم مصري، 11 رقم ويبدأ بـ 01.');
       if (pass.length < 8) return showErr('الباسورد 8 حروف على الأقل.');
       if (store.find(email)) return showErr('الإيميل ده مستخدم بالفعل. جرّب تسجيل الدخول.');
-      store.setPending({ spec: p.spec, step: 3, name, email, pass });
-      route();
-    });
-  }
-  if (p.step === 3){
-    const input = $('#code');
-    if (input) setTimeout(() => input.focus(), 80);
-    $('#back2').addEventListener('click', (ev) => { ev.preventDefault(); store.setPending({ spec: p.spec, step: 2, name: p.name, email: p.email, pass: p.pass }); route(); });
-    $('#verify').addEventListener('click', () => {
-      const code = ($('#code').value || '').replace(/\D/g,'');
-      if (code !== DEMO_CODE) return showErr('الكود مش صح. الكود التجريبي ظاهر فوق.');
-      const acc = { name: p.name, email: p.email, pass: p.pass, spec: p.spec };
+      if (!lic) return showErr('تاريخ مزاولة المهنة مطلوب، والنقاط بتتحسب منه.');
+      const dt = new Date(lic + 'T00:00:00');
+      if (isNaN(dt.getTime())) return showErr('التاريخ مش مفهوم.');
+      if (dt.getTime() > Date.now()) return showErr('التاريخ في المستقبل، اكتب تاريخ المزاولة.');
+      if (dt.getFullYear() < 1960) return showErr('تاريخ قديم بشكل غير منطقي.');
+      const acc = { name: name, email: email, phone: phone, pass: pass, spec: p.spec, licence: lic };
       const list = store.accounts().filter(a => a.email !== acc.email);
       list.push(acc);
       store.save(list);
       localStorage.setItem('cme.session', JSON.stringify({ name: acc.name, email: acc.email, spec: acc.spec }));
+      localStorage.setItem('cme.licence', lic);
       sessionStorage.removeItem('cme.pending');
       location.href = 'app.html?t=' + Date.now();
     });
-    input && input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('#verify').click(); });
+    const licEl = $('#lic');
+    if (licEl) licEl.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('#done2').click(); });
   }
 }
 
@@ -1250,4 +1241,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-</html>
+    </html>
