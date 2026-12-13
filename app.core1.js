@@ -103,6 +103,20 @@ function syncTabbarClear(){
 }
 window.addEventListener('resize', syncTabbarClear, {passive:true});
 
+function syncBand(){
+  const main = document.querySelector('.main');
+  if (!main) return;
+  const hero = document.querySelector('#view .hero');
+  const top = document.querySelector('.top');
+  const sc = window.scrollY || window.pageYOffset || 0;
+  let h = 240;
+  if (hero) h = hero.getBoundingClientRect().bottom + sc + 22;
+  else if (top) h = top.getBoundingClientRect().bottom + sc + 30;
+  main.style.setProperty('--band-h', Math.max(150, Math.round(h)) + 'px');
+}
+window.addEventListener('resize', () => syncBand(), { passive:true });
+window.addEventListener('load', () => syncBand());
+
 function setView(key, opts){
   const changed = state.view !== key;
   state.view = key;
@@ -124,6 +138,7 @@ function setView(key, opts){
   renderSheet();
   if (key !== 'calc') revealInit(v);
   if (key === 'home') animateHome();
+  syncBand();
 }
 
 function render(){
@@ -937,4 +952,4 @@ function viewCerts(){
     '</section>' +
     tiles +
   '</div>';
-}
+    }
