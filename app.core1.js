@@ -1,0 +1,560 @@
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+const SESS = (function(){ try { return JSON.parse(localStorage.getItem('cme.session') || 'null'); } catch(e){ return null; } })();
+function accountName(){
+  try{
+    const sess = JSON.parse(localStorage.getItem('cme.session') || 'null');
+    if (sess && sess.name) return sess.name;
+    if (sess && sess.email){
+      const list = JSON.parse(localStorage.getItem('cme.accounts') || '[]');
+      const a = list.find(x => x && x.email === sess.email);
+      if (a && a.name) return a.name;
+    }
+  }catch(e){}
+  return '';
+}
+function displayName(){
+  const raw = String(accountName() || '').replace(/^\s*د\.?\s*/, '').trim();
+  if (!raw) return 'د. محمد';
+  return state.spec === 'nursing' ? raw : 'د. ' + raw;
+}
+const SESS_NAME = displayName();
+
+const NAV = [
+  { key:'home', label:'الرئيسية', short:'الرئيسية', icon:I.home },
+  { key:'activities', label:'أحدث الأنشطة', short:'أحدث الأنشطة', icon:I.grid },
+  { key:'centers', label:'المنصات والمراكز المعتمدة', short:'المراكز', icon:I.doc },
+  { key:'calc', label:'طريقة حساب النقاط', short:'طريقة الحساب', icon:I.target },
+  { key:'certificates', label:'شهاداتي', short:'شهاداتي', icon:I.award },
+  { key:'alerts', label:'التنبيهات', short:'التنبيهات', icon:I.bell }
+];
+const TABS = ['home','activities','centers','calc','certificates'];
+const TITLES = {
+  home:['أهلا ' + SESS_NAME, 'دورة ' + CYCLE],
+  get homeName(){ return 'أهلا ' + displayName(); },
+  activities:['أحدث الأنشطة','مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته'],
+  centers:['المنصات والمراكز المعتمدة','الجهات اللي نشاطها بيتحسب، مرتبة بالفئة'],
+  calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والسقف بيقصّ إمتى'],
+  detail:['تفاصيل النشاط','احسب النقاط قبل ما ترفع الشهادة'],
+  certificates:['شهاداتي','اللي محتسب، واللي لسه بيتراجع، والمرفوض'],
+  alerts:['التنبيهات','حاجات محتاجة منك قرار قبل 31 ديسمبر']
+};
+
+function toast(text){
+  const wrap = $('#toasts');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = '<span class="t-ok">' + svg(I.check, 12) + '</span><span>' + esc(text) + '</span>';
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.transition = 'opacity .25s ease, transform .25s ease'; el.style.opacity = '0'; el.style.transform = 'translateY(6px)'; }, 2600);
+  setTimeout(() => el.remove(), 2950);
+}
+
+function countUp(el, to, dur){
+  if (!el) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const from = Number(el.dataset.v || 0);
+  el.dataset.v = to;
+  el.textContent = fmt(to);
+  if (reduce || dur === 0) return;
+  const t0 = performance.now();
+  function tick(t){
+    const k = Math.min(1, (t - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(from + (to - from) * e);
+    if (k < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ---------------- shell ---------------- */
+function renderNav(){
+  const badge = state.certs.filter(c => c.status === 'review').length;
+  const badgeHtml = badge ? '<span class="nav-badge">' + badge + '</span>' : '';
+  const html = NAV.map(n =>
+    '<button class="nav-item" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
+      '<span class="ico-wrap">' + sic(n.key, 20) + (n.key === 'alerts' ? badgeHtml : '') + '</span>' +
+      '<span>' + n.label + '</span>' +
+    '</button>').join('');
+  $('#nav').innerHTML = html;
+  $('#tabbar').innerHTML = NAV.filter(n => TABS.indexOf(n.key) > -1).map(n =>
+    '<button class="tab" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
+      '<span class="ico-wrap">' + sic(n.key, 21) + '</span>' + '<span>' + n.short + '</span></button>').join('');
+  syncTabbarClear();
+}
+
+/* keep the content's bottom clearance equal to the real tab bar height */
+function syncTabbarClear(){
+  const tb = $('#tabbar');
+  if (!tb) return;
+  const h = tb.offsetHeight;
+  if (h) document.documentElement.style.setProperty('--tabbar-h', h + 'px');
+}
+window.addEventListener('resize', syncTabbarClear, {passive:true});
+
+function setView(key, opts){
+  const changed = state.view !== key;
+  state.view = key;
+  if (key !== 'detail') state.added = false;
+  const t = TITLES[key] || TITLES.home;
+  $('#ttl').textContent = (key === 'home') ? TITLES.homeName : t[0];
+  $('#sub').textContent = t[1];
+  renderNav();
+  const v = $('#view');
+  v.innerHTML = render();
+  v.classList.remove('view-in');
+  void v.offsetWidth;
+  if (changed || (opts && opts.animate)) v.classList.add('view-in');
+  v.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  bind();
+  if (window.__lang) applyLang();
+  renderSheet();
+  revealInit(v);
+  if (key === 'home') animateHome();
+  if (key === 'detail') animateDetail();
+}
+
+function render(){
+  if (state.view === 'home') return viewHome();
+  if (state.view === 'activities') return viewActivities();
+  if (state.view === 'centers') return viewCenters();
+  if (state.view === 'calc') return viewCalc();
+  if (state.view === 'detail') return viewDetail();
+  if (state.view === 'certificates') return viewCerts();
+  return viewAlerts();
+}
+
+/* ---------------- views ---------------- */
+function specLabel(){
+  const s = spec();
+  return '<div class="spec-label"><span class="sl-ico">' + sic('badge', 15) + '</span>' +
+    '<b>' + s.name + '</b><span class="sl-sub">تخصصك من التسجيل</span></div>';
+}
+
+function donutSVG(){
+  const total = Object.values(state.cats).reduce((a,b)=>a+b,0) || 1;
+  const C = 2 * Math.PI * 52;
+  let acc = 0;
+  const rings = Object.keys(CATS).map(k => {
+    const len = (state.cats[k] / total) * C;
+    const off = -acc;
+    acc += len;
+    return '<circle cx="75" cy="75" r="52" stroke="' + CATS[k].color + '" stroke-dasharray="0 ' + C.toFixed(1) + '" data-len="' + len.toFixed(1) + '" data-off="' + off.toFixed(1) + '" style="stroke-dashoffset:' + off.toFixed(1) + '"></circle>';
+  }).join('');
+  return '<div class="donut"><svg width="150" height="150" viewBox="0 0 150 150">' +
+    '<circle cx="75" cy="75" r="52" stroke="#dfeeed" stroke-dasharray="' + C.toFixed(1) + ' 0"></circle>' + rings +
+    '</svg><div class="donut-mid"><b>' + fmt(state.earned) + '</b><span>نقطة</span></div></div>';
+}
+
+function tierInfo(){
+  const total = spec().total || 0;
+  const pct = total ? Math.min(100, Math.round(state.earned / total * 100)) : 0;
+  const TIERS = [{ at:0, name:'بداية الدورة' }, { at:25, name:'ربع الطريق' }, { at:50, name:'نص الطريق' }, { at:75, name:'قريب من التجديد' }, { at:100, name:'الدورة مكتملة' }];
+  let idx = 0;
+  TIERS.forEach((t, i) => { if (pct >= t.at) idx = i; });
+  return { pct:pct, idx:idx, name:TIERS[idx].name, next:TIERS[idx + 1] || null };
+}
+
+function lvlRow(){
+  const t = tierInfo();
+  const pips = [0, 25, 50, 75, 100].map(v => '<i class="' + (t.pct >= v ? 'on' : '') + '"></i>').join('');
+  return '<div class="lvl">' +
+    '<span class="lvl-ico">' + sic('badge', 18) + '</span>' +
+    '<span class="lvl-main"><b>' + t.name + '</b><span>' + (t.next ? 'باقي ' + (t.next.at - t.pct) + '% على «' + t.next.name + '»' : 'خلصت الدورة، جدد الترخيص') + '</span></span>' +
+    '<span class="streak-chip">' + svg(I.flame, 12) + '<b>' + state.streak + '</b></span>' +
+    '<span class="pips" aria-hidden="true">' + pips + '</span>' +
+  '</div>';
+}
+
+function nextCard(){
+  const kinds = attendKinds(state.spec);
+  const next = feedItems().filter(it => kinds.indexOf(it.kind) > -1)[0];
+  if (!next) return '<section class="card">' +
+    '<div class="card-head"><h2>أقرب نشاط جيب لك نقاط</h2></div>' +
+    '<div class="empty"><b>قواعد التخصص ده لسه مش منشورة</b><span>مفيش جدول نشاطات منشور من المجلس، فلما ينشر هنعرض أقرب نشاط هنا.</span></div>' +
+  '</section>';
+  const rows = rowsOfKind(state.spec, next.kind);
+  return '<section class="card">' +
+    '<div class="card-head"><h2>أقرب نشاط جيب لك نقاط</h2><button class="link" data-nav="activities">كل الأنشطة</button></div>' +
+    '<div class="next" data-evt="' + next.id + '" role="button" tabindex="0">' +
+      '<span class="n-tag">' + next.date + ' · ' + next.place + '</span>' +
+      '<b>' + next.name + '</b>' +
+      '<span class="n-sub">' + KIND_LABEL[next.kind] + ' · ' + next.hours + ' ساعة · ' + rateSummary(rows) + '</span>' +
+      '<div class="n-side"><span class="n-pts">' + rows.length + ' بند في جدول تخصصك</span><span class="n-go">' + svg(I.chev, 15) + '</span></div>' +
+    '</div>' +
+  '</section>';
+}
+
+function viewHome(){
+  const s = spec();
+  const total = s.total || 0;
+  const earned = state.earned;
+  const remaining = Math.max(0, total - earned);
+  const pct = total ? Math.min(100, Math.round(earned / total * 100)) : 0;
+  const yearsOn = state.years.filter(y => y.p > 0).length;
+  const review = state.certs.filter(c => c.status === 'review');
+  const reviewPts = review.reduce((a,c) => a + c.points, 0);
+  const met = total > 0 && earned >= total;
+  const catTotal = Object.values(state.cats).reduce((a,b)=>a+b,0) || 1;
+
+  if (s.empty){
+    return '<div class="stack view-in">' + specLabel() +
+      '<div class="empty"><b>مفيش جدول نقاط لـ' + s.name + ' في النسخة التجريبية</b>' +
+      '<span>' + (s.demo ? 'الجدول مش مضاف هنا لسه، والتطبيق بيقول كده بدل ما يخترع أرقام.' : 'صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط ولا سقوف. التطبيق بيقول كده بدل ما يخترع أرقام.') + '</span></div></div>';
+  }
+
+  return '<div class="stack view-in">' + specLabel() + lvlRow() +
+
+  '<section class="hero">' +
+    '<div class="hero-top"><span>دورتك ' + CYCLE + '</span><span class="pill">باقي ' + DAYS_LEFT + ' يوم</span></div>' +
+    '<div class="hero-main"><b class="hero-num" id="heroNum" data-v="0">0</b><span class="hero-unit">من ' + total + ' نقطة</span></div>' +
+    '<div class="bar"><i id="heroBar" style="width:0%"></i></div>' +
+    '<div class="hero-foot"><span>' + remaining + ' نقطة باقية</span><span>' + pct + '%</span></div>' +
+    '<div class="hero-split">' +
+      '<div><b>' + earned + '</b><span>مؤكدة</span></div>' +
+      '<div><b>' + reviewPts + '</b><span>قيد المراجعة</span></div>' +
+      '<div><b>' + yearsOn + ' من 5</b><span>سنين فيها نشاط</span></div>' +
+    '</div>' +
+  '</section>' +
+
+  '<div class="tiles">' +
+    '<div class="tile lav"><span class="t-ico">' + '<img class="ico3d" src="data:image/webp;base64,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" alt="" width="28" height="28" loading="lazy">' + '</span><b>' + review.length + '</b><span>شهادة بانتظار المراجعة</span></div>' +
+    '<div class="tile mint"><span class="t-ico">' + '<img class="ico3d" src="data:image/webp;base64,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" alt="" width="28" height="28" loading="lazy">' + '</span><b>' + remaining + '</b><span>نقطة باقية قبل 31 ديسمبر</span></div>' +
+    '<div class="tile sky"><span class="t-ico">' + '<img class="ico3d" src="data:image/webp;base64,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" alt="" width="28" height="28" loading="lazy">' + '</span><b>' + pct + '%</b><span>من نقاط الدورة</span></div>' +
+  '</div>' +
+
+  '<div class="grid split2">' +
+    '<section class="card">' +
+      '<div class="card-head"><h2>توزيع نقاطك حسب النوع</h2></div>' +
+      '<div class="donut-wrap">' + donutSVG() +
+        '<ul class="legend">' + Object.keys(CATS).map(k =>
+          '<li><i style="background:' + CATS[k].color + '"></i><span>' + CATS[k].label + '</span><b>' + state.cats[k] + '</b><em>' + Math.round(state.cats[k] / catTotal * 100) + '%</em></li>').join('') +
+        '</ul>' +
+      '</div>' +
+    '</section>' +
+    '<section class="card status-card ' + (met ? 'ok' : 'warn') + '">' +
+      '<div class="s-head"><span class="s-ico">' + sic(met ? 'board' : 'warn', 19) + '</span><h2>' + (met ? 'الشرط متحقق' : 'هل استوفيت شرط المجلس؟') + '</h2></div>' +
+      '<p>' + (met
+        ? 'أيوه. رصيدك ' + earned + ' نقطة من ' + total + '، والشرط متحقق قبل نهاية الدورة.'
+        : 'لسه. باقي <b>' + remaining + ' نقطة</b> قبل 31 ديسمبر، والمجلس بيطلب نشاط في 3 سنين على الأقل من الخمس — إنت عندك نشاط في ' + yearsOn + ' سنين.') + '</p>' +
+      '<p class="muted" style="font-size:11.5px">' + s.rule + '.</p>' +
+      '<div><button class="btn sm" data-nav="activities">شوف الأنشطة اللي بتنقصك</button></div>' +
+    '</section>' +
+  '</div>' +
+
+  nextCard() +
+
+  '<section class="card">' +
+    '<div class="card-head"><h2>آخر النشاطات</h2><button class="link" data-nav="certificates">كل الشهادات</button></div>' +
+    '<div class="rows">' + state.recent.map(r =>
+      '<div class="row"><span class="r-date">' + r.date + '</span>' +
+      '<span class="r-main"><span class="r-line"><span class="r-ico" style="color:' + (CATS[r.cat] ? CATS[r.cat].color : '#0D9488') + '">' + sic('cat-' + (r.cat || 'group'), 16) + '</span><b>' + r.name + '</b></span><span>' + r.meta + '</span></span>' +
+      '<span class="r-pts">+' + r.pts + '</span></div>').join('') +
+    '</div>' +
+  '</section>' +
+
+  '</div>';
+}
+
+function feedItems(){
+  const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const d = (n) => { const x = new Date(Date.now() + n*86400000); return x.getDate() + ' ' + M[x.getMonth()]; };
+  return [
+    { id:'f1', kind:'conf', name:'مؤتمر القاهرة الدولي للباطنة', hours:18, date:d(6), place:'القاهرة', gov:'القاهرة', org:'جمعية الباطنة المصرية' },
+    { id:'f2', kind:'workshop', name:'ورشة السونار التداخلية', hours:8, date:d(11), place:'الإسكندرية', gov:'الإسكندرية', org:'مركز التدريب الجامعي' },
+    { id:'f3', kind:'seminar', name:'ندوة الصدفية: ما بعد البيولوجي', hours:3, date:d(14), place:'أونلاين', gov:null, org:'الجمعية المصرية للجلد' },
+    { id:'f5', kind:'conf', name:'مؤتمر أمراض القلب التداخلية', hours:16, date:d(27), place:'الغردقة', gov:'البحر الأحمر', org:'جمعية القلب' },
+    { id:'f6', kind:'course', name:'دورة ECG للممارسين', hours:6, date:d(3), place:'أونلاين', gov:null, org:'أكاديمية التدريب الطبي' },
+    { id:'f7', kind:'conf', name:'مؤتمر طنطا للجهاز الهضمي', hours:9, date:d(33), place:'طنطا', gov:'الغربية', org:'جامعة طنطا' },
+    { id:'f8', kind:'course', name:'دورة التجميل غير الجراحي', hours:5, date:d(40), place:'المنصورة', gov:'الدقهلية', org:'كلية الطب — المنصورة' },
+    { id:'f9', kind:'lecture', name:'محاضرة: إدارة الضغط في العيادة', hours:2, date:d(21), place:'أونلاين', gov:null, org:'الجمعية المصرية لارتفاع الضغط' }
+  ];
+}
+
+const RULE_CAT = { conf:'group', course:'group', research:'self' };
+function ruleForItem(s, it){
+  return s.activities.find(x => x.id === it.act) ||
+    s.activities.find(x => (it.match || []).some(m => x.id.indexOf(m) > -1)) ||
+    s.activities.find(x => x.cat === (RULE_CAT[it.type] || 'group'));
+}
+
+function viewActivities(){
+  const s = spec();
+  const q = state.search.trim();
+  const kinds = attendKinds(state.spec);
+  if (state.filter !== 'all' && kinds.indexOf(state.filter) < 0) state.filter = 'all';
+  const all = feedItems().filter(it => kinds.indexOf(it.kind) > -1);
+  const list = all.filter(it => (state.filter === 'all' || it.kind === state.filter) && (state.gov === 'all' || it.gov === state.gov) && (!q || it.name.includes(q)));
+  const cards = list.map(it => {
+    const rows = rowsOfKind(state.spec, it.kind);
+    return '<article class="evt" data-evt="' + it.id + '" role="button" tabindex="0" aria-label="' + it.name + '">' +
+      '<div class="evt-top"><span class="evt-date">' + it.date + '</span><span class="evt-kind">' + KIND_LABEL[it.kind] + '</span></div>' +
+      '<b>' + it.name + '</b>' +
+      '<span class="evt-meta">' + it.org + ' · ' + it.place + (it.hours ? ' · ' + it.hours + ' ساعة' : '') + '</span>' +
+      '<div class="evt-foot"><span class="evt-pts">' + rateSummary(rows) + '</span>' +
+      '<span class="evt-more">' + svg(I.chev, 15) + '</span></div>' +
+    '</article>';
+  }).join('');
+  return '<div class="stack view-in">' + specLabel() +
+    '<div class="toolbar">' +
+      '<label class="search">' + svg(I.search, 17) + '<input id="q" type="search" placeholder="دوّر على نشاط" value="' + esc(q) + '" aria-label="بحث في الأنشطة"></label>' +
+      '<select class="input sel-gov" id="gov" aria-label="فلترة حسب المحافظة">' + govOptions(state.gov, all) + '</select>' +
+      '<div class="chips">' +
+        '<button class="chip" data-chip="all" aria-pressed="' + (state.filter === 'all') + '">الكل</button>' +
+        attendKinds(state.spec).map(k => '<button class="chip" data-chip="' + k + '" aria-pressed="' + (state.filter === k) + '">' + KIND_LABEL[k] + '</button>').join('') +
+      '</div>' +
+    '</div>' +
+    '<div class="feed-count">' + list.length + ' نشاط متاح · نماذج للعرض</div>' +
+    (kinds.length
+      ? (cards ? '<div class="evts">' + cards + '</div>' : '<div class="empty"><b>مفيش نشاط بالفلتر ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع أو المحافظة.</span></div>')
+      : '<div class="empty"><b>قواعد التخصص ده لسه مش منشورة</b><span>مفيش جدول نشاطات منشور من المجلس، فلما ينشر هنضيف أنواع الأنشطة هنا.</span></div>') +
+  '</div>';
+}
+
+const CENTER_CATS = [
+  { key:'assoc', label:'جمعيات طبية', ico:'cat-group' },
+  { key:'uni', label:'جامعات ومستشفيات جامعية', ico:'board' },
+  { key:'priv', label:'مراكز تدريب خاصة', ico:'target' },
+  { key:'online', label:'منصات تعليم أونلاين', ico:'cat-self' }
+];
+const PLATFORMS = [
+  { name:'Coursera', spec:'pharmacy', type:'دورات وورش عمل عبر منصات إلكترونية',
+    row:'دورات وورش عمل (حضوري أو عن بعد أو منصات إلكترونية)', url:'https://www.coursera.org',
+    note:'صفحة الصيدلة بتسمّيها كمثال على الدورات والورش المقدَّمة عبر منصات إلكترونية.' },
+  { name:'FDI', spec:'dentistry', type:'ويبينار / تعلم إلكتروني', row:'تعلم إلكتروني',
+    url:'https://www.fdiworlddental.org', note:'صفحة طب الأسنان بتسمّيها في الويبينارات.' },
+  { name:'Cochrane', spec:'dentistry', type:'ويبينار / تعلم إلكتروني', row:'تعلم إلكتروني',
+    url:'https://www.cochranelibrary.com', note:'صفحة طب الأسنان بتسمّيها في الويبينارات.' },
+  { name:'ADA', spec:'dentistry', type:'ويبينار / تعلم إلكتروني', row:'تعلم إلكتروني',
+    url:'https://www.ada.org', note:'صفحة طب الأسنان بتسمّيها في الويبينارات.' },
+];
+
+function platRow(specKey, label){
+  const t = EHC[specKey];
+  if (!t || !t.groups) return null;
+  for (const g of t.groups){
+    for (const r of g.rows) if (r[0] === label) return r;
+  }
+  return null;
+}
+
+function platformsCard(){
+  const list = PLATFORMS.map(p => {
+    const sp = SPECIALTIES.find(x => x.key === p.spec) || { name:'' };
+    const r = platRow(p.spec, p.row);
+    const rate = r ? ' · ' + r[1] + (r[2] ? ' · ' + r[2] : '') : '';
+    return '<a class="plat" href="' + p.url + '" target="_blank" rel="noopener">' +
+      '<span class="p-main">' +
+        '<b>' + p.name + '</b>' +
+        '<span class="p-sub">' + sp.name + ' · ' + p.type + rate + '</span>' +
+        '<span class="p-note">' + p.note + '</span>' +
+      '</span>' +
+      '<span class="p-go">' + svg("M9.5 14.5 14.5 9.5M10.5 9.5h4v4", 16) + '</span>' +
+    '</a>';
+  }).join('');
+  return '<section class="card">' +
+    '<div class="card-head"><h2>منصات بتقدّم نشاطات محسوبة</h2><span class="card-sub">اللي صفحات المجلس سمّته</span></div>' +
+    '<div class="plats">' + list + '</div>' +
+    '<p class="muted tiny">المصدر: صفحات قواعد التخصصات على موقع المجلس. أي منصة مش مذكورة هناك مش بنحطها هنا.</p>' +
+  '</section>';
+}
+
+const CENTERS = [];
+
+function viewCenters(){
+  return '<div class="stack view-in">' +
+    platformsCard() +
+    '<section class="card centers-head">' +
+      '<div class="ch"><div><b>دليل الجهات المعتمدة</b><span>الفئات جاهزة، والمجلس مش بينشر سجل الجهات المعتمدة على صفحاته</span></div>' +
+      '<span class="s-ico">' + sic('centers', 20) + '</span></div>' +
+      '<div class="chips">' + CENTER_CATS.map(c => '<button class="chip" data-ccat="' + c.key + '" aria-pressed="false">' + c.label + '</button>').join('') + '</div>' +
+    '</section>' +
+    '<section class="card">' +
+      '<div class="card-head"><h2>الجهات بتتعتمد إزاي</h2></div>' +
+      '<div class="rows">' + EHC_SHARED.providers.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
+    '</section>' +
+    '<div class="empty"><b>مفيش جهات معروضة</b><span>مش بنعرض أسماء جهات من غير سجل منشور من المجلس. أول ما السجل ينشر، الفئات دي هتتعبى بأسماء حقيقية.</span></div>' +
+  '</div>';
+}
+
+function calcFor(a, hours){
+  if (a.unit === 'fixed') return { raw:a.fixed, pts:a.fixed, capped:false };
+  const raw = hours * a.rate;
+  const pts = a.cap ? Math.min(raw, a.cap) : raw;
+  return { raw:raw, pts:pts, capped: a.cap ? raw > a.cap : false };
+}
+
+function viewDetail(){
+  const s = spec();
+  const a = actById(state.picked) || s.activities[0];
+  if (!a) return '<div class="empty"><b>مفيش نشاط</b></div>';
+  const c = calcFor(a, state.hours);
+  return '<div class="stack view-in">' +
+    '<button class="back" data-back="1">' + svg(I.chev, 16) + '<span>رجوع للأنشطة</span></button>' +
+    '<div class="detail-grid">' +
+      '<section class="card panel">' +
+        '<div><span class="pill" style="background:' + CATS[a.cat].color + '1f;color:' + CATS[a.cat].color + '">' + CATS[a.cat].label + '</span></div>' +
+        '<h2>' + a.name + '</h2>' +
+        '<div class="kv"><span class="pill">' + a.rateLabel + '</span><span class="pill">' + a.capLabel + '</span></div>' +
+        (a.unit === 'hour'
+          ? '<div class="slider-head"><span>عدد الساعات</span><b id="hVal">' + state.hours + '</b></div>' +
+            '<input id="hRange" type="range" min="1" max="20" step="1" value="' + state.hours + '" aria-label="عدد الساعات">'
+          : '<p class="muted" style="font-size:13px">النشاط ده بنقاط ثابتة، مفيش ساعات تتحسب.</p>') +
+        '<div class="steps" id="calcSteps">' + stepsHTML(a, c) + '</div>' +
+      '</section>' +
+      '<section class="card panel">' +
+        '<h2>النتيجة</h2>' +
+        '<div class="step result"><span>النقاط اللي هتتحسب</span><b id="resultPts">' + fmt(c.pts) + ' نقطة</b></div>' +
+        (state.added
+          ? '<div class="status-card ok" style="padding:14px"><div class="s-head"><span class="s-ico">' + svg(I.check, 17) + '</span><h2 style="font-size:13.5px">اتضاف للنشاطات</h2></div><p style="font-size:12.5px">الرصيد بقى ' + state.earned + ' نقطة. الشهادة بتتحسب بعد مراجعة المجلس.</p></div>' +
+            '<button class="btn ghost" data-nav="home">شوف رصيدك</button>'
+          : '<button class="btn" data-add="1">' + svg(I.plus, 17) + ' أضف النشاط</button>') +
+        '<p class="muted" style="font-size:11.5px;line-height:1.7">الأرقام دي من جدول المجلس للأطباء البشريين، والسقوف بتتقصّ تلقائيًا.</p>' +
+      '</section>' +
+    '</div>' +
+  '</div>';
+}
+
+function stepsHTML(a, c){
+  let out = '';
+  if (a.unit === 'hour'){
+    out += '<div class="step"><span>' + state.hours + ' ساعة × ' + a.rate + '</span><b>' + fmt(c.raw) + '</b></div>';
+    if (c.capped) out += '<div class="step cut"><span>السقف بيقصّ الناتج</span><b>' + a.cap + '</b></div>';
+  } else {
+    out += '<div class="step"><span>نقاط ثابتة للنشاط</span><b>' + a.fixed + '</b></div>';
+  }
+  return out;
+}
+
+const CAT_DESC = {
+  group:'مؤتمرات وورش وندوات ومحاضرات',
+  self:'قراءة ونشر ودرجات علمية',
+  assessment:'تقويم معرفي وتقويم ذاتي'
+};
+
+function flowRow(n, ico, title, body){
+  return '<div class="flow-row"><span class="f-n">' + n + '</span><span class="f-ico">' + sic(ico, 17) + '</span>' +
+    '<span class="f-main"><b>' + title + '</b><span>' + body + '</span></span></div>';
+}
+
+function ehcOf(key){ return EHC[key] || null; }
+function ehcRows(key){
+  const t = ehcOf(key);
+  if (!t || !t.groups) return [];
+  return t.groups.reduce((a, g) => a.concat(g.rows), []);
+}
+const KIND_LABEL = { conf:'مؤتمرات', workshop:'ورش عمل', course:'دورات', lecture:'محاضرات', seminar:'ندوات', sciDay:'أيام علمية' };
+function rowKind(name){
+  if (/متحدث|مدرب/.test(name)) return null;          /* a role, not an event you attend */
+  if (/مؤتمر/.test(name)) return 'conf';
+  if (/ورشة/.test(name)) return 'workshop';
+  if (/دورة/.test(name)) return 'course';
+  if (/محاضرة/.test(name)) return 'lecture';
+  if (/ندوة/.test(name)) return 'seminar';
+  if (/يوم علمي/.test(name)) return 'sciDay';
+  return null;                                        /* not attendable: goes to the certificate flow */
+}
+function attendKinds(key){
+  const out = [];
+  ehcRows(key).forEach(r => { const k = rowKind(r[0]); if (k && out.indexOf(k) < 0) out.push(k); });
+  return out;
+}
+function certTypes(key){ return ehcRows(key).filter(r => rowKind(r[0]) === null); }
+function rowsOfKind(key, kind){ return ehcRows(key).filter(r => rowKind(r[0]) === kind); }
+function numOf(v){ const m = String(v).match(/[\d.]+/); return m ? parseFloat(m[0]) : null; }
+function rangeOf(arr){
+  if (!arr.length) return '';
+  const lo = Math.min.apply(null, arr), hi = Math.max.apply(null, arr);
+  return lo === hi ? String(lo) : lo + '–' + hi;
+}
+function rateSummary(rows){
+  if (!rows.length) return 'الجدول مش متاح';
+  if (rows.length === 1) return rows[0][1] + ' · ' + rows[0][2];
+  const rates = rows.map(r => numOf(r[1])).filter(n => n !== null);
+  const caps = rows.map(r => numOf(r[2])).filter(n => n !== null);
+  return (rates.length ? rangeOf(rates) + ' نقطة لكل ساعة' : '') + (caps.length ? ' · أقصى ' + rangeOf(caps) : '');
+}
+function ehcRowFor(key, it){
+  const rows = ehcRows(key);
+  if (!rows.length) return null;
+  const want = it.type === 'conf' ? /مؤتمر/ : it.type === 'research' ? /نشر|بحث/ : /ورشة|دورة|محاضر|ندوة|يوم علمي/;
+  return rows.find(r => want.test(r[0])) || null;
+}
+
+function viewCalc(){
+  const key = state.spec;
+  const s = spec();
+  const t = ehcOf(key);
+  const yearsOn = state.years.filter(y => y.p > 0).length;
+  const intro = '<section class="card calc-intro">' +
+    '<div class="ch"><div><b>' + (t && t.total ? t.total + ' نقطة في 5 سنين' : 'القواعد لسه مش منشورة') + '</b><span>' + ((t && t.cycle) || s.rule) + '</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
+    '<div class="yr">' + state.years.map(y => '<i class="' + (y.p > 0 ? 'on' : '') + '">' + y.y + '</i>').join('') + '</div>' +
+    '<p class="muted tiny">لازم نشاط في 3 سنين على الأقل من الخمس. عندك نشاط في ' + yearsOn + ' سنين.</p>' +
+  '</section>';
+
+  if (!t || t.unpublished || !t.groups.length){
+    return '<div class="stack view-in">' + specLabel() + intro +
+      '<section class="card"><div class="empty"><b>' + (t && t.state ? t.state : 'القواعد لسه مش منشورة للتخصص ده') + '</b>' +
+      '<span>الصفحة موجودة على موقع المجلس بس من غير نص ولا جداول، فمفيش أرقام نعرضها. لما تنشر هنحدّث التاب.</span></div></section>' +
+      '<p class="muted tiny">مفيش تاريخ سريان أو رقم إصدار على صفحات المجلس، فمفيش تاريخ بننسبه للقواعد.</p>' +
+    '</div>';
+  }
+
+  const groups = t.groups.map(g =>
+    '<section class="card">' +
+      '<div class="card-head"><h2>' + g.label + '</h2><span class="muted" style="font-size:11.5px">' + g.rows.length + ' بند</span></div>' +
+      '<div class="rows">' + g.rows.map(r =>
+        '<div class="row"><span class="r-main"><span class="r-line"><b>' + r[0] + '</b></span><span>' + r[1] + ' · ' + r[2] + '</span></span></div>').join('') +
+      '</div>' +
+    '</section>').join('');
+
+  const notes = (t.notes && t.notes.length)
+    ? '<section class="card"><div class="card-head"><h2>ملاحظات على الصفحة</h2></div><div class="rows">' +
+        t.notes.map(n => '<div class="row"><span class="r-main"><span>' + n + '</span></span></div>').join('') + '</div></section>'
+    : '';
+
+  const shared = '<section class="card">' +
+      '<div class="card-head"><h2>نشاطات مش بتتحسب</h2></div>' +
+      '<div class="rows">' + EHC_SHARED.notCounted.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
+    '</section>' +
+    '<section class="card">' +
+      '<div class="card-head"><h2>الشهادة لازم يكون فيها</h2></div>' +
+      '<div class="rows">' + EHC_SHARED.certificate.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
+    '</section>' +
+    '<section class="card">' +
+      '<div class="card-head"><h2>الجهات المعتمدة</h2></div>' +
+      '<div class="rows">' + EHC_SHARED.providers.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
+    '</section>' +
+    '<section class="card">' +
+      '<div class="card-head"><h2>اللي الصفحة ساكتة عنه</h2></div>' +
+      '<div class="rows">' + EHC_SHARED.silent.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
+      '<p class="muted tiny">المصدر: <span dir="ltr">' + t.url + '</span></p>' +
+    '</section>';
+
+  return '<div class="stack view-in">' + specLabel() + intro + groups + notes + shared + '</div>';
+}
+
+const CERT_LABELS = { counted:'محتسبة', review:'قيد المراجعة', rejected:'مرفوضة' };
+const CERT_CLS = { counted:'ok', review:'wait', rejected:'no' };
+
+function viewCerts(){
+  const counted = state.certs.filter(c => c.status === 'counted').length;
+  const review = state.certs.filter(c => c.status === 'review').length;
+  return '<div class="stack view-in certs">' +
+    '<section class="card certs-head">' +
+      '<div class="ch"><div><b>' + state.certs.length + ' شهادة</b><span>' + counted + ' محتسبة · ' + review + ' قيد المراجعة</span></div>' +
+      '<button class="btn" data-addcert="1">' + svg(I.plus, 17) + ' أضف شهادة</button></div>' +
+    '</section>' +
+    state.certs.map(c =>
+      '<button class="card cert" data-cert="' + c.id + '">' +
+        '<span class="cert-thumb">' + (c.img ? '<img src="' + c.img + '" alt="صورة الشهادة">' : sic('certificates', 20)) + '</span>' +
+        '<span class="cert-body">' +
+          '<span class="cert-top"><b>' + c.title + '</b><span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span></span>' +
+          '<span class="cert-sub">' + c.provider + ' · ' + c.date + '</span>' +
+          '<span class="cert-foot"><span class="pts-pill">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
+          '<span class="cert-more">' + svg(I.chev, 14) + '</span></span>' +
+        '</span>' +
+      '</button>').join('') +
+  '</div>';
+   }
