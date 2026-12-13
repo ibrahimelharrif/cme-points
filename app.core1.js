@@ -688,17 +688,11 @@ function viewCalc(){
       '<div class="card-head"><h2>الشهادة لازم يكون فيها</h2></div>' +
       '<div class="rows">' + EHC_SHARED.certificate.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
     '</section>' +
-    '<section class="card">' +
-      '<div class="card-head"><h2>الجهات المعتمدة</h2></div>' +
-      '<div class="rows">' + EHC_SHARED.providers.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
-    '</section>' +
-    '<section class="card">' +
-      '<div class="card-head"><h2>اللي الصفحة ساكتة عنه</h2></div>' +
-      '<div class="rows">' + EHC_SHARED.silent.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
-      '<p class="muted tiny">المصدر: <span dir="ltr">' + t.url + '</span></p>' +
     '</section>';
 
-  return '<div class="stack view-in">' + specLabel() + intro + groups + notes + shared + '</div>';
+  const source = '<p class="muted tiny src-line">المصدر: <span dir="ltr">' + t.url + '</span></p>';
+
+  return '<div class="stack view-in">' + specLabel() + intro + groups + notes + shared + source + '</div>';
 }
 
 const CERT_LABELS = { recorded:'مسجّلة' };
