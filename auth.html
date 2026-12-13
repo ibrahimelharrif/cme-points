@@ -513,6 +513,12 @@ html[dir="rtl"] body{line-height:1.75}
   .hero-badge img{width:76px;height:76px;filter:drop-shadow(0 12px 20px rgba(2,20,20,.42))}
 }
 @media (prefers-reduced-motion:reduce){.hero-badge{animation:none}}
+
+.demo-note{display:flex;gap:9px;align-items:flex-start;margin:16px 0 0;padding:11px 12px;border-radius:14px;
+  background:#FFF8EA;border:1px solid rgba(176,124,32,.22);color:#6E5312;text-align:start}
+.demo-note svg{flex:none;margin-top:2px;color:#B07C20}
+.demo-note b{display:block;font-size:12.5px;font-weight:700;line-height:1.35}
+.demo-note span{display:block;font-size:11.5px;line-height:1.5;color:#7A6222;margin-top:2px}
 </style>
 </head>
 <body>
@@ -762,6 +768,13 @@ function authShell(inner){
   return '<div class="auth"><div class="auth-card">' + inner + '</div></div>';
 }
 
+function demoNote(){
+  return '<div class="demo-note" role="note">' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>' +
+    '<div><b>نسخة تجريبية للعرض</b><span>اكتب بيانات وهمية وباسورد تجريبي. متكتبش باسورد حقيقي ولا رقم موبايل حقيقي ولا بيانات مهنية حقيقية.</span></div>' +
+  '</div>';
+}
+
 function viewSignup(){
   const p = store.pending() || {};
   const step = p.step || 1;
@@ -775,7 +788,8 @@ function viewSignup(){
           '<b>'+sp.label+'</b></button>').join('') +
       '</div>' +
       '<div class="err" id="err"></div>' +
-      '<button class="btn btn-primary btn-block" id="next1" style="margin-top:20px">التالي</button>' +
+      demoNote() +
+      '<button class="btn btn-primary btn-block" id="next1" style="margin-top:14px">التالي</button>' +
       '<p class="auth-foot">عندك حساب؟ <a href="auth.html#/signin">تسجيل الدخول</a></p>'
     );
   }
@@ -789,7 +803,8 @@ function viewSignup(){
     '<div class="field"><label for="pass">الباسورد</label><input class="input" id="pass" type="password" dir="ltr" value="'+esc(p.pass||'')+'" placeholder="8 حروف على الأقل" autocomplete="new-password"></div>' +
     '<div class="field"><label for="lic">تاريخ مزاولة المهنة</label><input class="input" id="lic" type="date" lang="ar" value="'+esc(p.lic||'')+'"><div class="hint">نقاطك الخمس سنين بتبدأ من التاريخ ده، وطلب التجديد قبله بـ 6 شهور.</div></div>' +
     '<div class="err" id="err"></div>' +
-    '<button class="btn btn-primary btn-block" id="done2" style="margin-top:20px">تم</button>' +
+    demoNote() +
+    '<button class="btn btn-primary btn-block" id="done2" style="margin-top:14px">تم</button>' +
     '<p class="auth-foot"><a href="#" id="back1">رجوع</a></p>'
   );
 }
@@ -804,7 +819,8 @@ function viewLogin(){
       '<button type="button" class="quick-btn" data-demo="pharmacist@cme.demo"><b>دخول كصيدلي</b><span dir="ltr">pharmacist@cme.demo</span></button>' +
     '</div>' +
     '<div class="err" id="err"></div>' +
-    '<button class="btn btn-primary btn-block" id="login" style="margin-top:20px">دخول</button>' +
+    demoNote() +
+    '<button class="btn btn-primary btn-block" id="login" style="margin-top:14px">دخول</button>' +
     '<p class="auth-foot">مالكش حساب؟ <a href="auth.html">إنشاء حساب</a></p>'
   );
 }
@@ -1141,6 +1157,7 @@ var EN = {
 "DrPoints":"DrPoints","التعليم الطبي المستمر":"Continuing Medical Education",
 "المزايا":"Features","بعتناه على الإيميل اللي كتبته.":"We sent it to the email you entered.","النسخة التجريبية مالهاش سيرفر إيميل، فالكود ظاهر تحت.":"This demo has no mail server, so the code is shown below.","إزاي بيشتغل":"How it works","التخصصات":"Specialties",
 "تسجيل الدخول":"Log in","إنشاء حساب":"Sign up","دخول":"Log in","خروج":"Log out",
+"نسخة تجريبية للعرض":"Demo preview","اكتب بيانات وهمية وباسورد تجريبي. متكتبش باسورد حقيقي ولا رقم موبايل حقيقي ولا بيانات مهنية حقيقية.":"Use made-up details and a demo password. Do not enter a real password, a real phone number or real professional records.",
 "متابعة نقاط التعليم الطبي المستمر":"Track your CME points",
 "نقاطك كلها في مكان واحد":"All your points in one place",
 "منصة بتجمع نشاطات التطوير المهني المستمر، ويحسب نقاطك على قواعد المجلس الصحي":"A platform that gathers your continuing professional development activities and scores them against the health board rules.",
