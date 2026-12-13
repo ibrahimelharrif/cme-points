@@ -341,6 +341,7 @@ document.addEventListener('click', (e) => {
     state.subReq = state.subReq || {};
     state.subReq[subreq.dataset.subreq] = true;
     toast('طلبك اتسجل: ' + subreq.dataset.subreq);
+    setView('centers', { animate:false, keepScroll:true });
     renderSheet();
     return;
   }
