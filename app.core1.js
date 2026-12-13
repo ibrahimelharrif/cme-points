@@ -718,33 +718,203 @@ function certFileName(c){
     if (ext === 'jpeg') ext = 'jpg';
     return base + '.' + ext;
   }
-  return base + '.html';
+  return base + '.pdf';
 }
-function certBlob(c){
+/* ---------- PDF records: rendered pages, correct Arabic shaping ---------- */
+const PDF_PT = { w: 595.28, h: 841.89 };            /* A4 in points */
+const PDF_PX = { w: 1191, h: 1684 };                /* A4 at 144 dpi */
+const PDF_FONT = '"IBM Plex Sans Arabic","Noto Naskh Arabic",-apple-system,Tahoma,Arial,sans-serif';
+
+function pdfCanvas(){
+  const cv = document.createElement('canvas');
+  cv.width = PDF_PX.w; cv.height = PDF_PX.h;
+  return cv;
+}
+function pdfWrap(ctx, text, maxW){
+  const words = String(text || '').split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = '';
+  for (const w of words){
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function pdfImage(url){
+  return new Promise((res) => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => res(null);
+    im.src = url;
+  });
+}
+async function pdfPage(c, opts){
+  const cv = pdfCanvas();
+  const ctx = cv.getContext('2d');
+  const pad = 96;
+  const W = cv.width;
+  const ink = '#16212e', muted = '#5d6b7a', line = '#e3e8ef', teal = '#0B5F58';
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'alphabetic';
+  let y = pad + 34;
+
+  /* brand */
+  ctx.fillStyle = teal; ctx.font = '700 30px ' + PDF_FONT;
+  ctx.fillText('DrPoints', W - pad, y);
+  if (opts && opts.portfolio){
+    ctx.fillStyle = muted; ctx.font = '400 24px ' + PDF_FONT;
+    ctx.fillText('سجل شهاداتك', W - pad - 190, y);
+  }
+  y += 44;
+  ctx.strokeStyle = line; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - pad, y); ctx.stroke();
+  y += 56;
+
+  /* banner */
+  const banner = opts && opts.portfolio
+    ? 'الملف ده سجل من حسابك في DrPoints، مش مستندات صادرة من الجهات المصدرة.'
+    : 'سجل من حسابك في DrPoints، مش مستند صادر من الجهة المصدرة.';
+  ctx.font = '500 23px ' + PDF_FONT;
+  const bLines = pdfWrap(ctx, banner, W - pad * 2 - 44);
+  const bH = bLines.length * 38 + 40;
+  ctx.fillStyle = '#fff8e6'; ctx.strokeStyle = '#f1dfae'; ctx.lineWidth = 2;
+  const r = 16, bx = pad, by = y, bw = W - pad * 2;
+  ctx.beginPath();
+  ctx.moveTo(bx + r, by); ctx.lineTo(bx + bw - r, by); ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + r);
+  ctx.lineTo(bx + bw, by + bH - r); ctx.quadraticCurveTo(bx + bw, by + bH, bx + bw - r, by + bH);
+  ctx.lineTo(bx + r, by + bH); ctx.quadraticCurveTo(bx, by + bH, bx, by + bH - r);
+  ctx.lineTo(bx, by + r); ctx.quadraticCurveTo(bx, by, bx + r, by);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#6b5300';
+  bLines.forEach((ln, i) => ctx.fillText(ln, W - pad - 22, by + 34 + i * 38));
+  y = by + bH + 54;
+
+  /* title */
+  ctx.fillStyle = ink; ctx.font = '700 40px ' + PDF_FONT;
+  const tLines = pdfWrap(ctx, certLine(c.title), W - pad * 2);
+  tLines.forEach(ln => { ctx.fillText(ln, W - pad, y); y += 56; });
+  y += 18;
+
+  /* fields */
+  const row = (k, v) => {
+    ctx.font = '400 24px ' + PDF_FONT; ctx.fillStyle = muted;
+    ctx.fillText(k, W - pad, y);
+    ctx.font = '600 26px ' + PDF_FONT; ctx.fillStyle = ink;
+    ctx.textAlign = 'left';
+    const vLines = pdfWrap(ctx, v, W - pad * 2 - 220);
+    vLines.forEach((ln, i) => ctx.fillText(ln, pad, y + i * 36));
+    ctx.textAlign = 'right';
+    y += Math.max(36, vLines.length * 36) + 22;
+    ctx.strokeStyle = line; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(pad, y - 18); ctx.lineTo(W - pad, y - 18); ctx.stroke();
+  };
+  const rt = certRow(c);
+  row('الجهة', c.provider || '—');
+  row('التاريخ', c.date || '—');
+  row('النقاط', c.points ? c.points + ' نقطة' : 'صفر نقطة');
+  row('نوع النشاط', c.type || '—');
+  if (rt) row('قاعدة المجلس', rt[1] + (rt[2] ? ' · ' + rt[2] : ''));
+  row('التخصص', spec().name);
+  y += 10;
+
+  /* description */
+  if (c.desc){
+    ctx.fillStyle = muted; ctx.font = '400 23px ' + PDF_FONT;
+    pdfWrap(ctx, c.desc, W - pad * 2).forEach(ln => { ctx.fillText(ln, W - pad, y); y += 34; });
+    y += 12;
+  }
+
+  /* uploaded image */
+  if (c.img){
+    const im = await pdfImage(c.img);
+    if (im && im.width){
+      const maxW = W - pad * 2, maxH = cv.height - y - pad - 60;
+      const sc = Math.min(maxW / im.width, maxH / im.height, 1);
+      const iw = Math.round(im.width * sc), ih = Math.round(im.height * sc);
+      ctx.drawImage(im, W - pad - iw, y, iw, ih);
+      ctx.strokeStyle = line; ctx.lineWidth = 2;
+      ctx.strokeRect(W - pad - iw, y, iw, ih);
+      y += ih + 24;
+    }
+  }
+
+  /* footer */
+  ctx.fillStyle = muted; ctx.font = '400 20px ' + PDF_FONT;
+  ctx.fillText('اتولد من حسابك في DrPoints · ' + todayLong(), W - pad, cv.height - pad + 6);
+  return cv;
+}
+function jpegBytes(cv){
+  const url = cv.toDataURL('image/jpeg', 0.9);
+  const b64 = url.split(',')[1];
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function buildPDF(pages){
+  /* minimal PDF: one page per JPEG, no external libraries */
+  const enc = (s) => { const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 0xff; return b; };
+  const chunks = [];
+  const offsets = [];
+  let len = 0;
+  const push = (u8) => { chunks.push(u8); len += u8.length; };
+  const pushStr = (s) => push(enc(s));
+  const objCount = 2 + pages.length * 3;
+  pushStr('%PDF-1.4\n%\u00E2\u00E3\u00CF\u00D3\n');
+  const addObj = (num, body) => { offsets[num] = len; pushStr(num + ' 0 obj\n' + body + '\nendobj\n'); };
+  addObj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  const kids = pages.map((_, i) => (3 + i * 3) + ' 0 R').join(' ');
+  addObj(2, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + kids + '] >>');
+  pages.forEach((jpg, i) => {
+    const pageNum = 3 + i * 3, imgNum = pageNum + 1, contNum = pageNum + 2;
+    const w = PDF_PT.w, h = PDF_PT.h;
+    addObj(pageNum, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + w.toFixed(2) + ' ' + h.toFixed(2) + '] ' +
+      '/Resources << /XObject << /Im0 ' + imgNum + ' 0 R >> >> /Contents ' + contNum + ' 0 R >>');
+    offsets[imgNum] = len;
+    pushStr(imgNum + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + PDF_PX.w + ' /Height ' + PDF_PX.h +
+      ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n');
+    push(jpg);
+    pushStr('\nendstream\nendobj\n');
+    const content = 'q\n' + w.toFixed(2) + ' 0 0 ' + h.toFixed(2) + ' 0 0 cm\n/Im0 Do\nQ\n';
+    addObj(contNum, '<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream');
+  });
+  const xrefPos = len;
+  let xref = 'xref\n0 ' + (objCount + 1) + '\n0000000000 65535 f \n';
+  for (let i = 1; i <= objCount; i++){
+    const off = offsets[i] || 0;
+    xref += String(off).padStart(10, '0') + ' 00000 n \n';
+  }
+  pushStr(xref);
+  pushStr('trailer\n<< /Size ' + (objCount + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+  return new Blob(chunks, { type:'application/pdf' });
+}
+
+async function certBlob(c){
   if (c.img){
     const parts = String(c.img).split(',');
     const mime = (/data:([^;]+)/.exec(parts[0]) || [])[1] || 'image/png';
     const bin = atob(parts[1] || '');
     const arr = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-    return { name:certFileName(c), blob:new Blob([arr], { type:mime }), kind:'image' };
+    return { name: certFileName(c), blob: new Blob([arr], { type:mime }), kind:'image' };
   }
-  return { name:certFileName(c), blob:new Blob([certRecordHTML(c, false)], { type:'text/html;charset=utf-8' }), kind:'record' };
+  const cv = await pdfPage(c, { portfolio:false });
+  return { name: certFileName(c), blob: buildPDF([jpegBytes(cv)]), kind:'pdf' };
 }
-function allCertsBlob(){
-  const pts = state.certs.reduce((a,c) => a + (Number(c.points) || 0), 0);
+async function allCertsBlob(){
+  const pages = [];
+  for (const c of state.certs){
+    pages.push(jpegBytes(await pdfPage(c, { portfolio:true })));
+  }
   const d = new Date();
-  const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
-    '<meta name="viewport" content="width=device-width,initial-scale=1"><title>شهاداتي — DrPoints</title>' +
-    '<style>' + REC_CSS + '</style></head><body><div class="wrap">' +
-    '<div class="rec-head"><h1>شهاداتي في DrPoints</h1>' +
-    '<p>' + state.certs.length + ' شهادة · ' + pts + ' نقطة · ' + esc(spec().name) + '</p>' +
-    '<div class="rec-note">الملف ده سجل من حسابك في DrPoints، مش مستندات صادرة من الجهات المصدرة. الصور المرفوعة جوّاه هي صور الشهادات اللي أنت رفعتها.</div></div>' +
-    state.certs.map(c => certRecordHTML(c, true)).join('<hr>') +
-    '</div></body></html>';
-  return { name:'شهاداتي - DrPoints - ' + d.getDate() + '-' + (d.getMonth()+1) + '-' + d.getFullYear() + '.html',
-           blob:new Blob([html], { type:'text/html;charset=utf-8' }), kind:'record' };
+  return { name:'شهاداتي - DrPoints - ' + d.getDate() + '-' + (d.getMonth()+1) + '-' + d.getFullYear() + '.pdf',
+           blob: buildPDF(pages), kind:'pdf' };
 }
+
 function saveBlob(name, blob){
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
