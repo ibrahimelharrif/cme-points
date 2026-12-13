@@ -103,7 +103,7 @@ function setView(key, opts){
   v.innerHTML = render();
   v.classList.remove('view-in');
   void v.offsetWidth;
-  if ((changed || (opts && opts.animate)) && key !== 'calc') v.classList.add('view-in');
+  if (changed || (opts && opts.animate)) v.classList.add('view-in');
   if (!(opts && opts.keepScroll)){
     v.scrollTop = 0;
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -602,7 +602,7 @@ function viewCalc(){
   '</section>';
 
   if (!t || t.unpublished || !t.groups.length){
-    return '<div class="stack">' + specLabel() + intro +
+    return '<div class="stack view-in">' + specLabel() + intro +
       '<section class="card"><div class="empty"><b>' + (t && t.state ? t.state : 'القواعد لسه مش منشورة للتخصص ده') + '</b>' +
       '<span>الصفحة موجودة على موقع المجلس بس من غير نص ولا جداول، فمفيش أرقام نعرضها. لما تنشر هنحدّث التاب.</span></div></section>' +
       '<p class="muted tiny">مفيش تاريخ سريان أو رقم إصدار على صفحات المجلس، فمفيش تاريخ بننسبه للقواعد.</p>' +
@@ -641,7 +641,7 @@ function viewCalc(){
 
   const source = '<p class="muted tiny src-line">المصدر: <a href="' + t.url + '" target="_blank" rel="noopener" dir="ltr">ehc.gov.eg</a></p>';
 
-  return '<div class="stack">' + specLabel() + intro + groups + notes + shared + source + '</div>';
+  return '<div class="stack view-in">' + specLabel() + intro + groups + notes + shared + source + '</div>';
 }
 
 const CERT_LABELS = { recorded:'مسجّلة' };
