@@ -42,7 +42,7 @@ const NAV = [
   { key:'account', label:'الحساب', short:'الحساب', icon:I.user },
   { key:'alerts', label:'التنبيهات', short:'التنبيهات', icon:I.bell }
 ];
-const TABS = ['home','activities','centers','certificates','account'];
+const TABS = ['home','activities','centers','calc','certificates','account'];
 const TITLES = {
   home:['أهلا ' + SESS_NAME, LICENCE ? 'نقاطك ' + CYCLE : 'تاريخ الترخيص مطلوب'],
   get homeName(){ return 'أهلا ' + displayName(); },
@@ -634,9 +634,89 @@ function licencePointer(){
   return '<section class="card calc-intro"><div class="ch"><div><b>تاريخ إصدار ترخيص المزاولة</b><span>حدده من تبويب الحساب، ونقاطك الخمس سنين بتتحسب منه.</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
     '<button class="btn sm" data-nav="account">افتح تبويب الحساب</button></section>';
 }
+function accDraft(){ state.accDraft = state.accDraft || {}; return state.accDraft; }
+function accStep(){ return state.accStep || 1; }
+function accPickSpec(k){ accDraft().spec = k; setView('account', { animate:false }); }
+function accGo(n){ state.accStep = n; setView('account', { animate:false }); }
+function accSetErr(id, msg){
+  var inp = document.getElementById(id);
+  var box = inp ? inp.closest('.acc-field') : null;
+  var e = document.getElementById('ae-' + id);
+  if (box) box.classList.toggle('bad', !!msg);
+  if (e) e.textContent = msg || '';
+  return !msg;
+}
+function accValidate2(){
+  var d = accDraft();
+  var name = (document.getElementById('accName') || {}).value || '';
+  var email = ((document.getElementById('accEmail') || {}).value || '').trim().toLowerCase();
+  var phone = ((document.getElementById('accPhone') || {}).value || '').replace(/[\s\-()]/g, '');
+  var pass = (document.getElementById('accPass') || {}).value || '';
+  var ok = true;
+  if (String(name).trim().length < 3) ok = accSetErr('accName', 'اكتب اسمك كامل') && ok; else accSetErr('accName','');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) ok = accSetErr('accEmail', 'البريد مش صحيح، مثال: name@example.com') && ok; else accSetErr('accEmail','');
+  if (!/^(?:\+?20|0)?1[0125]\d{8}$/.test(phone)) ok = accSetErr('accPhone', 'رقم مصري، ١١ رقم ويبدأ بـ 01') && ok; else accSetErr('accPhone','');
+  if (String(pass).length < 8) ok = accSetErr('accPass', 'كلمة السر ٨ حروف على الأقل') && ok; else accSetErr('accPass','');
+  if (!ok) return;
+  d.name = String(name).trim(); d.email = email; d.phone = phone; d.pass = pass;
+  accGo(3);
+}
+function accValidate3(){
+  var d = accDraft();
+  var lic = (document.getElementById('accLic') || {}).value || '';
+  if (!lic) return accSetErr('accLic', 'تاريخ الإصدار مطلوب، والنقاط بتتحسب منه');
+  var dt = new Date(lic + 'T00:00:00'), now = new Date();
+  if (isNaN(dt.getTime())) return accSetErr('accLic', 'التاريخ مش مفهوم');
+  if (dt.getTime() > now.getTime()) return accSetErr('accLic', 'التاريخ في المستقبل، اكتب تاريخ الإصدار');
+  if (dt.getFullYear() < 1960) return accSetErr('accLic', 'التاريخ قديم بشكل غير منطقي');
+  accSetErr('accLic', '');
+  d.lic = lic;
+  try{
+    var list = JSON.parse(localStorage.getItem('cme.accounts') || '[]');
+    list = (Array.isArray(list) ? list : []).filter(function(a){ return a && a.email !== d.email; });
+    list.push({ name:d.name, email:d.email, phone:d.phone, spec:d.spec, licence:lic, at:Date.now() });
+    localStorage.setItem('cme.accounts', JSON.stringify(list));
+    localStorage.setItem('cme.session', JSON.stringify({ name:d.name, email:d.email, spec:d.spec }));
+    localStorage.setItem('cme.licence', lic);
+  }catch(e){}
+  state.accStep = 4;
+  location.reload();
+}
+function accCard(inner, step){
+  var dots = '<div class="acc-dots"><i class="' + (step>=1?'on':'') + '"></i><i class="' + (step>=2?'on':'') + '"></i><i class="' + (step>=3?'on':'') + '"></i></div>';
+  return '<section class="card">' + dots + inner + '</section>';
+}
 function viewAccount(){
-  const s = spec();
   const lic = LICENCE || '';
+  const step = accStep();
+  if (!lic && step < 4){
+    const d = accDraft();
+    if (step === 1){
+      return '<div class="stack view-in">' + specLabel() + accCard(
+        '<div class="card-head"><h2>اختار تخصصك</h2></div>' +
+        '<p class="muted tiny">كل تخصص ليه جدول نقاط وسقوف مختلفة، والتخصص بيتحدد مرة واحدة.</p>' +
+        '<div class="acc-specs">' + SPECIALTIES.map(function(sp){
+          return '<button type="button" class="acc-spec" onclick="accPickSpec(\'' + sp.key + '\')" aria-pressed="' + (d.spec === sp.key ? 'true' : 'false') + '">' + sp.name + '</button>';
+        }).join('') + '</div>' +
+        '<button class="btn" onclick="if(!accDraft().spec){toast(\'اختار تخصصك الأول\');}else{accGo(2);}">التالي</button>', 1);
+    }
+    if (step === 2){
+      return '<div class="stack view-in">' + specLabel() + accCard(
+        '<div class="card-head"><h2>بياناتك</h2></div>' +
+        '<p class="muted tiny">' + (d.spec ? (SPECIALTIES.find(function(x){return x.key===d.spec;})||{}).name : '') + '</p>' +
+        '<div class="acc-field"><label class="acc-lab" for="accName">الاسم</label><input class="lic-in" id="accName" value="' + esc(d.name || '') + '"><div class="acc-err" id="ae-accName"></div></div>' +
+        '<div class="acc-field"><label class="acc-lab" for="accEmail">البريد الإلكتروني</label><input class="lic-in" id="accEmail" type="email" dir="ltr" value="' + esc(d.email || '') + '"><div class="acc-err" id="ae-accEmail"></div></div>' +
+        '<div class="acc-field"><label class="acc-lab" for="accPhone">رقم الموبايل</label><input class="lic-in" id="accPhone" type="tel" dir="ltr" inputmode="tel" value="' + esc(d.phone || '') + '"><div class="acc-err" id="ae-accPhone"></div></div>' +
+        '<div class="acc-field"><label class="acc-lab" for="accPass">كلمة السر</label><input class="lic-in" id="accPass" type="password" dir="ltr"><div class="acc-err" id="ae-accPass"></div></div>' +
+        '<div class="acc-actions"><button class="btn sm ghost" onclick="accGo(1)">رجوع</button><button class="btn sm" onclick="accValidate2()">التالي</button></div>', 2);
+    }
+    return '<div class="stack view-in">' + specLabel() + accCard(
+      '<div class="card-head"><h2>تاريخ إصدار ترخيص المزاولة</h2></div>' +
+      '<p class="muted tiny">نقاطك الخمس سنين بتبدأ من التاريخ ده، وطلب التجديد قبله بـ ٦ شهور.</p>' +
+      '<div class="acc-field"><label class="acc-lab" for="accLic">التاريخ</label><input class="lic-in" id="accLic" type="date" lang="ar" value="' + esc(d.lic || '') + '"><div class="acc-err" id="ae-accLic"></div></div>' +
+      '<div class="acc-actions"><button class="btn sm ghost" onclick="accGo(2)">رجوع</button><button class="btn sm" onclick="accValidate3()">احفظ وابدأ</button></div>', 3);
+  }
+  const s = spec();
   const rows = [
     ['الاسم', esc(displayName())],
     ['التخصص', liName(s.name)],
@@ -645,23 +725,18 @@ function viewAccount(){
   return '<div class="stack view-in">' + specLabel() +
     '<section class="card">' +
       '<div class="card-head"><h2>بياناتك</h2></div>' +
-      rows.map(r => '<div class="acc-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('') +
-      '<p class="muted tiny">التخصص بيتحدد من التسجيل، والتطبيق بيقراه كده مش بيغيره.</p>' +
+      rows.map(function(r){ return '<div class="acc-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') +
     '</section>' +
     '<section class="card">' +
       '<div class="card-head"><h2>تاريخ إصدار ترخيص المزاولة</h2></div>' +
-      (lic
-        ? '<p class="muted tiny">تاريخك المسجل: ' + fmtDate(licDate()) + '</p>'
-        : '<p class="muted tiny">اكتب تاريخ إصدار ترخيصك عشان نحسب منه نقاطك الخمس سنين. مفيش أرقام معروضة قبل كده.</p>') +
+      '<p class="muted tiny">تاريخك المسجل: ' + fmtDate(licDate()) + '</p>' +
       '<div class="lic-row"><input type="date" id="licIn" class="lic-in" lang="ar" value="' + lic + '"><button class="btn sm" onclick="saveLicence()">احفظ</button></div>' +
-      (lic
-        ? '<div class="acc-cycle">' +
-            '<div class="acc-row"><span>السنين</span><b>' + CYCLE + '</b></div>' +
-            '<div class="acc-row"><span>السنة الحالية</span><b>' + cycleYearIndex() + ' من 5</b></div>' +
-            '<div class="acc-row"><span>النقاط لحد</span><b>' + cycleEndLabel() + '</b></div>' +
-            '<div class="acc-row"><span>طلب التجديد قبل</span><b>' + renewalLabel() + '</b></div>' +
-          '</div>'
-        : '') +
+      '<div class="acc-cycle">' +
+        '<div class="acc-row"><span>السنين</span><b>' + CYCLE + '</b></div>' +
+        '<div class="acc-row"><span>السنة الحالية</span><b>' + cycleYearIndex() + ' من 5</b></div>' +
+        '<div class="acc-row"><span>النقاط لحد</span><b>' + cycleEndLabel() + '</b></div>' +
+        '<div class="acc-row"><span>طلب التجديد قبل</span><b>' + renewalLabel() + '</b></div>' +
+      '</div>' +
     '</section>' +
   '</div>';
 }
@@ -1017,4 +1092,4 @@ function viewCerts(){
     '</section>' +
     tiles +
   '</div>';
-}
+    }
