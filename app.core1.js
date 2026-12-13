@@ -427,7 +427,9 @@ function platformsCard(){
           '<span class="p-note">' + p.note + '</span>' +
         '</span>' +
       '</a>' +
-      '<button class="plat-sub" data-subplat="' + esc(p.name) + '">' + 'اشترك في المنصة من خلالنا بسعر مخفض' + '</button>' +
+      (state.subReq && state.subReq[p.name]
+        ? '<button class="plat-sub is-asked" data-subplat="' + esc(p.name) + '">' + svg(I.check || 'M4 8.5 6.8 11.3 12 5.5', 13) + ' الطلب اتسجل</button>'
+        : '<button class="plat-sub" data-subplat="' + esc(p.name) + '">' + 'اشترك في المنصة من خلالنا بسعر مخفض' + '</button>') +
     '</div>';
   }).join('');
   return '<section class="card">' +
@@ -480,7 +482,7 @@ function viewDetail(){
         '<h2>النتيجة</h2>' +
         '<div class="step result"><span>النقاط اللي هتتحسب</span><b id="resultPts">' + fmt(c.pts) + ' نقطة</b></div>' +
         (state.added
-          ? '<div class="status-card ok" style="padding:14px"><div class="s-head"><span class="s-ico">' + svg(I.check, 17) + '</span><h2 style="font-size:13.5px">اتضاف للنشاطات</h2></div><p style="font-size:12.5px">الرصيد بقى ' + state.earned + ' نقطة. الشهادة بتتحسب بعد مراجعة المجلس.</p></div>' +
+          ? '<div class="status-card ok" style="padding:14px"><div class="s-head"><span class="s-ico">' + svg(I.check, 17) + '</span><h2 style="font-size:13.5px">اتضاف للنشاطات</h2></div><p style="font-size:12.5px">الرصيد بقى ' + state.earned + ' نقطة. الشهادة بتتسجل في شهاداتك بنقاطها.</p></div>' +
             '<button class="btn ghost" data-nav="home">شوف رصيدك</button>'
           : '<button class="btn" data-add="1">' + svg(I.plus, 17) + ' أضف النشاط</button>') +
         '<p class="muted" style="font-size:11.5px;line-height:1.7">الأرقام دي من جدول المجلس للأطباء البشريين، والسقوف بتتقصّ تلقائيًا.</p>' +
