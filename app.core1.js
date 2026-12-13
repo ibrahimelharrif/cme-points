@@ -753,9 +753,9 @@ function viewCerts(){
         '<span class="cert-top"><b>' + certLine(c.title) + '</b></span>' +
         '<span class="cert-sub">' + esc(c.provider || '') + ' · ' + esc(c.date || '') + '</span>' +
         '<span class="cert-foot"><span class="pts-pill">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
-          '<span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span></span>' +
+          '<span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span>' +
+          '<button class="cert-dl" data-dl="' + c.id + '" aria-label="تحميل" title="تحميل">' + svg(DL_ICON, 14) + '</button></span>' +
       '</button>' +
-      '<button class="cert-dl" data-dl="' + c.id + '" aria-label="تحميل" title="تحميل">' + svg(DL_ICON, 15) + '</button>' +
     '</div>').join('');
   return '<div class="stack view-in certs">' +
     '<section class="card certs-head">' +
