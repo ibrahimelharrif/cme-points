@@ -62,6 +62,7 @@ function sheetHTML(){
   if (sh.type === 'add') return addSheetHTML();
   if (sh.type === 'sub') return subSheetHTML();
   if (sh.type === 'evt') return evtSheetHTML();
+  if (sh.type === 'certdel') return delSheetHTML();
   const c = state.certs.find(x => x.id === sh.id);
   if (!c) return '';
   return '<div class="sheet-bg" data-sheetclose="1"></div>' +
@@ -75,6 +76,22 @@ function sheetHTML(){
       (c.reason ? '<p class="sheet-reason">' + c.reason + '</p>' : '') +
       '<div class="sheet-acts">' +
         '<button class="btn ghost" data-sheetclose="1">إغلاق</button>' +
+        '<button class="btn ghost danger" data-delcert="' + c.id + '">امسح الشهادة</button>' +
+      '</div>' +
+    '</div>';
+}
+
+function delSheetHTML(){
+  const c = state.certs.find(x => x.id === (state.sheet && state.sheet.id));
+  if (!c) return '';
+  return '<div class="sheet-bg" data-sheetclose="1"></div>' +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="تأكيد المسح">' +
+      '<div class="sheet-grip"></div>' +
+      '<div class="sheet-h"><b>تمسح ' + esc(certLine(c.title)) + '؟</b></div>' +
+      '<div class="sheet-meta">الشهادة هتتشال من حسابك نهائي، ومفيش رجوع بعد المسح. النقاط اللي جاية منها هتتشال من رصيدك، ومن السنين اللي فيها نشاط، ومن التنبيهات.</div>' +
+      '<div class="sheet-acts">' +
+        '<button class="btn" data-delok="' + c.id + '">أيوه، امسحها</button>' +
+        '<button class="btn ghost" data-sheetclose="1">لا، رجّعني</button>' +
       '</div>' +
     '</div>';
 }
@@ -317,6 +334,19 @@ document.addEventListener('click', (e) => {
   }
   const addt = e.target.closest('[data-addtype]');
   if (addt){ state.sheet = { type:'add', preset: addt.dataset.addtype }; state.tmpImg = null; renderSheet(); return; }
+  const delcert = e.target.closest('[data-delcert]');
+  if (delcert){ state.sheet = { type:'certdel', id:delcert.dataset.delcert }; renderSheet(); return; }
+  const delok = e.target.closest('[data-delok]');
+  if (delok){
+    const id = delok.dataset.delok;
+    const c = state.certs.find(x => x.id === id);
+    state.certs = state.certs.filter(x => x.id !== id);
+    state.sheet = null;
+    setView('certificates', { animate:false, keepScroll:true });
+    renderSheet();
+    toast(c ? 'اتمسحت: ' + c.title : 'اتمسحت');
+    return;
+  }
   const cert = e.target.closest('[data-cert]');
   if (cert){ state.sheet = { type:'cert', id:cert.dataset.cert }; renderSheet(); return; }
   const cc = e.target.closest('[data-ccat]');
