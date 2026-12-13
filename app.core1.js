@@ -106,8 +106,10 @@ function setView(key, opts){
   v.classList.remove('view-in');
   void v.offsetWidth;
   if (changed || (opts && opts.animate)) v.classList.add('view-in');
-  v.scrollTop = 0;
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  if (!(opts && opts.keepScroll)){
+    v.scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
   bind();
   if (window.__lang) applyLang();
   renderSheet();
