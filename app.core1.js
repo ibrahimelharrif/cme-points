@@ -143,24 +143,46 @@ function specLabel(){
     '<b>' + s.name + '</b><span class="sl-sub">تخصصك من التسجيل</span></div>';
 }
 
+
+/* every home number derives from the saved certificate records, so any add/edit/delete shows up everywhere */
+function certTotals(){
+  const live = state.certs.filter(c => c.status === 'recorded');
+  const earned = live.reduce((a,c) => a + (Number(c.points) || 0), 0);
+  const byCat = { group:0, self:0, assessment:0 };
+  live.forEach(c => {
+    const cat = catOf(String(c.type || ''));
+    const bucket = !cat ? 'group' : (cat.attendable ? 'group' : (/امتحان|تقييم|جودة/.test(cat.label) ? 'assessment' : 'self'));
+    byCat[bucket] += (Number(c.points) || 0);
+  });
+  const recent = live.slice().sort((a,b) => (b.at || 0) - (a.at || 0)).map(c => ({
+    date: c.date || 'النهارده',
+    name: c.title || 'شهادة',
+    meta: (c.type || 'شهادة') + ' · ' + (c.provider || ''),
+    pts: Number(c.points) || 0,
+    cat: (() => { const cat = catOf(String(c.type || '')); return !cat || cat.attendable ? 'group' : (/امتحان|تقييم|جودة/.test(cat.label) ? 'assessment' : 'self'); })()
+  }));
+  return { earned, byCat, recent, count: live.length };
+}
+
 function donutSVG(){
-  const total = Object.values(state.cats).reduce((a,b)=>a+b,0) || 1;
+  const D = certTotals();
+  const total = Object.values(D.byCat).reduce((a,b)=>a+b,0) || 1;
   const C = 2 * Math.PI * 52;
   let acc = 0;
   const rings = Object.keys(CATS).map(k => {
-    const len = (state.cats[k] / total) * C;
+    const len = (D.byCat[k] / total) * C;
     const off = -acc;
     acc += len;
     return '<circle cx="75" cy="75" r="52" stroke="' + CATS[k].color + '" stroke-dasharray="0 ' + C.toFixed(1) + '" data-len="' + len.toFixed(1) + '" data-off="' + off.toFixed(1) + '" style="stroke-dashoffset:' + off.toFixed(1) + '"></circle>';
   }).join('');
   return '<div class="donut"><svg width="150" height="150" viewBox="0 0 150 150">' +
     '<circle cx="75" cy="75" r="52" stroke="#dfeeed" stroke-dasharray="' + C.toFixed(1) + ' 0"></circle>' + rings +
-    '</svg><div class="donut-mid"><b>' + fmt(state.earned) + '</b><span>نقطة</span></div></div>';
+    '</svg><div class="donut-mid"><b>' + fmt(D.earned) + '</b><span>نقطة</span></div></div>';
 }
 
 function tierInfo(){
   const total = spec().total || 0;
-  const pct = total ? Math.min(100, Math.round(state.earned / total * 100)) : 0;
+  const pct = total ? Math.min(100, Math.round(certTotals().earned / total * 100)) : 0;
   const TIERS = [{ at:0, name:'بداية الدورة' }, { at:25, name:'ربع الطريق' }, { at:50, name:'نص الطريق' }, { at:75, name:'قريب من التجديد' }, { at:100, name:'الدورة مكتملة' }];
   let idx = 0;
   TIERS.forEach((t, i) => { if (pct >= t.at) idx = i; });
@@ -200,13 +222,14 @@ function nextCard(){
 function viewHome(){
   const s = spec();
   const total = s.total || 0;
-  const earned = state.earned;
+  const D = certTotals();
+  const earned = D.earned;
   const remaining = Math.max(0, total - earned);
   const pct = total ? Math.min(100, Math.round(earned / total * 100)) : 0;
   const yearsOn = state.years.filter(y => y.p > 0).length;
   const recPts = state.certs.reduce((a,c) => a + (c.points || 0), 0);
   const met = total > 0 && earned >= total;
-  const catTotal = Object.values(state.cats).reduce((a,b)=>a+b,0) || 1;
+  const catTotal = Object.values(D.byCat).reduce((a,b)=>a+b,0) || 1;
 
   if (s.empty){
     return '<div class="stack view-in">' + specLabel() +
@@ -239,7 +262,7 @@ function viewHome(){
       '<div class="card-head"><h2>توزيع نقاطك حسب النوع</h2></div>' +
       '<div class="donut-wrap">' + donutSVG() +
         '<ul class="legend">' + Object.keys(CATS).map(k =>
-          '<li><i style="background:' + CATS[k].color + '"></i><span>' + CATS[k].label + '</span><b>' + state.cats[k] + '</b><em>' + Math.round(state.cats[k] / catTotal * 100) + '%</em></li>').join('') +
+          '<li><i style="background:' + CATS[k].color + '"></i><span>' + CATS[k].label + '</span><b>' + D.byCat[k] + '</b><em>' + Math.round(D.byCat[k] / catTotal * 100) + '%</em></li>').join('') +
         '</ul>' +
       '</div>' +
     '</section>' +
@@ -257,7 +280,7 @@ function viewHome(){
 
   '<section class="card">' +
     '<div class="card-head"><h2>آخر النشاطات</h2><button class="link" data-nav="certificates">كل الشهادات</button></div>' +
-    '<div class="rows">' + state.recent.map(r =>
+    '<div class="rows">' + D.recent.map(r =>
       '<div class="row"><span class="r-date">' + r.date + '</span>' +
       '<span class="r-main"><span class="r-line"><span class="r-ico" style="color:' + (CATS[r.cat] ? CATS[r.cat].color : '#0D9488') + '">' + sic('cat-' + (r.cat || 'group'), 16) + '</span><b>' + r.name + '</b></span><span>' + r.meta + '</span></span>' +
       '<span class="r-pts">+' + r.pts + '</span></div>').join('') +
@@ -703,4 +726,4 @@ function viewCerts(){
         '</span>' +
       '</button>').join('') +
   '</div>';
-}
+      }
