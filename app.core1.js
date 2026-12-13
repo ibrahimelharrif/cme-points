@@ -51,7 +51,6 @@ const TITLES = {
   calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والسقف بيقصّ إمتى'],
   certificates:['شهاداتي','شهاداتك محفوظة عندك بنقاطها'],
   account:['الإعدادات','اللغة، الثيم، وتاريخ ترخيصك'],
-  login:['تسجيل الدخول','ادخل بحسابك اللي على الجهاز ده'],
   alerts:['التنبيهات','حاجات محتاجة منك قرار قبل ' + (LICENCE ? cycleEndLabel() : 'نهاية النقاط')]
 };
 
@@ -84,7 +83,6 @@ function countUp(el, to, dur){
 
 /* ---------------- shell ---------------- */
 function renderNav(){
-  if (state.view === 'login'){ try{ $('#nav').innerHTML = ''; $('#tabbar').innerHTML = ''; }catch(e){} return; }
   const badge = 0;
   const badgeHtml = badge ? '<span class="nav-badge">' + badge + '</span>' : '';
   const html = NAV.map(n =>
@@ -125,7 +123,7 @@ window.addEventListener('resize', () => syncBand(), { passive:true });
 window.addEventListener('load', () => syncBand());
 
 /* ---- one hash address per tab: reload, bookmark, share, and back all work ---- */
-const ROUTE_KEYS = ['home','activities','centers','certificates','account','calc','alerts','login'];
+const ROUTE_KEYS = ['home','activities','centers','certificates','account','calc','alerts'];
 function routeFromHash(){ const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTE_KEYS.indexOf(h) > -1 ? h : ''; }
 
 function setView(key, opts){
@@ -134,7 +132,7 @@ function setView(key, opts){
   state.view = key;
   if (changed && !window.__histNav){ try{ history.pushState({ v:key }, '', '#/' + key); }catch(e){} }
   window.__histNav = false;
-  const t = (key === 'account' && state.signup) ? ['إنشاء حساب','أربع خطوات وتدخل على حسابك'] : (TITLES[key] || TITLES.home);
+  const t = TITLES[key] || TITLES.home;
   $('#ttl').textContent = (key === 'home') ? TITLES.homeName : t[0];
   $('#sub').textContent = t[1];
   renderNav();
@@ -162,7 +160,6 @@ function render(){
   if (state.view === 'calc') return viewCalc();
   if (state.view === 'certificates') return viewCerts();
   if (state.view === 'account') return viewAccount();
-  if (state.view === 'login') return viewSignin();
   return viewAlerts();
 }
 
@@ -638,130 +635,6 @@ function licencePointer(){
   return '<section class="card calc-intro"><div class="ch"><div><b>تاريخ إصدار ترخيص المزاولة</b><span>حدده من الإعدادات، ونقاطك الخمس سنين بتتحسب منه.</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
     '<button class="btn sm" data-nav="account">افتح الإعدادات</button></section>';
 }
-function accDraft(){ state.accDraft = state.accDraft || {}; return state.accDraft; }
-function accDemoCode(){ var d = accDraft(); if (!d.code) d.code = String(Math.floor(100000 + Math.random() * 900000)); return d.code; }
-function accStep(){ return state.accStep || 1; }
-function accPickSpec(k){ accDraft().spec = k; setView('account', { animate:false }); accTop(); }
-function accTop(){ try{ window.scrollTo({ top:0, left:0, behavior:'auto' }); }catch(e){ window.scrollTo(0,0); } }
-function accGo(n){ state.accStep = n; setView('account', { animate:false }); accTop(); }
-function accFocusFirstBad(){
-  var bad = document.querySelector('.acc-field.bad');
-  if (!bad) return;
-  var se = document.scrollingElement || document.documentElement;
-  var top = bad.getBoundingClientRect().top + (se.scrollTop || 0) - 104;
-  try{ window.scrollTo({ top: Math.max(0, top), left:0, behavior:'smooth' }); }catch(e){ window.scrollTo(0, Math.max(0, top)); }
-}
-function accSetErr(id, msg){
-  var inp = document.getElementById(id);
-  var box = inp ? inp.closest('.acc-field') : null;
-  var e = document.getElementById('ae-' + id);
-  if (box) box.classList.toggle('bad', !!msg);
-  if (e) e.textContent = msg || '';
-  return !msg;
-}
-function accValidate2(){
-  var d = accDraft();
-  var name = (document.getElementById('accName') || {}).value || '';
-  var email = ((document.getElementById('accEmail') || {}).value || '').trim().toLowerCase();
-  var phone = ((document.getElementById('accPhone') || {}).value || '').replace(/[\s\-()]/g, '');
-  var pass = (document.getElementById('accPass') || {}).value || '';
-  var ok = true;
-  if (String(name).trim().length < 3) ok = accSetErr('accName', 'اكتب اسمك كامل') && ok; else accSetErr('accName','');
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) ok = accSetErr('accEmail', 'البريد مش صحيح، مثال: name@example.com') && ok; else accSetErr('accEmail','');
-  if (!/^(?:\+?20|0)?1[0125]\d{8}$/.test(phone)) ok = accSetErr('accPhone', 'رقم مصري، ١١ رقم ويبدأ بـ 01') && ok; else accSetErr('accPhone','');
-  if (String(pass).length < 8) ok = accSetErr('accPass', 'كلمة السر ٨ حروف على الأقل') && ok; else accSetErr('accPass','');
-  if (!ok) { accFocusFirstBad(); return; }
-  d.name = String(name).trim(); d.email = email; d.phone = phone; d.pass = pass;
-  accGo(3);
-}
-function accValidate3(){
-  var d = accDraft();
-  var el = document.getElementById('accCode');
-  var v = ((el && el.value) || '').replace(/\D/g, '');
-  if (v.length !== 6){ accSetErr('accCode', 'اكتب الست أرقام اللي فوق'); accFocusFirstBad(); return; }
-  if (v !== accDemoCode()){ accSetErr('accCode', 'الكود مش مطابق، بص على الكود الظاهر فوق'); accFocusFirstBad(); return; }
-  accSetErr('accCode', '');
-  accGo(4);
-}
-function accValidate4(){
-  var d = accDraft();
-  var lic = (document.getElementById('accLic') || {}).value || '';
-  if (!lic) { accSetErr('accLic', 'تاريخ الإصدار مطلوب، والنقاط بتتحسب منه'); accFocusFirstBad(); return; }
-  var dt = new Date(lic + 'T00:00:00'), now = new Date();
-  if (isNaN(dt.getTime())) { accSetErr('accLic', 'التاريخ مش مفهوم'); accFocusFirstBad(); return; }
-  if (dt.getTime() > now.getTime()) { accSetErr('accLic', 'التاريخ في المستقبل، اكتب تاريخ الإصدار'); accFocusFirstBad(); return; }
-  if (dt.getFullYear() < 1960) { accSetErr('accLic', 'تاريخ قديم بشكل غير منطقي'); accFocusFirstBad(); return; }
-  accSetErr('accLic', '');
-  d.lic = lic;
-  sha256hex(String(d.pass || '')).then(function(h){
-    try{
-      var list = JSON.parse(localStorage.getItem('cme.accounts') || '[]');
-      list = (Array.isArray(list) ? list : []).filter(function(a){ return a && a.email !== d.email; });
-      list.push({ name:d.name, email:d.email, phone:d.phone, spec:d.spec, pass:h, licence:lic, at:Date.now() });
-      localStorage.setItem('cme.accounts', JSON.stringify(list));
-      localStorage.setItem('cme.session', JSON.stringify({ name:d.name, email:d.email, spec:d.spec }));
-      localStorage.setItem('cme.licence', lic);
-    }catch(e){}
-    state.signup = false; state.accStep = 1; state.accDraft = {};
-    try{ location.hash = '#/home'; }catch(e){}
-    location.reload();
-  });
-}
-function accCard(inner, step){
-  var dots = '<div class="acc-dots"><i class="' + (step>=1?'on':'') + '"></i><i class="' + (step>=2?'on':'') + '"></i><i class="' + (step>=3?'on':'') + '"></i><i class="' + (step>=4?'on':'') + '"></i></div>';
-  return '<section class="card acc-card">' + dots + inner + '</section>';
-}
-
-/* ---------- sign in ---------- */
-function accountsOnDevice(){ try{ var l = JSON.parse(localStorage.getItem('cme.accounts') || '[]'); return Array.isArray(l) ? l : []; }catch(e){ return []; } }
-function sha256hex(str){
-  var enc = new TextEncoder().encode(str);
-  if (window.crypto && crypto.subtle && crypto.subtle.digest){
-    return crypto.subtle.digest('SHA-256', enc).then(function(buf){
-      var b = Array.prototype.map.call(new Uint8Array(buf), function(x){ return ('00' + x.toString(16)).slice(-2); });
-      return b.join('');
-    });
-  }
-  return Promise.resolve('plain:' + str);
-}
-function viewSignin(){
-  var has = accountsOnDevice().length > 0;
-  return '<div class="stack view-in signin-stack">' +
-    '<section class="card acc-card signin-card">' +
-      '<div class="card-head"><h2>تسجيل الدخول</h2></div>' +
-      '<p class="muted tiny">ادخل بالإيميل وكلمة السر اللي سجلت بيهم على الجهاز ده.</p>' +
-      (has ? '' : '<div class="demo-note"><b>ملاحظة</b><span>مفيش حساب محفوظ على الجهاز ده. اعمل حساب الأول وبعدها ادخل.</span></div>') +
-      '<div class="acc-field"><label class="acc-lab" for="siEmail">البريد الإلكتروني</label><input class="lic-in" id="siEmail" type="email" dir="ltr" autocomplete="username"><div class="acc-err" id="ae-siEmail"></div></div>' +
-      '<div class="acc-field"><label class="acc-lab" for="siPass">كلمة السر</label><input class="lic-in" id="siPass" type="password" dir="ltr" autocomplete="current-password"><div class="acc-err" id="ae-siPass"></div></div>' +
-      '<div class="acc-actions"><button class="btn sm" onclick="doSignin()">دخول</button></div>' +
-      '<p class="signin-alt">مالكش حساب؟ <button type="button" class="link-inline" onclick="startSignup()">إنشاء حساب</button></p>' +
-    '</section></div>';
-}
-function startSignup(){ state.signup = true; state.accStep = 1; state.accDraft = {}; setView('account'); accTop(); }
-function doSignin(){
-  var em = ((document.getElementById('siEmail') || {}).value || '').trim().toLowerCase();
-  var pw = (document.getElementById('siPass') || {}).value || '';
-  accSetErr('siEmail', ''); accSetErr('siPass', '');
-  var okFields = true;
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ accSetErr('siEmail', 'اكتب بريدك الإلكتروني'); okFields = false; }
-  if (!pw){ accSetErr('siPass', 'اكتب كلمة السر'); okFields = false; }
-  if (!okFields){ accFocusFirstBad(); return; }
-  var list = accountsOnDevice();
-  if (!list.length){ accSetErr('siPass', 'مفيش حساب على الجهاز ده، اعمل حساب جديد'); accFocusFirstBad(); return; }
-  var acc = list.filter(function(a){ return a && String(a.email || '').toLowerCase() === em; })[0];
-  if (!acc){ accSetErr('siEmail', 'مفيش حساب بالبريد ده على الجهاز'); accFocusFirstBad(); return; }
-  if (!acc.pass){ accSetErr('siPass', 'الحساب ده قديم ومفيهوش كلمة سر، اعمل حساب جديد'); accFocusFirstBad(); return; }
-  sha256hex(pw).then(function(h){
-    if (h !== acc.pass){ accSetErr('siPass', 'البريد أو كلمة السر مش صح'); accFocusFirstBad(); return; }
-    try{
-      localStorage.setItem('cme.session', JSON.stringify({ name:acc.name, email:acc.email, spec:acc.spec }));
-      if (acc.licence) localStorage.setItem('cme.licence', acc.licence);
-    }catch(e){}
-    try{ location.hash = '#/home'; }catch(e){}
-    location.reload();
-  });
-}
-
 /* ---------- settings: language + theme ---------- */
 function themeList(){ return [['green','أخضر','#0B5F58'],['beige','بيج','#7A5B3C'],['white','أبيض','#E9EDF1'],['pink','وردي','#8E2F5C'],['sky','سماوي','#0E5A8A']]; }
 function themeStrip(){
@@ -808,68 +681,30 @@ function settingsCard(){
       }).join('') + '</div></div>' +
   '</section>';
 }
-function accHead(){
-  return state.signup ? '' : (specLabel() + settingsCard());
-}
 function viewAccount(){
   const lic = LICENCE || '';
-  const step = accStep();
-  if ((!lic || state.signup) && step < 5){
-    const d = accDraft();
-    if (step === 1){
-      return '<div class="stack view-in">' + accHead() + accCard(
-        '<div class="card-head"><h2>اختار تخصصك</h2></div>' +
-        '<p class="muted tiny">كل تخصص ليه جدول نقاط وسقوف مختلفة، والتخصص بيتحدد مرة واحدة.</p>' +
-        '<div class="acc-specs">' + SPECIALTIES.map(function(sp){
-          return '<button type="button" class="acc-spec" onclick="accPickSpec(\'' + sp.key + '\')" aria-pressed="' + (d.spec === sp.key ? 'true' : 'false') + '">' + sp.name + '</button>';
-        }).join('') + '</div>' +
-        '<div class="acc-actions"><button class="btn" onclick="if(!accDraft().spec){toast(\'اختار تخصصك الأول\');}else{accGo(2);}">التالي</button></div>', 1);
-    }
-    if (step === 2){
-      return '<div class="stack view-in">' + accHead() + accCard(
-        '<div class="card-head"><h2>بياناتك</h2></div>' +
-        '<p class="muted tiny">' + (d.spec ? (SPECIALTIES.find(function(x){return x.key===d.spec;})||{}).name : '') + '</p>' +
-        '<div class="acc-field"><label class="acc-lab" for="accName">الاسم</label><input class="lic-in" id="accName" value="' + esc(d.name || '') + '"><div class="acc-err" id="ae-accName"></div></div>' +
-        '<div class="acc-field"><label class="acc-lab" for="accEmail">البريد الإلكتروني</label><input class="lic-in" id="accEmail" type="email" dir="ltr" value="' + esc(d.email || '') + '"><div class="acc-err" id="ae-accEmail"></div></div>' +
-        '<div class="acc-field"><label class="acc-lab" for="accPhone">رقم الموبايل</label><input class="lic-in" id="accPhone" type="tel" dir="ltr" inputmode="tel" value="' + esc(d.phone || '') + '"><div class="acc-err" id="ae-accPhone"></div></div>' +
-        '<div class="acc-field"><label class="acc-lab" for="accPass">كلمة السر</label><input class="lic-in" id="accPass" type="password" dir="ltr"><div class="acc-err" id="ae-accPass"></div></div>' +
-        '<div class="acc-actions"><button class="btn sm ghost" onclick="accGo(1)">رجوع</button><button class="btn sm" onclick="accValidate2()">التالي</button></div>', 2);
-    }
-    if (step === 3){
-      return '<div class="stack view-in">' + specLabel() + accCard(
-        '<div class="card-head"><h2>كود التحقق</h2></div>' +
-        '<p class="muted tiny">بنأكد إن ' + (d.phone ? esc(d.phone) : 'رقمك') + ' و' + (d.email ? esc(d.email) : 'إيميلك') + ' بتوعك.</p>' +
-        '<div class="demo-note"><b>ديمو</b><span>مفيش سيرفر ولا إيميل ولا رسالة في النسخة دي، فالكود ظاهر هنا بدل ما يتبعت: <b dir="ltr">' + accDemoCode() + '</b></span></div>' +
-        '<div class="acc-field"><label class="acc-lab" for="accCode">الكود</label><input class="lic-in" id="accCode" inputmode="numeric" maxlength="6" dir="ltr" placeholder="000000" autocomplete="one-time-code"><div class="acc-err" id="ae-accCode"></div></div>' +
-        '<div class="acc-actions"><button class="btn sm ghost" onclick="accGo(2)">رجوع</button><button class="btn sm" onclick="accValidate3()">تأكيد</button></div>', 3);
-    }
-    return '<div class="stack view-in">' + specLabel() + accCard(
-      '<div class="card-head"><h2>تاريخ مزاولة المهنة</h2></div>' +
-      '<p class="muted tiny">نقاطك الخمس سنين بتبدأ من التاريخ ده، وطلب التجديد قبله بـ ٦ شهور.</p>' +
-      '<div class="acc-field"><label class="acc-lab" for="accLic">التاريخ</label><input class="lic-in" id="accLic" type="date" lang="ar" value="' + esc(d.lic || '') + '"><div class="acc-err" id="ae-accLic"></div></div>' +
-      '<div class="acc-actions"><button class="btn sm ghost" onclick="accGo(3)">رجوع</button><button class="btn sm" onclick="accValidate4()">تم</button></div>', 4);
-  }
   const s = spec();
   const rows = [
-    ['الاسم', esc(displayName())],
     ['التخصص', liName(s.name)],
     ['رقم الموبايل', accountPhone() ? '<span dir="ltr">' + esc(accountPhone()) + '</span>' : '—']
   ];
-  return '<div class="stack view-in">' + accHead() +
-    '<section class="card acc-card">' +
-      '<div class="card-head"><h2>بياناتك</h2></div>' +
-      rows.map(function(r){ return '<div class="acc-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') +
-    '</section>' +
-    '<section class="card acc-card">' +
-      '<div class="card-head"><h2>تاريخ إصدار ترخيص المزاولة</h2></div>' +
-      '<p class="muted tiny">تاريخك المسجل: ' + fmtDate(licDate()) + '</p>' +
-      '<div class="lic-row"><input type="date" id="licIn" class="lic-in" lang="ar" value="' + lic + '"><button class="btn sm" onclick="saveLicence()">احفظ</button></div>' +
-      '<div class="acc-cycle">' +
+  const licCard = '<section class="card acc-card">' +
+      '<div class="card-head"><h2>تاريخ مزاولة المهنة</h2></div>' +
+      '<p class="muted tiny">' + (lic
+        ? 'تاريخك المسجل: ' + fmtDate(licDate()) + '. دورتك خمس سنين من التاريخ ده، وطلب التجديد قبله بـ ٦ شهور.'
+        : 'اكتب تاريخ مزاولة المهنة، ودورتك خمس سنين بتبدأ منه. طلب التجديد قبل نهايتها بـ ٦ شهور.') + '</p>' +
+      '<div class="lic-row"><input type="date" id="licIn" class="lic-in" lang="ar" value="' + lic + '" aria-label="تاريخ مزاولة المهنة"><button class="btn sm" onclick="saveLicence()">' + (lic ? 'احفظ' : 'احسب دورتي') + '</button></div>' +
+      (lic ? '<div class="acc-cycle">' +
         '<div class="acc-row"><span>السنين</span><b>' + CYCLE + '</b></div>' +
         '<div class="acc-row"><span>السنة الحالية</span><b>' + cycleYearIndex() + ' من 5</b></div>' +
         '<div class="acc-row"><span>النقاط لحد</span><b>' + cycleEndLabel() + '</b></div>' +
         '<div class="acc-row"><span>طلب التجديد قبل</span><b>' + renewalLabel() + '</b></div>' +
-      '</div>' +
+      '</div>' : '') +
+    '</section>';
+  return '<div class="stack view-in">' + settingsCard() + specLabel() + licCard +
+    '<section class="card acc-card">' +
+      '<div class="card-head"><h2>بياناتك</h2></div>' +
+      rows.map(function(r){ return '<div class="acc-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') +
     '</section>' +
   '</div>';
 }
