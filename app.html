@@ -587,10 +587,9 @@ textarea.input{resize:vertical;min-height:64px}
   .band-track i{font-size:28px}
   .tabbar{
     background:rgba(255,255,255,.82);backdrop-filter:blur(20px) saturate(150%);
-    border:1px solid rgba(255,255,255,.62);border-radius:26px;
-    box-shadow:0 24px 50px -26px rgba(2, 20, 20,.55)
+    border:1px solid rgba(255,255,255,.62);border-radius:26px
   }
-  .tab[aria-current="page"]{background:linear-gradient(158deg,var(--deep-a),var(--deep-b));box-shadow:0 14px 26px -14px rgba(13,74,58,.85)}
+  .tab[aria-current="page"]{background:linear-gradient(158deg,var(--deep-a),var(--deep-b))}
   .tab:hover{background:rgba(15, 23, 42,.07)}
   body::after{background:linear-gradient(to top,#F5F8FA 0 62%,rgba(242,247,244,0))}
 }
@@ -786,6 +785,9 @@ const fmt = (n) => (Math.round(n * 10) / 10).toString();
 const $ = (s) => document.querySelector(s);
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
+const SESS = (function(){ try { return JSON.parse(localStorage.getItem('cme.session') || 'null'); } catch(e){ return null; } })();
+const SESS_NAME = (SESS && SESS.name) ? SESS.name : 'د. محمد';
+
 const NAV = [
   { key:'home', label:'الرئيسية', short:'الرئيسية', icon:I.home },
   { key:'activities', label:'أحدث الأنشطة', short:'أحدث الأنشطة', icon:I.grid },
@@ -796,7 +798,7 @@ const NAV = [
 ];
 const TABS = ['home','activities','centers','calc','certificates'];
 const TITLES = {
-  home:['أهلا د. محمد','دورة ' + CYCLE],
+  home:['أهلا ' + SESS_NAME, 'دورة ' + CYCLE],
   activities:['أحدث الأنشطة','مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته'],
   centers:['المنصات والمراكز المعتمدة','الجهات اللي نشاطها بيتحسب، مرتبة بالفئة'],
   calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والسقف بيقصّ إمتى'],
