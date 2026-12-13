@@ -832,9 +832,11 @@ MEM_PENDING = null;
 
 /* ---------- router ---------- */
 function route(){
-  const h = (location.hash || '#/').replace(/^#/, '');
+  /* tolerate junk inside the hash: an older landing page appended ?t=... after
+     the #, which made '#/signin?t=123' miss the login view and show signup */
+  const h = (location.hash || '#/').replace(/^#/, '').split('?')[0].split('&')[0];
   const root = $('#root');
-  if (h === '/login' || h === '/signin'){
+  if (h === '/login' || h === '/signin' || h.indexOf('/signin') === 0){
     root.innerHTML = viewLogin();
     document.title = 'DrPoints · تسجيل الدخول';
     bindLogin();
@@ -1265,4 +1267,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-  </html>
+    </html>
