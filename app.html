@@ -231,7 +231,8 @@ svg{display:block}
 .next .n-pts{font-size:12px;color:var(--ink-3)}
 
 /* ---------- activities ---------- */
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:relative;z-index:2}
+.feed-count{font-size:12px;color:var(--ink-3);margin:2px 4px 8px}
 .search{
   display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
   border-radius:var(--r-ctl);padding:9px 12px;flex:1 1 240px;min-width:180px;color:var(--ink-3)
@@ -1071,8 +1072,8 @@ function viewActivities(){
         '<button class="chip" data-chip="all" aria-pressed="' + (state.filter === 'all') + '">الكل</button>' +
         ACT_TYPES.map(t => '<button class="chip" data-chip="' + t.key + '" aria-pressed="' + (state.filter === t.key) + '">' + t.label + '</button>').join('') +
       '</div>' +
-      '<span class="muted" style="font-size:12px;margin-inline-start:auto">' + list.length + ' نشاط متاح</span>' +
     '</div>' +
+    '<div class="feed-count">' + list.length + ' نشاط متاح</div>' +
     (cards ? '<div class="evts">' + cards + '</div>' : '<div class="empty"><b>مفيش نشاط بالفلتر ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع أو المحافظة.</span></div>') +
     '<section class="card">' +
       '<div class="card-head"><h2>آخر النشاطات المسجلة</h2><button class="link" data-nav="certificates">كل الشهادات</button></div>' +
@@ -1447,6 +1448,13 @@ function onPickImage(e){
     state.tmpImg = r.result;
     const box = document.getElementById('uplIn');
     if (box) box.outerHTML = '<img src="' + r.result + '" alt="معاينة الشهادة">';
+    const t = document.getElementById('fTitle');
+    if (t && !t.value.trim()){
+      const clean = String(f.name || '').replace(/\.[a-z0-9]+$/i, '').replace(/[_\-.]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (clean && !/^\d+$/.test(clean)) t.value = clean.slice(0, 60);
+    }
+    const pts = document.getElementById('fPts');
+    if (pts && !pts.value) pts.focus();
   };
   r.readAsDataURL(f);
 }
@@ -1846,4 +1854,4 @@ try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-        </html>
+         </html>
