@@ -805,7 +805,9 @@ html[data-theme="sky"] .ico3d{filter:hue-rotate(33deg) saturate(.95)}
 .sw-pop.on{display:flex;animation:swpop .18s var(--ease)}
 @keyframes swpop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
 .sw-pop-lab{font-size:11.5px;font-weight:600;color:var(--ink-3);padding-inline-end:2px}
-.top-brand{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.top-brand{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top-brand::after{content:"";position:absolute;inset:-11px -12px;border-radius:14px}
+.top-brand>*{pointer-events:none}
 .top-brand:active{transform:scale(.98)}
 .signin-alt{margin:12px 0 2px;font-size:12px;color:var(--ink-3);text-align:center}
 .link-inline{border:0;background:none;padding:0;font:inherit;color:var(--deep-b);font-weight:600;cursor:pointer;text-decoration:underline}
