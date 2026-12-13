@@ -263,7 +263,7 @@ function viewHome(){
       '<span>' + (s.demo ? 'الجدول مش مضاف هنا لسه، والتطبيق بيقول كده بدل ما يخترع أرقام.' : 'صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط ولا سقوف. التطبيق بيقول كده بدل ما يخترع أرقام.') + '</span></div></div>';
   }
 
-  return '<div class="stack view-in">' + specLabel() + lvlRow() +
+  return '<div class="stack view-in">' + themeStrip() + specLabel() + lvlRow() +
 
   '<section class="hero">' +
     '<div class="hero-top"><span>' + (LICENCE ? 'نقاطك ' + CYCLE : 'حدد تاريخ إصدار ترخيصك') + '</span>' + (LICENCE ? '<span class="pill">باقي ' + DAYS_LEFT + ' يوم</span>' : '') + '</div>' +
@@ -708,9 +708,15 @@ function accCard(inner, step){
 
 /* ---------- settings: language + theme ---------- */
 function themeList(){ return [['green','أخضر','#0B5F58'],['beige','بيج','#7A5B3C'],['white','أبيض','#E9EDF1'],['pink','وردي','#8E2F5C'],['sky','سماوي','#0E5A8A']]; }
+function themeStrip(){
+  var cur = themeNow();
+  return '<div class="sw-strip" aria-label="الثيم">' + themeList().map(function(t){
+    return '<button class="sw sm" type="button" aria-pressed="' + (cur === t[0] ? 'true' : 'false') + '" title="' + t[1] + '" aria-label="' + t[1] + '" style="--sw:' + t[2] + '" onclick="pickTheme(\'' + t[0] + '\')"><i></i></button>';
+  }).join('') + '</div>';
+}
 function themeNow(){ try{ return localStorage.getItem('cme.theme') || 'green'; }catch(e){ return 'green'; } }
 function setTheme(k){ try{ localStorage.setItem('cme.theme', k); }catch(e){} document.documentElement.setAttribute('data-theme', k); }
-function pickTheme(k){ setTheme(k); setView('account', { animate:false }); }
+function pickTheme(k){ setTheme(k); setView(state.view || 'account', { animate:false, keepScroll:true }); }
 function settingsCard(){
   var cur = themeNow();
   return '<section class="card acc-card set-card">' +
