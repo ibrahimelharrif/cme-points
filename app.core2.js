@@ -691,6 +691,7 @@ if(_mascot){
   _mascot.setAttribute('role','button'); _mascot.setAttribute('tabindex','0'); _mascot.setAttribute('aria-label','الثيم');
   var _lastTap=0;
   var _mascotTap=function(e){
+    if(e && e.target && e.target.closest && e.target.closest('.sw-pop')) return;
     if(e){ if(e.cancelable) e.preventDefault(); if(e.stopPropagation) e.stopPropagation(); }
     var now=Date.now(); if(now-_lastTap<450) return; _lastTap=now; togglePalette();
   };
