@@ -786,7 +786,9 @@ function togglePalette(force){
     var m = document.querySelector('.top-brand');
     if (m){
       var r = m.getBoundingClientRect();
-      el.style.top = Math.round(r.bottom + 8) + 'px';
+      var hd = document.querySelector('header.top') || m.parentNode;
+      var hb = hd.getBoundingClientRect().bottom;
+      el.style.top = Math.round(Math.max(r.bottom, hb) + 8) + 'px';
       el.style.right = Math.max(10, Math.round(window.innerWidth - r.right)) + 'px';
       el.style.left = 'auto';
       el.style.insetInlineStart = 'auto';
