@@ -649,22 +649,122 @@ function viewCalc(){
 const CERT_LABELS = { recorded:'مسجّلة' };
 const CERT_CLS = { recorded:'ok' };
 
+const DL_ICON = 'M12 4.5v9.5m0 0 3.6-3.6M12 14 8.4 10.4M5.5 17.5h13';
+const REC_CSS = 'body{margin:0;background:#f6f8fa;font-family:-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:#16212e}'
+  + '.wrap{max-width:720px;margin:0 auto;padding:28px 20px 40px}'
+  + '.rec{background:#fff;border:1px solid #e3e8ef;border-radius:16px;padding:20px 22px;margin:0 0 18px}'
+  + '.rec h1{font-size:20px;margin:10px 0 14px;line-height:1.4}'
+  + '.rec-note{background:#fff8e6;border:1px solid #f1dfae;color:#6b5300;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.6}'
+  + '.rec dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;margin:0;font-size:13.5px}'
+  + '.rec dt{color:#5d6b7a}.rec dd{margin:0;font-weight:600}'
+  + '.rec-desc{margin:14px 0 0;font-size:13px;line-height:1.7;color:#3b4a5a}'
+  + '.rec-img{display:block;width:100%;max-width:420px;border-radius:10px;margin:16px 0 0;border:1px solid #e3e8ef}'
+  + '.rec-foot{margin-top:16px;font-size:11.5px;color:#7b8794}'
+  + '.rec-head h1{font-size:22px;margin:0 0 6px}.rec-head p{margin:0 0 10px;color:#5d6b7a;font-size:13.5px}'
+  + 'hr{border:0;border-top:1px dashed #d9e0e8;margin:18px 0}';
+
+function certSlug(t){
+  return String(t || '').replace(/[\\/:*?"<>|\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 70) || 'شهادة';
+}
+function todayLong(){
+  const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const d = new Date();
+  return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear();
+}
+function certRow(c){
+  const t = ehcOf(state.spec);
+  if (!t || !t.groups) return null;
+  for (const g of t.groups) for (const r of g.rows) if (r[0] === c.type) return r;
+  return null;
+}
+function certRecordHTML(c, inline){
+  const r = certRow(c);
+  const rate = r ? (r[1] + (r[2] ? ' · ' + r[2] : '')) : '';
+  const body = '<div class="rec">' +
+      '<div class="rec-note">سجل من حسابك في DrPoints، مش مستند صادر من الجهة المصدرة.</div>' +
+      '<h1>' + esc(certLine(c.title)) + '</h1>' +
+      '<dl>' +
+        '<dt>الجهة</dt><dd>' + esc(c.provider || '—') + '</dd>' +
+        '<dt>التاريخ</dt><dd>' + esc(c.date || '—') + '</dd>' +
+        '<dt>النقاط</dt><dd>' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</dd>' +
+        '<dt>نوع النشاط</dt><dd>' + esc(c.type || '—') + '</dd>' +
+        (rate ? '<dt>قاعدة المجلس</dt><dd>' + esc(rate) + '</dd>' : '') +
+        '<dt>التخصص</dt><dd>' + esc(spec().name) + '</dd>' +
+      '</dl>' +
+      (c.desc ? '<p class="rec-desc">' + esc(c.desc) + '</p>' : '') +
+      (c.img ? '<img class="rec-img" src="' + c.img + '" alt="صورة الشهادة المرفوعة">' : '') +
+      '<div class="rec-foot">اتولد من حسابك في DrPoints · ' + todayLong() + '</div>' +
+    '</div>';
+  if (inline) return body;
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(certLine(c.title)) + '</title>' +
+    '<style>' + REC_CSS + '</style></head><body><div class="wrap">' + body + '</div></body></html>';
+}
+function certFileName(c){
+  const base = 'شهادة - ' + certSlug(c.title || '');
+  if (c.img){
+    const m = /^data:image\/([a-z0-9+.-]+)/i.exec(String(c.img));
+    let ext = m ? m[1].toLowerCase() : 'png';
+    if (ext === 'jpeg') ext = 'jpg';
+    return base + '.' + ext;
+  }
+  return base + '.html';
+}
+function certBlob(c){
+  if (c.img){
+    const parts = String(c.img).split(',');
+    const mime = (/data:([^;]+)/.exec(parts[0]) || [])[1] || 'image/png';
+    const bin = atob(parts[1] || '');
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return { name:certFileName(c), blob:new Blob([arr], { type:mime }), kind:'image' };
+  }
+  return { name:certFileName(c), blob:new Blob([certRecordHTML(c, false)], { type:'text/html;charset=utf-8' }), kind:'record' };
+}
+function allCertsBlob(){
+  const pts = state.certs.reduce((a,c) => a + (Number(c.points) || 0), 0);
+  const d = new Date();
+  const html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"><title>شهاداتي — DrPoints</title>' +
+    '<style>' + REC_CSS + '</style></head><body><div class="wrap">' +
+    '<div class="rec-head"><h1>شهاداتي في DrPoints</h1>' +
+    '<p>' + state.certs.length + ' شهادة · ' + pts + ' نقطة · ' + esc(spec().name) + '</p>' +
+    '<div class="rec-note">الملف ده سجل من حسابك في DrPoints، مش مستندات صادرة من الجهات المصدرة. الصور المرفوعة جوّاه هي صور الشهادات اللي أنت رفعتها.</div></div>' +
+    state.certs.map(c => certRecordHTML(c, true)).join('<hr>') +
+    '</div></body></html>';
+  return { name:'شهاداتي - DrPoints - ' + d.getDate() + '-' + (d.getMonth()+1) + '-' + d.getFullYear() + '.html',
+           blob:new Blob([html], { type:'text/html;charset=utf-8' }), kind:'record' };
+}
+function saveBlob(name, blob){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => { try { URL.revokeObjectURL(url); } catch(e){} }, 4000);
+}
+
 function viewCerts(){
   const pts = state.certs.reduce((a,c) => a + (c.points || 0), 0);
+  const tiles = state.certs.map(c =>
+    '<div class="card cert">' +
+      '<button class="cert-main" data-cert="' + c.id + '" aria-label="' + esc(certLine(c.title)) + '">' +
+        '<span class="cert-top"><b>' + certLine(c.title) + '</b></span>' +
+        '<span class="cert-sub">' + esc(c.provider || '') + ' · ' + esc(c.date || '') + '</span>' +
+        '<span class="cert-foot"><span class="pts-pill">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
+          '<span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span></span>' +
+      '</button>' +
+      '<button class="cert-dl" data-dl="' + c.id + '" aria-label="تحميل" title="تحميل">' + svg(DL_ICON, 15) + '</button>' +
+    '</div>').join('');
   return '<div class="stack view-in certs">' +
     '<section class="card certs-head">' +
       '<div class="ch"><div><b>' + state.certs.length + ' شهادة</b><span>محفوظة عندك · ' + pts + ' نقطة</span></div>' +
-      '<button class="btn" data-addcert="1">' + svg(I.plus, 17) + ' أضف شهادة</button></div>' +
+      '<div class="head-acts">' +
+        '<button class="btn ghost sm" data-dlall="1">' + svg(DL_ICON, 15) + ' تحميل كل الشهادات</button>' +
+        '<button class="btn" data-addcert="1">' + svg(I.plus, 17) + ' أضف شهادة</button>' +
+      '</div></div>' +
     '</section>' +
-    state.certs.map(c =>
-      '<button class="card cert" data-cert="' + c.id + '">' +
-        '<span class="cert-thumb">' + (c.img ? '<img src="' + c.img + '" alt="صورة الشهادة">' : sic('certificates', 20)) + '</span>' +
-        '<span class="cert-body">' +
-          '<span class="cert-top"><b>' + certLine(c.title) + '</b><span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span></span>' +
-          '<span class="cert-sub">' + c.provider + ' · ' + c.date + '</span>' +
-          '<span class="cert-foot"><span class="pts-pill">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
-          '<span class="cert-more">' + svg(I.chev, 14) + '</span></span>' +
-        '</span>' +
-      '</button>').join('') +
+    '<div class="certs-grid">' + tiles + '</div>' +
   '</div>';
-    }
+}
