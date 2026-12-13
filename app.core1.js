@@ -636,52 +636,12 @@ function licencePointer(){
   return '<section class="card calc-intro"><div class="ch"><div><b>تاريخ إصدار ترخيص المزاولة</b><span>حدده من الإعدادات، ونقاطك الخمس سنين بتتحسب منه.</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
     '<button class="btn sm" data-nav="account">افتح الإعدادات</button></section>';
 }
-/* ---------- settings: language + theme ---------- */
-function themeList(){ return [['green','أخضر','#0B5F58'],['beige','بيج','#7A5B3C'],['white','أبيض','#E9EDF1'],['pink','وردي','#8E2F5C'],['sky','سماوي','#0E5A8A']]; }
-function themeStrip(){
-  var cur = themeNow();
-  return '<div class="sw-strip" aria-label="الثيم">' + themeList().map(function(t){
-    return '<button class="sw sm" type="button" aria-pressed="' + (cur === t[0] ? 'true' : 'false') + '" title="' + t[1] + '" aria-label="' + t[1] + '" style="--sw:' + t[2] + '" onclick="pickTheme(\'' + t[0] + '\')"><i></i></button>';
-  }).join('') + '</div>';
-}
-function themeNow(){ try{ return localStorage.getItem('cme.theme') || 'green'; }catch(e){ return 'green'; } }
-function setTheme(k){ try{ localStorage.setItem('cme.theme', k); }catch(e){} document.documentElement.setAttribute('data-theme', k); }
-function pickTheme(k, closePop){ setTheme(k); setView(state.view || 'account', { animate:false, keepScroll:true }); if (closePop) togglePalette(false); }
-function togglePalette(force){
-  var el = document.getElementById('swPop');
-  if (!el){ el = document.createElement('div'); el.id = 'swPop'; document.body.appendChild(el); }
-  el.className = 'sw-pop';
-  el.innerHTML = '<span class="sw-pop-lab">الثيم</span>' + themeList().map(function(t){
-    return '<button class="sw sm" type="button" aria-pressed="' + (themeNow() === t[0] ? 'true' : 'false') + '" title="' + t[1] + '" aria-label="' + t[1] + '" style="--sw:' + t[2] + '" onclick="pickTheme(\'' + t[0] + '\', true)"><i></i></button>';
-  }).join('');
-  var open = (typeof force === 'boolean') ? force : !el.classList.contains('on');
-  el.classList.toggle('on', open);
-  if (open){
-    var m = document.querySelector('.top-brand');
-    var hd = document.querySelector('header.top');
-    if (m){
-      var r = m.getBoundingClientRect();
-      var hb = hd ? hd.getBoundingClientRect().bottom : r.bottom;
-      var w = el.offsetWidth || 215;
-      var left = Math.round(r.right - w);
-      if (left < 8) left = 8;
-      if (left > window.innerWidth - w - 8) left = Math.max(8, window.innerWidth - w - 8);
-      el.style.left = left + 'px';
-      el.style.top = Math.round(hb + 8) + 'px';
-    }
-  }
-  return open;
-}
+/* ---------- settings: language ---------- */
 function settingsCard(){
-  var cur = themeNow();
   return '<section class="card acc-card set-card">' +
     '<div class="card-head"><h2>الإعدادات</h2></div>' +
     '<div class="set-row"><div class="set-l"><b>اللغة</b><span>عربي أو English</span></div>' +
       '<button class="set-btn" type="button" onclick="toggleLang()">' + (LANG === 'en' ? 'English' : 'عربي') + '</button></div>' +
-    '<div class="set-row col"><div class="set-l"><b>الثيم</b><span>لون الصفحة اللي يريحك، وكل حاجة بتتبعه</span></div>' +
-      '<div class="sw-row">' + themeList().map(function(t){
-        return '<button class="sw" type="button" aria-pressed="' + (cur === t[0] ? 'true' : 'false') + '" title="' + t[1] + '" aria-label="' + t[1] + '" style="--sw:' + t[2] + '" onclick="pickTheme(\'' + t[0] + '\')"><i></i></button>';
-      }).join('') + '</div></div>' +
   '</section>';
 }
 function viewAccount(){
@@ -1064,4 +1024,4 @@ function viewCerts(){
     tiles +
   '</div>';
 }
-try{ document.documentElement.setAttribute('data-theme', themeNow()); }catch(e){}
+try{ document.documentElement.setAttribute('data-theme','green'); localStorage.removeItem('cme.theme'); }catch(e){}
