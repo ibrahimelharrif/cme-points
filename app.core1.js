@@ -241,7 +241,7 @@ function nextCard(){
     '<div class="next" data-evt="' + next.id + '" role="button" tabindex="0">' +
       '<span class="n-tag">' + next.date + ' · ' + next.place + '</span>' +
       '<b>' + next.name + '</b>' +
-      '<span class="n-sub">' + KIND_LABEL[next.kind] + ' · ' + next.hours + ' ساعة · ' + rateSummary(rows) + '</span>' +
+      '<span class="n-sub">' + kindLabel(next.kind) + ' · ' + next.hours + ' ساعة · ' + rateSummary(rows) + '</span>' +
       '<div class="n-side"><span class="n-pts">' + rows.length + ' بند في جدول تخصصك</span><span class="n-go">' + svg(I.chev, 15) + '</span></div>' +
     '</div>' +
   '</section>';
@@ -400,7 +400,10 @@ function viewActivities(){
               : '<div class="empty"><b>مفيش شهادات في ' + active.label + ' لسه</b><span>أول ما تضيف شهادة من النوع ده هتظهر هنا بنقاطها.</span></div>') +
       '<div class="sheet-acts" style="padding:0 4px"><button class="btn" data-addtype="' + esc(active.rows[0][0]) + '">' + svg(I.plus, 16) + ' سجّل ' + active.label + '</button></div>';
   } else {
-    body = (cards
+    /* the page's own delivery line for this category, kept next to its rows */
+    const del = (active && active.delivery)
+      ? '<p class="cat-delivery">' + active.delivery + '</p>' : '';
+    body = del + (cards
       ? '<div class="evts">' + cards + '</div>'
       : '<div class="empty"><b>مفيش نشاط بالفلتر ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع أو المحافظة.</span></div>');
   }
@@ -508,16 +511,23 @@ function ehcRows(key){
   return t.groups.reduce((a, g) => a.concat(g.rows), []);
 }
 const KIND_LABEL = { conf:'مؤتمرات', workshop:'ورش عمل', course:'دورات', lecture:'محاضرات', seminar:'ندوات', sciDay:'أيام علمية' };
+/* the label a specialty's own page gives a category; KIND_LABEL is only a fallback */
+function kindLabel(kind){
+  const c = allCats(state.spec).find(x => x.key === kind);
+  return (c && c.label) || KIND_LABEL[kind] || '';
+}
 function rowKind(name){
-  if (/متحدث|مدرب/.test(name)) return null;                 /* a role, not an event you attend */
-  if (/تعلم إلكتروني|دورة إلكترونية|ويبينار|قراءة موجّهة/.test(name)) return null;  /* e-learning: certificate flow */
+  const c = allCats(state.spec).find(x => x.rows.some(r => r[0] === name));
+  if (c) return c.attendable ? c.key : null;                 /* straight from the source's own table */
+  if (/متحدث|مدرب/.test(name)) return null;
+  if (/تعلم إلكتروني|دورة إلكترونية|ويبينار|قراءة موجّهة/.test(name)) return null;
   if (/مؤتمر/.test(name)) return 'conf';
   if (/يوم علمي/.test(name)) return 'sciDay';
   if (/دور/.test(name)) return 'course';
   if (/ورش/.test(name)) return 'workshop';
   if (/محاضر/.test(name)) return 'lecture';
   if (/ندو/.test(name)) return 'seminar';
-  return null;                                               /* not attendable: goes to the certificate flow */
+  return null;
 }
 
 /* every category a specialty's table can contain, in display order */
@@ -561,36 +571,33 @@ const CAT_DEFS = [
 ];
 
 function catOf(label){
-  for (const c of CAT_DEFS) if (c.re.test(label)) return c;
+  const c = allCats(state.spec).find(x => x.rows.some(r => r[0] === label));
+  if (c) return c;
+  for (const d of CAT_DEFS) if (d.re.test(label)) return d;
   return null;
 }
 
-/* every category present in this specialty's own table, in table order */
+/* the categories come from the specialty's own page, in its order and its words */
 function allCats(key){
-  const out = [];
-  ehcRows(key).forEach(r => {
-    const c = catOf(r[0]);
-    if (!c) return;
-    let hit = out.find(x => x.key === c.key);
-    if (!hit){ hit = { key:c.key, label:c.label, attendable:c.attendable, why:c.why || '', rows:[] }; out.push(hit); }
-    hit.rows.push(r);
-  });
-  return out;
+  const t = ehcOf(key);
+  return (t && t.cats) ? t.cats : [];
 }
-/* categories the table does not cover, named plainly instead of shown empty */
+/* only the council terms that specialty's page genuinely does not have */
 function missingCats(key){
-  const have = allCats(key).map(c => c.key);
-  const core = ['conf','workshop','research','elearn','review','book','exam'];
-  return CAT_DEFS.filter(c => core.indexOf(c.key) > -1 && have.indexOf(c.key) < 0).map(c => c.label);
+  const t = ehcOf(key);
+  return (t && t.absent) ? t.absent.slice() : [];
 }
 
-function attendKinds(key){
+function attendKinds(key){ return allCats(key).filter(c => c.attendable).map(c => c.key); }
+function certTypes(key){
   const out = [];
-  ehcRows(key).forEach(r => { const k = rowKind(r[0]); if (k && out.indexOf(k) < 0) out.push(k); });
+  allCats(key).filter(c => !c.attendable).forEach(c => c.rows.forEach(r => { if (out.indexOf(r) < 0) out.push(r); }));
   return out;
 }
-function certTypes(key){ return ehcRows(key).filter(r => rowKind(r[0]) === null); }
-function rowsOfKind(key, kind){ return ehcRows(key).filter(r => rowKind(r[0]) === kind); }
+function rowsOfKind(key, kind){
+  const c = allCats(key).find(x => x.key === kind);
+  return c ? c.rows : [];
+}
 function numOf(v){ const m = String(v).match(/[\d.]+/); return m ? parseFloat(m[0]) : null; }
 function rangeOf(arr){
   if (!arr.length) return '';
