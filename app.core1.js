@@ -322,7 +322,7 @@ function viewActivities(){
     const one = rowForItem(state.spec, it);
     return '<article class="evt" data-evt="' + it.id + '" role="button" tabindex="0" aria-label="' + it.name + '">' +
       '<div class="evt-top"><span class="evt-date">' + it.date + '</span>' +
-        '<span class="evt-tags"><span class="tag smp">نموذج</span><span class="evt-kind">' + KIND_LABEL[it.kind] + '</span></span></div>' +
+        '<span class="evt-tags"><span class="tag smp">نموذج</span></span></div>' +
       '<b>' + it.name + '</b>' +
       '<span class="evt-meta">' + it.org + ' · ' + it.place + (it.hours ? ' · ' + it.hours + ' ساعة' : '') + '</span>' +
       '<div class="evt-foot"><span class="evt-pts">' + (one ? (one[1] + (one[2] ? ' · ' + one[2] : '')) : rateSummary(rows)) + '</span>' +
