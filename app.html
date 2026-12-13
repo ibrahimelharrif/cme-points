@@ -377,6 +377,12 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .evt-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
 .evt-pts{font-size:12px;color:var(--ink-2);white-space:nowrap}
 .sel-gov{flex:0 0 auto;max-width:168px;font-size:12.5px;padding:8px 11px;border-radius:12px;color:var(--ink-2);background:#fff}
+.evt{cursor:pointer}
+.evt-facts{display:grid;gap:0;margin:12px 0 6px}
+.fact{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+.fact:last-child{border-bottom:0}
+.fact span{color:var(--ink-3)}
+.fact b{font-weight:600;text-align:end}
 .evt-kind{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(13,148,136,.09);color:var(--accent);border:1px solid rgba(13,148,136,.16);white-space:nowrap}
 @media (max-width:1023px){ .evts{grid-template-columns:minmax(0,1fr)} .toolbar .muted{display:none} }
 
@@ -1044,19 +1050,22 @@ function feedItems(){
   ];
 }
 
+const RULE_CAT = { conf:'group', course:'group', research:'self' };
+function ruleForItem(s, it){
+  return s.activities.find(x => x.id === it.act) ||
+    s.activities.find(x => (it.match || []).some(m => x.id.indexOf(m) > -1)) ||
+    s.activities.find(x => x.cat === (RULE_CAT[it.type] || 'group'));
+}
+
 function viewActivities(){
   const s = spec();
   const q = state.search.trim();
   const all = feedItems();
   const list = all.filter(it => (state.filter === 'all' || it.type === state.filter) && (state.gov === 'all' || it.gov === state.gov) && (!q || it.name.includes(q)));
-  const catOf = { conf:'group', course:'group', research:'self' };
-  const ruleFor = (it) => s.activities.find(x => x.id === it.act) ||
-    s.activities.find(x => (it.match || []).some(m => x.id.indexOf(m) > -1)) ||
-    s.activities.find(x => x.cat === (catOf[it.type] || 'group'));
   const cards = list.map(it => {
-    const a = ruleFor(it);
+    const a = ruleForItem(s, it);
     const c = a ? calcFor(a, it.hours || 1) : null;
-    return '<article class="evt">' +
+    return '<article class="evt" data-evt="' + it.id + '" role="button" tabindex="0" aria-label="' + it.name + '">' +
       '<div class="evt-top"><span class="evt-date">' + it.date + '</span><span class="evt-kind">' + it.kind + '</span></div>' +
       '<b>' + it.name + '</b>' +
       '<span class="evt-meta">' + it.org + ' · ' + it.place + (it.hours ? ' · ' + it.hours + ' ساعة' : '') + '</span>' +
@@ -1075,14 +1084,6 @@ function viewActivities(){
     '</div>' +
     '<div class="feed-count">' + list.length + ' نشاط متاح</div>' +
     (cards ? '<div class="evts">' + cards + '</div>' : '<div class="empty"><b>مفيش نشاط بالفلتر ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع أو المحافظة.</span></div>') +
-    '<section class="card">' +
-      '<div class="card-head"><h2>آخر النشاطات المسجلة</h2><button class="link" data-nav="certificates">كل الشهادات</button></div>' +
-      '<div class="rows">' + state.recent.map(r =>
-        '<div class="row"><span class="r-date">' + r.date + '</span>' +
-        '<span class="r-main"><span class="r-line"><span class="r-ico" style="color:' + (CATS[r.cat] ? CATS[r.cat].color : '#0D9488') + '">' + sic('cat-' + (r.cat || 'group'), 16) + '</span><b>' + r.name + '</b></span><span>' + r.meta + '</span></span>' +
-        '<span class="r-pts">+' + r.pts + '</span></div>').join('') +
-      '</div>' +
-    '</section>' +
   '</div>';
 }
 
@@ -1256,10 +1257,34 @@ function viewCerts(){
   '</div>';
 }
 
+function evtSheetHTML(){
+  const it = feedItems().find(x => x.id === (state.sheet && state.sheet.id));
+  if (!it) return '';
+  const s = spec();
+  const a = ruleForItem(s, it);
+  const c = a ? calcFor(a, it.hours || 1) : null;
+  const fact = (k, v) => '<div class="fact"><span>' + k + '</span><b>' + v + '</b></div>';
+  return '<div class="sheet-bg" data-sheetclose="1"></div>' +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + it.name + '">' +
+      '<div class="sheet-grip"></div>' +
+      '<div class="sheet-h"><b>' + it.name + '</b><span class="evt-kind">' + it.kind + '</span></div>' +
+      '<div class="sheet-meta">' + it.org + '</div>' +
+      '<div class="evt-facts">' +
+        fact('المكان', it.place + (it.gov ? ' · ' + it.gov : '')) +
+        fact('التاريخ', it.date) +
+        fact('المدة', it.hours ? it.hours + ' ساعة' : 'مش مرتبط بساعات') +
+        fact('النقاط', c ? 'حتى ' + fmt(c.pts) + ' نقطة' : 'الجدول مش متاح للتخصص ده') +
+        fact('التسجيل', 'من صفحة الجهة، ويقفل قبل النشاط بـ 3 أيام') +
+      '</div>' +
+      '<div class="sheet-acts"><button class="btn" data-evtreg="' + it.id + '">سجّل في النشاط</button><button class="btn ghost" data-sheetclose="1">إغلاق</button></div>' +
+    '</div>';
+}
+
 function sheetHTML(){
   const sh = state.sheet;
   if (!sh) return '';
   if (sh.type === 'add') return addSheetHTML();
+  if (sh.type === 'evt') return evtSheetHTML();
   const c = state.certs.find(x => x.id === sh.id);
   if (!c) return '';
   return '<div class="sheet-bg" data-sheetclose="1"></div>' +
@@ -1375,7 +1400,9 @@ function bind(){
     const back = e.target.closest('[data-back]');
     if (back){ setView('activities'); return; }
     const chip = e.target.closest('[data-chip]');
-    if (chip){ state.filter = chip.dataset.chip; refreshActivities(); return; }
+    if (chip){ state.filter = chip.dataset.chip; setView('activities', { animate:false }); return; }
+    const evt = e.target.closest('[data-evt]');
+    if (evt){ state.sheet = { type:'evt', id:evt.dataset.evt }; renderSheet(); return; }
     const ap = e.target.closest('[data-approve]');
     if (ap){
       const c = state.certs.find(x => x.id === ap.dataset.approve);
@@ -1417,7 +1444,12 @@ function bind(){
 
   const q = $('#q');
   if (q){
-    q.oninput = () => { state.search = q.value; refreshActivities(true); };
+    q.oninput = () => {
+      state.search = q.value;
+      setView('activities', { animate:false });
+      const i = $('#q');
+      if (i){ i.focus(); const n = i.value.length; try { i.setSelectionRange(n, n); } catch(err){} }
+    };
   }
 }
 
@@ -1479,6 +1511,8 @@ function onSubmitCert(ev){
 }
 
 document.addEventListener('click', (e) => {
+  const reg = e.target.closest('[data-evtreg]');
+  if (reg){ state.sheet = null; renderSheet(); toast('التسجيل بيتم من صفحة الجهة — النسخة التجريبية مش بتسجل فعليًا'); return; }
   const addc = e.target.closest('[data-addcert]');
   if (addc){ state.sheet = { type:'add' }; state.tmpImg = null; renderSheet(); return; }
   const cert = e.target.closest('[data-cert]');
@@ -1770,6 +1804,9 @@ function enAuto(s){
   for (var i=0;i<DATA_KEYS.length;i++) out = out.split(DATA_KEYS[i]).join(DATA_EN[DATA_KEYS[i]]);
   for (var ar in DAYS_EN) out = out.split(ar).join(DAYS_EN[ar]);
   for (var m in MONTHS_EN) out = out.split(m).join(MONTHS_EN[m]);
+  out = out.split('المكان').join('Venue').split('التاريخ').join('Date').split('المدة').join('Duration').split('التسجيل').join('Registration').split('سجّل في النشاط').join('Register').split('إغلاق').join('Close');
+  out = out.split('من صفحة الجهة، ويقفل قبل النشاط بـ 3 أيام').join('from the provider page, closes 3 days before the activity');
+  out = out.split('مش مرتبط بساعات').join('not hour-based').split('الجدول مش متاح للتخصص ده').join('no table for this specialty yet');
   out = out.split('كل المحافظات').join('All governorates').split('القاهرة').join('Cairo').split('الإسكندرية').join('Alexandria').split('الدقهلية').join('Dakahlia').split('الغربية').join('Gharbia').split('الجيزة').join('Giza').split('أسيوط').join('Assiut').split('البحر الأحمر').join('Red Sea');
   out = out.split('مشاركة في بحث').join('Research participation').split('محاضرات أو دورات').join('Lectures or courses').split('مؤتمرات').join('Conferences').split('مؤتمر').join('Conference').split('ورشة عمل').join('Workshop').split('ندوة').join('Seminar').split('حتى ').join('up to ');
   out = out.split('تعليم جماعي').join('Group learning').split('تعلم ذاتي').join('Self-learning').split('تقويم').join('Assessment');
@@ -1854,4 +1891,4 @@ try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-         </html>
+  </html>
