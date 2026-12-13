@@ -616,7 +616,7 @@ const store = {
     const seeded = DEMO_ACCOUNTS.find(a => a.email === email);
     return all.find(a => a.email === email) || seeded || null;
   },
-  signIn(acc){ localStorage.setItem('cme.session', JSON.stringify({ email:acc.email, name:acc.name, role:acc.role, at:Date.now() })); },
+  signIn(acc){ localStorage.setItem('cme.session', JSON.stringify({ email:acc.email, name:acc.name, role:acc.role, spec:acc.spec, at:Date.now() })); },
   session(){ try { return JSON.parse(localStorage.getItem('cme.session') || 'null'); } catch(e){ return null; } },
   pending(){ try { return JSON.parse(sessionStorage.getItem('cme.pending') || 'null'); } catch(e){ return null; } },
   setPending(v){ sessionStorage.setItem('cme.pending', JSON.stringify(v)); }
@@ -1240,4 +1240,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-       </html>
+                                                                   </html>
