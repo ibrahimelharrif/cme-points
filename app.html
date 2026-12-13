@@ -1303,7 +1303,9 @@ function viewActivities(){
       '</div>' +
     '</div>' +
     '<div class="feed-count">' + list.length + ' نشاط متاح</div>' +
-    (cards ? '<div class="evts">' + cards + '</div>' : '<div class="empty"><b>مفيش نشاط بالفلتر ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع أو المحافظة.</span></div>') +
+    (kinds.length
+      ? (cards ? '<div class="evts">' + cards + '</div>' : '<div class="empty"><b>مفيش نشاط بالفلتر ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع أو المحافظة.</span></div>')
+      : '<div class="empty"><b>قواعد التخصص ده لسه مش منشورة</b><span>مفيش جدول نشاطات منشور من المجلس، فلما ينشر هنضيف أنواع الأنشطة هنا.</span></div>') +
   '</div>';
 }
 
@@ -1596,10 +1598,12 @@ function addSheetHTML(){
           '<input id="fImg" type="file" accept="image/*" hidden>' +
           '<span class="upl-in" id="uplIn">' + svg(I.image, 22) + '<b>ارفع صورة الشهادة</b><span>JPG أو PNG</span></span>' +
         '</label>' +
-        '<div class="field"><label for="fType">نوع النشاط</label><select class="input" id="fType">' +
-          '<option value="">اختار النوع</option>' +
-          certTypes(state.spec).map(r => '<option value="' + esc(r[0]) + '">' + r[0] + '</option>').join('') +
-        '</select><div class="type-hint" id="typeHint"></div></div>' +
+        (certTypes(state.spec).length
+          ? '<div class="field"><label for="fType">نوع النشاط</label><select class="input" id="fType">' +
+              '<option value="">اختار النوع</option>' +
+              certTypes(state.spec).map(r => '<option value="' + esc(r[0]) + '">' + r[0] + '</option>').join('') +
+            '</select><div class="type-hint" id="typeHint"></div></div>'
+          : '<div class="hint">قواعد التخصص ده لسه مش منشورة، فمفيش أنواع نشاط من جدول المجلس.</div>') +
         '<div class="field"><label for="fTitle">اسم الشهادة</label><input class="input" id="fTitle" placeholder="مؤتمر أمراض القلب السنوي" autocomplete="off"></div>' +
         '<div class="field"><label for="fProv">الجهة</label><input class="input" id="fProv" placeholder="جمعية القلب" autocomplete="off"></div>' +
         '<div class="field"><label for="fPts">النقاط</label><input class="input" id="fPts" type="number" min="0" max="200" step="1" inputmode="numeric" placeholder="12"></div>' +
@@ -2186,4 +2190,4 @@ try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-  </html>
+          </html>
