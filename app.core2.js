@@ -276,6 +276,8 @@ function onSubmitCert(ev){
 document.addEventListener('click', (e) => {
   const reg = e.target.closest('[data-evtreg]');
   if (reg){ state.sheet = null; renderSheet(); toast('التسجيل بيتم من صفحة الجهة — النسخة التجريبية مش بتسجل فعليًا'); return; }
+  const rule = e.target.closest('[data-rule]');
+  if (rule){ const id = rule.dataset.rule; state.openRule = (state.openRule === id) ? null : id; setView('calc', { animate:false }); return; }
   const addc = e.target.closest('[data-addcert]');
   if (addc){ state.sheet = { type:'add' }; state.tmpImg = null; renderSheet(); return; }
   const addt = e.target.closest('[data-addtype]');
