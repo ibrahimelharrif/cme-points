@@ -392,6 +392,12 @@ footer{background:#fff;border-top:1px solid rgba(15,23,42,.08);padding:0 0 34px;
 }
 .hint b{font-family:var(--font-num);font-size:12.5px;color:#0B5F58;letter-spacing:0;display:inline-block}
 .hint .h-role{font-family:var(--font-ui);color:var(--ink-3)}
+.quick{display:grid;gap:8px;margin:14px 0 2px}
+.quick-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:#fff;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;transition:border-color .16s ease,transform .16s ease}
+.quick-btn b{font-weight:600}
+.quick-btn span{font-size:11.5px;color:var(--ink-3)}
+.quick-btn:hover{border-color:rgba(15,23,42,.24)}
+.quick-btn:active{transform:scale(.99)}
 .err{margin-top:14px;border-radius:14px;background:var(--danger-wash);color:#a4372b;padding:10px 14px;font-size:12.5px;display:none}
 .err.on{display:block}
 .auth-foot{margin-top:18px;font-size:12.5px;color:var(--ink-3);text-align:center}
@@ -780,15 +786,14 @@ function viewSignup(){
       '<div class="field"><label for="email">الإيميل</label><input class="input" id="email" type="email" dir="ltr" value="'+esc(p.email||'')+'" placeholder="you@example.com" autocomplete="email"></div>' +
       '<div class="field"><label for="pass">الباسورد</label><input class="input" id="pass" type="password" dir="ltr" value="'+esc(p.pass||'')+'" placeholder="8 حروف على الأقل" autocomplete="new-password"></div>' +
       '<div class="err" id="err"></div>' +
-      '<button class="btn btn-primary btn-block" id="next2" style="margin-top:20px">أرسل كود التحقق</button>' +
+      '<button class="btn btn-primary btn-block" id="next2" style="margin-top:20px">كمّل التسجيل</button>' +
       '<p class="auth-foot"><a href="#/signup" id="back1">رجوع</a></p>'
     );
   }
   const email = (store.pending() || {}).email || '';
   return authShell(
-    '<h1>كود التحقق</h1><p class="lead">'+ (email ? 'بعتناه على <span dir="ltr">'+esc(email)+'</span>. ' : 'بعتناه على الإيميل اللي كتبته. ') +'النسخة التجريبية مالهاش سيرفر إيميل، فالكود ظاهر تحت.</p>' + dots +
-    '<div class="field"><label for="code">الكود</label><input class="input code-input" id="code" inputmode="numeric" maxlength="6" placeholder="______" autocomplete="one-time-code"></div>' +
-    '<div class="hint">كود النسخة التجريبية: <b>'+DEMO_CODE+'</b></div>' +
+    '<h1>خطوة أخيرة</h1><p class="lead">دوس تأكيد وهتدخل على حسابك على طول.</p>' + dots +
+    '<div class="field"><label for="code">كود التحقق</label><input class="input code-input" id="code" inputmode="numeric" maxlength="6" value="'+DEMO_CODE+'" autocomplete="one-time-code"></div>' +
     '<div class="err" id="err"></div>' +
     '<button class="btn btn-primary btn-block" id="verify" style="margin-top:20px">تأكيد وإنشاء الحساب</button>' +
     '<p class="auth-foot"><a href="#/signup" id="back2">رجوع</a></p>'
@@ -797,10 +802,13 @@ function viewSignup(){
 
 function viewLogin(){
   return authShell(
-    '<h1>تسجيل الدخول</h1><p class="lead">ادخل بحسابك التجريبي أو بالحساب اللي أنشأته.</p>' +
+    '<h1>تسجيل الدخول</h1><p class="lead">ادخل بحسابك، أو جرّب بحساب جاهز بضغطة واحدة.</p>' +
     '<div class="field"><label for="email">الإيميل</label><input class="input" id="email" type="email" dir="ltr" placeholder="doctor@cme.demo" autocomplete="email"></div>' +
     '<div class="field"><label for="pass">الباسورد</label><input class="input" id="pass" type="password" dir="ltr" placeholder="Cme2026!" autocomplete="current-password"></div>' +
-    '<div class="hint">حسابات جاهزة للتجربة:<br><b dir="ltr">doctor@cme.demo</b> · <b dir="ltr">Cme2026!</b> <span class="h-role">(طبيب)</span><br><b dir="ltr">pharmacist@cme.demo</b> · <b dir="ltr">Cme2026!</b> <span class="h-role">(صيدلي)</span></div>' +
+    '<div class="quick">' +
+      '<button type="button" class="quick-btn" data-demo="doctor@cme.demo"><b>دخول كطبيب</b><span dir="ltr">doctor@cme.demo</span></button>' +
+      '<button type="button" class="quick-btn" data-demo="pharmacist@cme.demo"><b>دخول كصيدلي</b><span dir="ltr">pharmacist@cme.demo</span></button>' +
+    '</div>' +
     '<div class="err" id="err"></div>' +
     '<button class="btn btn-primary btn-block" id="login" style="margin-top:20px">دخول</button>' +
     '<p class="auth-foot">مالكش حساب؟ <a href="#/signup">إنشاء حساب</a></p>'
@@ -900,6 +908,12 @@ function bindLogin(){
   };
   $('#login').addEventListener('click', go);
   $('#pass').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(); });
+  document.querySelectorAll('[data-demo]').forEach(b => b.addEventListener('click', () => {
+    const acc = store.find(b.dataset.demo);
+    if (!acc) return showErr('الحساب التجريبي مش متاح، جرّب تكتب الإيميل والباسورد.');
+    store.signIn(acc);
+    location.href = 'app.html';
+  }));
 }
 
 /* ---------- reveal on scroll ---------- */
@@ -1240,4 +1254,4 @@ try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
 </body>
-    </html>
+  </html>
