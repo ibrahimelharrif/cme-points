@@ -710,3 +710,9 @@ html[dir="rtl"] body{line-height:1.75}
 .lic-in{flex:1 1 170px;min-height:45px;border-radius:14px;border:1px solid rgba(15,23,42,.14);padding:0 14px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
 .lic-in:focus{outline:none;border-color:#0B5F58;box-shadow:0 0 0 3px rgba(11,95,88,.14)}
 .lic-row .btn{flex:0 0 auto}
+
+/* white glow under the floating tab bar, downward only (no upward or side glow) */
+.tabbar::after{content:"";position:absolute;left:16px;right:16px;top:calc(100% + 1px);height:26px;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(255,255,255,.62),rgba(255,255,255,0));
+  filter:blur(10px);border-radius:0 0 24px 24px}
+@media (min-width:900px){.tabbar::after{display:none}}
