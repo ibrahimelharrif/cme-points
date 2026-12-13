@@ -1,4 +1,5 @@
 function liName(n){ n = String(n||''); return n.indexOf('ال')===0 ? 'لل' + n.slice(2) : 'لـ' + n; }
+function certLine(t){ return 'شهادة: ' + String(t || '').trim(); }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 const SESS = (function(){ try { return JSON.parse(localStorage.getItem('cme.session') || 'null'); } catch(e){ return null; } })();
@@ -144,7 +145,7 @@ function certTotals(){
   });
   const recent = live.slice().sort((a,b) => (b.at || 0) - (a.at || 0)).map(c => ({
     date: c.date || 'النهارده',
-    name: c.title || 'شهادة',
+    name: certLine(c.title || ''),
     meta: (c.type || 'شهادة') + ' · ' + (c.provider || ''),
     pts: Number(c.points) || 0,
     cat: (() => { const cat = catOf(String(c.type || '')); return !cat || cat.attendable ? 'group' : (/امتحان|تقييم|جودة/.test(cat.label) ? 'assessment' : 'self'); })()
@@ -346,7 +347,7 @@ function viewActivities(){
     const cards2 = recs.map(c =>
       '<article class="evt" data-cert="' + c.id + '" role="button" tabindex="0" aria-label="' + esc(c.title) + '">' +
         '<div class="evt-top"><span class="evt-date">' + c.date + '</span><span class="evt-kind">' + active.label + '</span></div>' +
-        '<b>' + esc(c.title) + '</b>' +
+        '<b class="one-line">' + esc(certLine(c.title)) + '</b>' +
         '<span class="evt-meta">' + esc(c.provider || '') + (c.type ? ' · ' + esc(c.type) : '') + '</span>' +
         '<div class="evt-foot"><span class="evt-pts">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
         '<span class="evt-more">' + svg(I.chev, 15) + '</span></div>' +
@@ -659,11 +660,11 @@ function viewCerts(){
       '<button class="card cert" data-cert="' + c.id + '">' +
         '<span class="cert-thumb">' + (c.img ? '<img src="' + c.img + '" alt="صورة الشهادة">' : sic('certificates', 20)) + '</span>' +
         '<span class="cert-body">' +
-          '<span class="cert-top"><b>' + c.title + '</b><span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span></span>' +
+          '<span class="cert-top"><b>' + certLine(c.title) + '</b><span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span></span>' +
           '<span class="cert-sub">' + c.provider + ' · ' + c.date + '</span>' +
           '<span class="cert-foot"><span class="pts-pill">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
           '<span class="cert-more">' + svg(I.chev, 14) + '</span></span>' +
         '</span>' +
       '</button>').join('') +
   '</div>';
-}
+    }
