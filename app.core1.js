@@ -104,6 +104,8 @@ function syncTabbarClear(){
 window.addEventListener('resize', syncTabbarClear, {passive:true});
 
 function syncBand(){
+  /* the page background is one solid colour now; nothing to size */
+  return;
   const main = document.querySelector('.main');
   if (!main) return;
   const hero = document.querySelector('#view .hero');
@@ -952,4 +954,4 @@ function viewCerts(){
     '</section>' +
     tiles +
   '</div>';
-    }
+                                       }
