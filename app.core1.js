@@ -690,7 +690,7 @@ function viewCalc(){
     '</section>' +
     '</section>';
 
-  const source = '<p class="muted tiny src-line">المصدر: <span dir="ltr">' + t.url + '</span></p>';
+  const source = '<p class="muted tiny src-line">المصدر: <a href="' + t.url + '" target="_blank" rel="noopener" dir="ltr">ehc.gov.eg</a></p>';
 
   return '<div class="stack view-in">' + specLabel() + intro + groups + notes + shared + source + '</div>';
 }
