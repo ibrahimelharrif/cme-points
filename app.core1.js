@@ -649,25 +649,15 @@ function setTheme(k){ try{ localStorage.setItem('cme.theme', k); }catch(e){} doc
 function pickTheme(k, closePop){ setTheme(k); setView(state.view || 'account', { animate:false, keepScroll:true }); if (closePop) togglePalette(false); }
 function togglePalette(force){
   var el = document.getElementById('swPop');
-  if (!el){ el = document.createElement('div'); el.id = 'swPop'; document.body.appendChild(el); }
+  var host = document.querySelector('.top-brand');
+  if (!el){ el = document.createElement('div'); el.id = 'swPop'; }
+  if (host && el.parentNode !== host){ host.appendChild(el); }
   el.className = 'sw-pop';
   el.innerHTML = '<span class="sw-pop-lab">الثيم</span>' + themeList().map(function(t){
     return '<button class="sw sm" type="button" aria-pressed="' + (themeNow() === t[0] ? 'true' : 'false') + '" title="' + t[1] + '" aria-label="' + t[1] + '" style="--sw:' + t[2] + '" onclick="pickTheme(\'' + t[0] + '\', true)"><i></i></button>';
   }).join('');
   var open = (typeof force === 'boolean') ? force : !el.classList.contains('on');
   el.classList.toggle('on', open);
-  if (open){
-    var m = document.querySelector('.top-brand');
-    if (m){
-      var r = m.getBoundingClientRect();
-      var hd = document.querySelector('header.top') || m.parentNode;
-      var hb = hd.getBoundingClientRect().bottom;
-      el.style.top = Math.round(Math.max(r.bottom, hb) + 8) + 'px';
-      el.style.right = Math.max(10, Math.round(window.innerWidth - r.right)) + 'px';
-      el.style.left = 'auto';
-      el.style.insetInlineStart = 'auto';
-    }
-  }
   return open;
 }
 function settingsCard(){
