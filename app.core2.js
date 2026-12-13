@@ -118,9 +118,10 @@ function viewAlerts(){
 function animateHome(){
   const s = spec();
   const total = s.total || 0;
-  const pct = total ? Math.min(100, state.earned / total * 100) : 0;
+  const earned = certTotals().earned;
+  const pct = total ? Math.min(100, earned / total * 100) : 0;
   const num = $('#heroNum');
-  if (num){ num.dataset.v = 0; countUp(num, state.earned, 700); }
+  if (num){ num.dataset.v = 0; countUp(num, earned, 700); }
   const bar = $('#heroBar');
   if (bar){ bar.style.width = '0%'; requestAnimationFrame(() => { bar.style.width = pct.toFixed(1) + '%'; }); }
   document.querySelectorAll('.donut circle[data-len]').forEach(c => {
