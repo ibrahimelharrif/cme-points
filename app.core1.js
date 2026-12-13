@@ -279,6 +279,7 @@ function viewHome(){
 }
 
 function rowForItem(specKey, it){
+  if (it && it.row) return it.row;
   const rows = rowsOfKind(specKey, it.kind);
   if (!it.sub) return null;
   for (const r of rows) if (r[0].indexOf(it.sub) > -1) return r;
@@ -288,17 +289,16 @@ function rowForItem(specKey, it){
 function feedItems(){
   const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const d = (n) => { const x = new Date(Date.now() + n*86400000); return x.getDate() + ' ' + M[x.getMonth()]; };
-  return [
-    { id:'f1', sub:'مؤتمر دولي', kind:'conf', name:'مؤتمر القاهرة الدولي للباطنة', hours:18, date:d(6), place:'القاهرة', gov:'القاهرة', org:'جمعية الباطنة المصرية' },
-    { id:'f2', sub:'ورشة محلية', kind:'workshop', name:'ورشة السونار التداخلية', hours:8, date:d(11), place:'الإسكندرية', gov:'الإسكندرية', org:'مركز التدريب الجامعي' },
-    { id:'f3', sub:'ندوات علمية', kind:'seminar', name:'ندوة الصدفية: ما بعد البيولوجي', hours:3, date:d(14), place:'أونلاين', gov:null, org:'الجمعية المصرية للجلد' },
-    { id:'f5', sub:'مؤتمر دولي', kind:'conf', name:'مؤتمر أمراض القلب التداخلية', hours:16, date:d(27), place:'الغردقة', gov:'البحر الأحمر', org:'جمعية القلب' },
-    { id:'f6', sub:'دورات وورش عمل', kind:'course', name:'دورة ECG للممارسين', hours:6, date:d(3), place:'أونلاين', gov:null, org:'أكاديمية التدريب الطبي' },
-    { id:'f7', sub:'مؤتمر محلي متخصص', kind:'conf', name:'مؤتمر طنطا للجهاز الهضمي', hours:9, date:d(33), place:'طنطا', gov:'الغربية', org:'جامعة طنطا' },
-    { id:'f8', sub:'دورات وورش عمل', kind:'course', name:'دورة التجميل غير الجراحي', hours:5, date:d(40), place:'المنصورة', gov:'الدقهلية', org:'كلية الطب — المنصورة' },
-    { id:'f9', sub:'محاضرات وندوات', kind:'lecture', name:'محاضرة: إدارة الضغط في العيادة', hours:2, date:d(21), place:'أونلاين', gov:null, org:'الجمعية المصرية لارتفاع الضغط' },
-    { id:'f10', sub:'يوم علمي', kind:'sciDay', name:'يوم علمي: رعاية المريض المزمن', hours:6, date:d(9), place:'القاهرة', gov:'القاهرة', org:'هيئة التمريض' }
-  ];
+  const places = [{ place:'القاهرة', gov:'القاهرة' }, { place:'أونلاين', gov:null },
+                  { place:'الإسكندرية', gov:'الإسكندرية' }, { place:'أونلاين', gov:null }];
+  /* samples only: one card per attendable category in THIS specialty's own table,
+     so nothing from another specialty can ever appear in the feed */
+  return allCats(state.spec).filter(c => c.attendable).map((c, i) => {
+    const pl = places[i % places.length];
+    return { id:'smp-' + c.key, sample:true, kind:c.key, sub:c.label, name:c.label,
+             row:(c.rows && c.rows[0]) || null, hours:null,
+             date:d(6 + i * 5), place:pl.place, gov:pl.gov, org:'جهة منظّمة' };
+  });
 }
 
 const RULE_CAT = { conf:'group', course:'group', research:'self' };
@@ -321,7 +321,8 @@ function viewActivities(){
     const rows = rowsOfKind(state.spec, it.kind);
     const one = rowForItem(state.spec, it);
     return '<article class="evt" data-evt="' + it.id + '" role="button" tabindex="0" aria-label="' + it.name + '">' +
-      '<div class="evt-top"><span class="evt-date">' + it.date + '</span><span class="evt-kind">' + KIND_LABEL[it.kind] + '</span></div>' +
+      '<div class="evt-top"><span class="evt-date">' + it.date + '</span>' +
+        '<span class="evt-tags"><span class="tag smp">نموذج</span><span class="evt-kind">' + KIND_LABEL[it.kind] + '</span></span></div>' +
       '<b>' + it.name + '</b>' +
       '<span class="evt-meta">' + it.org + ' · ' + it.place + (it.hours ? ' · ' + it.hours + ' ساعة' : '') + '</span>' +
       '<div class="evt-foot"><span class="evt-pts">' + (one ? (one[1] + (one[2] ? ' · ' + one[2] : '')) : rateSummary(rows)) + '</span>' +
