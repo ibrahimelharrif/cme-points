@@ -38,7 +38,6 @@ function sheetHTML(){
       (c.desc ? '<p class="sheet-desc">' + c.desc + '</p>' : '') +
       (c.reason ? '<p class="sheet-reason">' + c.reason + '</p>' : '') +
       '<div class="sheet-acts">' +
-        (c.status === 'review' ? '<button class="btn" data-approve="' + c.id + '">اعتماد الشهادة</button>' : '') +
         '<button class="btn ghost" data-sheetclose="1">إغلاق</button>' +
       '</div>' +
     '</div>';
@@ -96,7 +95,6 @@ function renderSheet(){
 function viewAlerts(){
   const alerts = [
     { tone:'danger', ico:I.alert, title:'باقي ' + DAYS_LEFT + ' يوم على نهاية دورتك', body:'الدورة بتقفل 31 ديسمبر 2026، وناقصك ' + Math.max(0, (spec().total||0) - state.earned) + ' نقطة.' },
-    { tone:'note', ico:I.doc, title:'شهادة «مؤتمر السكر والغدد» قيد المراجعة', body:'مرفوعة من 5 أيام، والمجلس بيراجع الاعتماد المسبق للنشاط.' },
     { tone:'tip', ico:I.clock, title:'الويبنار مبيزيدش عن 50% من ساعاتك', body:'ده شرط المجلس في الطب البشري، والتطبيق بيحسبه معاك أول بأول.' },
     { tone:'note', ico:I.cal, title:'نشاط جديد في تخصصك', body:'مؤتمر القاهرة الدولي للباطنة، 18 ساعة معتمدة، والتسجيل بيقفل 30 ديسمبر.' }
   ];
@@ -161,8 +159,8 @@ function bind(){
     const ap = e.target.closest('[data-approve]');
     if (ap){
       const c = state.certs.find(x => x.id === ap.dataset.approve);
-      if (c && c.status === 'review'){
-        c.status = 'counted';
+      if (c){
+        c.status = 'recorded';
         state.earned += c.points;
         state.recent.unshift({ date:'النهارده', name:c.title, meta:'شهادة معتمدة', pts:c.points, cat:'group' });
         toast('اتعمدت: ' + c.title + ' — ' + c.points + ' نقطة');
@@ -258,7 +256,7 @@ function onSubmitCert(ev){
   if (!(pts >= 0) || isNaN(pts)){ if (err) err.textContent = 'اكتب عدد النقاط.'; return; }
   const type = val('fType');
   const c = { id:'c' + Date.now(), title:title, type:type, provider:(prov || 'جهة غير محددة'), date:'النهارده',
-              points:Math.round(pts), status:'review', desc:desc, img:state.tmpImg || null };
+              points:Math.round(pts), status:'recorded', desc:desc, img:state.tmpImg || null };
   state.certs.unshift(c);
   state.sheet = null; state.tmpImg = null;
   setView('certificates');
@@ -282,8 +280,8 @@ document.addEventListener('click', (e) => {
     const ap = e.target.closest('[data-approve]');
     if (ap){
       const c = state.certs.find(x => x.id === ap.dataset.approve);
-      if (c && c.status === 'review'){
-        c.status = 'counted';
+      if (c){
+        c.status = 'recorded';
         state.earned += c.points;
         state.recent.unshift({ date:'النهارده', name:c.title, meta:'شهادة معتمدة', pts:c.points, cat:'group' });
         toast('اتعمدت: ' + c.title + ' — ' + c.points + ' نقطة');
@@ -314,7 +312,7 @@ var EN = {
 "تطبيق بيجمع شهاداتك، ويحسب نقاطك على قواعد المجلس، ويقولك ناقصك كام قبل ما الدورة تخلص — قبل ما تتقفل في مشكلة تجديد.":"It gathers your certificates, scores them against the board's rules, and tells you exactly what is missing before the cycle ends.",
 "نسخة تجريبية كاملة على المتصفح — من غير بيانات حقيقية.":"A full demo in your browser, no real data.",
 "دورة 2022 – 2026":"Cycle 2022 – 2026","باقي 21 يوم":"21 days left","من 250 نقطة":"of 250 points",
-"153 نقطة باقية":"153 points left","مؤكدة":"confirmed","قيد المراجعة":"under review","سنين فيها نشاط":"years with activity",
+"153 نقطة باقية":"153 points left","مؤكدة":"confirmed","سنين فيها نشاط":"years with activity",
 "الأرقام اللي بتفرق":"The numbers that matter","قواعد الدورة":"Cycle rules","على مين؟":"in short",
 "الدورة خمس سنين، والحساب مش مجموع بسيط: كل نشاط ليه معامل وسقف، ولازم نشاط في 3 سنين على الأقل.":"A cycle runs five years. Each activity has a rate and a cap, and you need activity in at least 3 of the 5.",
 "الحد الأدنى":"Minimum","نقطة":"points","نقاط":"points","سنين":"years",
@@ -332,7 +330,7 @@ var EN = {
 "توزيع على الفئات":"Category breakdown",
 "تعليم جماعي، تعلّم ذاتي، تقويم — وتشوف نسبة كل فئة من إجمالي الدورة في نظرة واحدة.":"Group learning, self learning, assessment, each as a share of the whole cycle at a glance.",
 "تنبيه قبل الآخر":"A warning before the end",
-"تنبيه قبل نهاية الدورة بالناقص، وتنبيه تاني لأي شهادة قاعدة قيد المراجعة من غير سبب واضح.":"A warning before the cycle ends with what is missing, and another for any certificate stuck under review.",
+"تنبيه قبل نهاية الدورة بالناقص، وتنبيه تاني لأي شهادة ناقصة بياناتها.":"A warning before the cycle ends with what is missing, and another for any certificate missing a detail.",
 "ثلاث خطوات":"Three steps","وبس":"that is it","اختار تخصصك":"Pick your specialty",
 "كل تخصص ليه جدول نقاط مختلف. الطب البشري 250 نقطة، والصيدلة والتمريض ليهم جداولهم.":"Every specialty has its own table. Human medicine is 250 points; pharmacy and nursing have theirs.",
 "سجّل شهاداتك":"Log your certificates",
@@ -347,10 +345,10 @@ var EN = {
 "أحدث الأنشطة":"Latest activities","المنصات والمراكز المعتمدة":"Platforms and centres","طريقة حساب النقاط":"How points work","المراكز":"Centres","طريقة الحساب":"How it works",
 "مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته":"Conferences and workshops open now, plus what you logged","الجهات اللي نشاطها بيتحسب، مرتبة بالفئة":"Bodies whose activity counts, grouped by category","إزاي النقطة بتتحسب، والسقف بيقصّ إمتى":"How a point is counted, and when the cap bites",
 "جهة في الدليل":"bodies listed","الكل":"All","جهة":"bodies","متاح":"Open","حتى":"up to","نشاط متاح":"activities open","الجدول مش متاح":"Table not available",
-"آخر النشاطات المسجلة":"Recently logged","أضف شهادة":"Add certificate","شهادة":"certificates","محتسبة":"counted","صفر نقطة":"zero points",
+"آخر النشاطات المسجلة":"Recently logged","أضف شهادة":"Add certificate","شهادة":"certificates","صفر نقطة":"zero points",
 "المعادلة في 3 خطوات":"The maths in three steps","الفئات اللي بتتحسب":"Categories that count","جدول النشاط":"Activity table","مفيش جدول منشور للتخصص ده":"No table published for this specialty",
 "بداية الدورة":"Start of the cycle","ربع الطريق":"A quarter in","نص الطريق":"Halfway","قريب من التجديد":"Close to renewal","الدورة مكتملة":"Cycle complete",
-"ارفع صورة الشهادة":"Upload the certificate image","اسم الشهادة":"Certificate name","الجهة":"Provider","النقاط":"Points","وصف":"Description","إلغاء":"Cancel","إغلاق":"Close","اعتماد الشهادة":"Approve certificate","تفاصيل الشهادة":"Certificate details",
+"ارفع صورة الشهادة":"Upload the certificate image","اسم الشهادة":"Certificate name","الجهة":"Provider","النقاط":"Points","وصف":"Description","إلغاء":"Cancel","إغلاق":"Close","تفاصيل الشهادة":"Certificate details",
 
 "نسخة تجريبية للعرض. الحساب والكود بيتموا على المتصفح بس (مفيش سيرفر ولا إيميل حقيقي)، والأرقام قواعد استرشادية — راجع دايماً قواعد المجلس الأعلى للتخصصات الطبية قبل تجديد الترخيص.":"Demo only. Accounts and the code live in the browser (no server, no real email), and the figures are indicative. Always check the board's own rules before renewing a licence.",
 "اختار صفتك الأول — النقاط والسقوف بتختلف بين طبيب وصيدلي.":"Pick your role first. Points and caps differ between a doctor and a pharmacist.",
@@ -364,14 +362,14 @@ var EN = {
 "مالكش حساب؟":"No account yet?","حسابات جاهزة للتجربة:":"Demo accounts:",
 "حسابات جاهزة:":"Demo accounts:","كود النسخة التجريبية:":"Demo code:",
 "إجمالي":"Total","توزيع نقاطك حسب النوع":"Your points by category","هل استوفيت شرط المجلس؟":"Did you meet the board's condition?",
-"أقرب نشاط":"Next activity","احسبها":"Work it out","شهادات بانتظار المراجعة":"certificates under review",
+"أقرب نشاط":"Next activity","احسبها":"Work it out",
 
 "أهلا د. محمد":"Hi Dr. Mohamed",
 "طب بشري":"Medicine",
 "علاج طبيعي":"Physiotherapy",
 "دورتك 2022 – 2026":"Your cycle 2022 – 2026",
 "4 من 5":"4 of 5",
-"شهادة بانتظار المراجعة":"certificate awaiting review",
+
 "نقطة باقية قبل 31 ديسمبر":"points left before 31 December",
 "من نقاط الدورة":"of the cycle points",
 "تعلم ذاتي":"Self-learning",
@@ -400,18 +398,18 @@ var EN = {
 "مؤتمر أمراض الجلد السنوي":"Annual dermatology conference",
 "ورشة التحمل بالليزر":"Laser endurance workshop",
 "الكل":"All",
-"شهادة «مؤتمر السكر والغدد» قيد المراجعة":"Certificate \"Diabetes and endocrinology conference\" is under review",
+
 "مرفوعة من 5 أيام، والمجلس بيراجع الاعتماد المسبق للنشاط.":"Uploaded 5 days ago; the board is checking the activity's pre-approval.",
 "الويبنار مبيزيدش عن 50% من ساعاتك":"Webinars count for no more than 50% of your hours",
 "ده شرط المجلس في الطب البشري، والتطبيق بيحسبه معاك أول بأول.":"That is the board rule for Medicine, and the app keeps a running count.",
 "نشاط جديد في تخصصك":"New activity in your specialty",
 "مؤتمر القاهرة الدولي للباطنة، 18 ساعة معتمدة، والتسجيل بيقفل 30 ديسمبر.":"Cairo internal medicine conference, 18 accredited hours, registration closes 30 December.",
-"محتسبة":"Counted",
-"مرفوضة":"Rejected",
+
+
 "شهادة معتمدة":"Accredited certificate",
 "صفر نقطة":"0 points",
 "اعتماد":"Approve",
-"اللي محتسب، واللي لسه بيتراجع، والمرفوض":"Counted, pending review, and rejected",
+
 "تفاصيل النشاط":"Activity details",
 "احسب النقاط قبل ما ترفع الشهادة":"Work out the points before you upload the certificate",
 "حاجات محتاجة منك قرار قبل 31 ديسمبر":"Things that need your decision before 31 December",
@@ -446,7 +444,7 @@ var EN = {
 "اتعمدت: ":"Approved: ",
 "أُضيف: ":"Added: ",
 "أيوه. رصيدك ":"Yes. Your balance is ",
-"شهادة بانتظار المراجعة":"certificate awaiting review",
+
 "مؤكدة":"confirmed",
 "من نقاط الدورة":"of the cycle points",
 "سنين فيها نشاط":"years with activity",
