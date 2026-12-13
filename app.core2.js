@@ -267,7 +267,8 @@ function onSubmitCert(ev){
   if (!(pts > 0) || isNaN(pts)){ if (err) err.textContent = 'اكتب عدد النقاط، لازم تكون أكبر من صفر.'; return; }
   const type = val('fType');
   const c = { id:'c' + Date.now(), title:title, type:type, provider:(prov || 'جهة غير محددة'), date:'النهارده',
-              points:Math.round(pts), status:'recorded', desc:desc, img:state.tmpImg || null };
+              points:Math.round(pts), status:'recorded', desc:desc, img:state.tmpImg || null,
+              spec:state.spec };   /* the specialty it was registered under, fixed for good */
   state.certs.unshift(c);
   state.sheet = null; state.tmpImg = null;
   setView('certificates');
