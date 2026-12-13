@@ -379,7 +379,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .evt-meta{font-size:11.5px;color:var(--ink-3)}
 .evt-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
 .evt-pts{font-size:12px;color:var(--ink-2)}
-.sel-gov{max-width:190px;font-size:12.5px;padding:8px 11px;border-radius:12px;color:var(--ink-2);background:#fff}
+.sel-gov{flex:0 0 auto;max-width:168px;font-size:12.5px;padding:8px 11px;border-radius:12px;color:var(--ink-2);background:#fff}
 .evt-kind{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(13,148,136,.09);color:var(--accent);border:1px solid rgba(13,148,136,.16);white-space:nowrap}
 @media (max-width:1023px){ .evts{grid-template-columns:minmax(0,1fr)} .toolbar .muted{display:none} }
 
@@ -1037,14 +1037,14 @@ function feedItems(){
   const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const d = (n) => { const x = new Date(Date.now() + n*86400000); return x.getDate() + ' ' + M[x.getMonth()]; };
   return [
-    { id:'f1', type:'conf', kind:'مؤتمر', name:'مؤتمر القاهرة الدولي للباطنة', act:'m-int-conf', hours:18, date:d(6), place:'القاهرة', gov:'القاهرة', org:'جمعية الباطنة المصرية' },
-    { id:'f2', type:'course', kind:'ورشة عمل', name:'ورشة السونار التداخلية', act:'m-int-ws', hours:8, date:d(11), place:'الإسكندرية', gov:'الإسكندرية', org:'مركز التدريب الجامعي' },
-    { id:'f3', type:'course', kind:'ندوة', name:'ندوة الصدفية: ما بعد البيولوجي', act:'m-local-conf', hours:3, date:d(14), place:'أونلاين', gov:null, org:'الجمعية المصرية للجلد' },
-    { id:'f4', type:'research', kind:'مشاركة في بحث', name:'مشاركة في بحث: سجل قصور القلب', act:'m-int-pub', hours:0, date:d(19), place:'القاهرة', gov:'القاهرة', org:'الجمعية المصرية للقلب' },
-    { id:'f5', type:'conf', kind:'مؤتمر', name:'مؤتمر أمراض القلب التداخلية', act:'m-int-conf', hours:16, date:d(27), place:'الغردقة', gov:'البحر الأحمر', org:'جمعية القلب' },
-    { id:'f6', type:'course', kind:'دورة', name:'دورة ECG للممارسين', act:'m-int-ws', hours:6, date:d(3), place:'أونلاين', gov:null, org:'أكاديمية التدريب الطبي' },
-    { id:'f7', type:'conf', kind:'مؤتمر', name:'مؤتمر طنطا للجهاز الهضمي', act:'m-local-conf', hours:9, date:d(33), place:'طنطا', gov:'الغربية', org:'جامعة طنطا' },
-    { id:'f8', type:'course', kind:'دورة', name:'دورة التجميل غير الجراحي', act:'m-int-ws', hours:5, date:d(40), place:'المنصورة', gov:'الدقهلية', org:'كلية الطب — المنصورة' }
+    { id:'f1', type:'conf', kind:'مؤتمر', name:'مؤتمر القاهرة الدولي للباطنة', act:'m-int-conf', match:['conf'], hours:18, date:d(6), place:'القاهرة', gov:'القاهرة', org:'جمعية الباطنة المصرية' },
+    { id:'f2', type:'course', kind:'ورشة عمل', name:'ورشة السونار التداخلية', act:'m-int-ws', match:['ws','course'], hours:8, date:d(11), place:'الإسكندرية', gov:'الإسكندرية', org:'مركز التدريب الجامعي' },
+    { id:'f3', type:'course', kind:'ندوة', name:'ندوة الصدفية: ما بعد البيولوجي', act:'m-local-conf', match:['lecture','ws'], hours:3, date:d(14), place:'أونلاين', gov:null, org:'الجمعية المصرية للجلد' },
+    { id:'f4', type:'research', kind:'مشاركة في بحث', name:'مشاركة في بحث: سجل قصور القلب', act:'m-int-pub', match:['pub'], hours:0, date:d(19), place:'القاهرة', gov:'القاهرة', org:'الجمعية المصرية للقلب' },
+    { id:'f5', type:'conf', kind:'مؤتمر', name:'مؤتمر أمراض القلب التداخلية', act:'m-int-conf', match:['conf'], hours:16, date:d(27), place:'الغردقة', gov:'البحر الأحمر', org:'جمعية القلب' },
+    { id:'f6', type:'course', kind:'دورة', name:'دورة ECG للممارسين', act:'m-int-ws', match:['course','ws'], hours:6, date:d(3), place:'أونلاين', gov:null, org:'أكاديمية التدريب الطبي' },
+    { id:'f7', type:'conf', kind:'مؤتمر', name:'مؤتمر طنطا للجهاز الهضمي', act:'m-local-conf', match:['conf'], hours:9, date:d(33), place:'طنطا', gov:'الغربية', org:'جامعة طنطا' },
+    { id:'f8', type:'course', kind:'دورة', name:'دورة التجميل غير الجراحي', act:'m-int-ws', match:['course','ws'], hours:5, date:d(40), place:'المنصورة', gov:'الدقهلية', org:'كلية الطب — المنصورة' }
   ];
 }
 
@@ -1053,8 +1053,12 @@ function viewActivities(){
   const q = state.search.trim();
   const all = feedItems();
   const list = all.filter(it => (state.filter === 'all' || it.type === state.filter) && (state.gov === 'all' || it.gov === state.gov) && (!q || it.name.includes(q)));
+  const catOf = { conf:'group', course:'group', research:'self' };
+  const ruleFor = (it) => s.activities.find(x => x.id === it.act) ||
+    s.activities.find(x => (it.match || []).some(m => x.id.indexOf(m) > -1)) ||
+    s.activities.find(x => x.cat === (catOf[it.type] || 'group'));
   const cards = list.map(it => {
-    const a = s.activities.find(x => x.id === it.act);
+    const a = ruleFor(it);
     const c = a ? calcFor(a, it.hours || 1) : null;
     return '<article class="evt">' +
       '<div class="evt-top"><span class="evt-date">' + it.date + '</span><span class="evt-kind">' + it.kind + '</span></div>' +
@@ -1067,11 +1071,11 @@ function viewActivities(){
   return '<div class="stack view-in">' + specLabel() +
     '<div class="toolbar">' +
       '<label class="search">' + svg(I.search, 17) + '<input id="q" type="search" placeholder="دوّر على نشاط" value="' + esc(q) + '" aria-label="بحث في الأنشطة"></label>' +
+      '<select class="input sel-gov" id="gov" aria-label="فلترة حسب المحافظة">' + govOptions(state.gov, all) + '</select>' +
       '<div class="chips">' +
         '<button class="chip" data-chip="all" aria-pressed="' + (state.filter === 'all') + '">الكل</button>' +
         ACT_TYPES.map(t => '<button class="chip" data-chip="' + t.key + '" aria-pressed="' + (state.filter === t.key) + '">' + t.label + '</button>').join('') +
       '</div>' +
-      '<select class="input sel-gov" id="gov" aria-label="فلترة حسب المحافظة">' + govOptions(state.gov, all) + '</select>' +
       '<span class="muted" style="font-size:12px;margin-inline-start:auto">' + list.length + ' نشاط متاح</span>' +
     '</div>' +
     (cards ? '<div class="evts">' + cards + '</div>' : '<div class="empty"><b>مفيش نشاط بالفلتر ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع أو المحافظة.</span></div>') +
@@ -1847,4 +1851,4 @@ try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-  </html>
+         </html>
