@@ -36,7 +36,6 @@ const TITLES = {
   activities:['أحدث الأنشطة','مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته'],
   centers:['المنصات والمراكز المعتمدة','منصات مذكورة في صفحات المجلس، والفئات جاهزة لسجل الجهات'],
   calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والسقف بيقصّ إمتى'],
-  detail:['تفاصيل النشاط','احسب النقاط قبل ما ترفع الشهادة'],
   certificates:['شهاداتي','شهاداتك محفوظة عندك بنقاطها'],
   alerts:['التنبيهات','حاجات محتاجة منك قرار قبل 31 ديسمبر']
 };
@@ -96,7 +95,6 @@ window.addEventListener('resize', syncTabbarClear, {passive:true});
 function setView(key, opts){
   const changed = state.view !== key;
   state.view = key;
-  if (key !== 'detail') state.added = false;
   const t = TITLES[key] || TITLES.home;
   $('#ttl').textContent = (key === 'home') ? TITLES.homeName : t[0];
   $('#sub').textContent = t[1];
@@ -115,7 +113,6 @@ function setView(key, opts){
   renderSheet();
   revealInit(v);
   if (key === 'home') animateHome();
-  if (key === 'detail') animateDetail();
 }
 
 function render(){
@@ -123,7 +120,6 @@ function render(){
   if (state.view === 'activities') return viewActivities();
   if (state.view === 'centers') return viewCenters();
   if (state.view === 'calc') return viewCalc();
-  if (state.view === 'detail') return viewDetail();
   if (state.view === 'certificates') return viewCerts();
   return viewAlerts();
 }
@@ -451,55 +447,6 @@ function viewCenters(){
     '</section>' +
     '<div class="empty"><b>مفيش جهات منشورة ' + liName(spec().name) + '</b><span>المجلس مش بينشر سجل الجهات المعتمدة، ومش بنعرض أسماء من غير سجل. الفئات دي جاهزة أول ما ينشر.</span></div>' +
   '</div>';
-}
-
-function calcFor(a, hours){
-  if (a.unit === 'fixed') return { raw:a.fixed, pts:a.fixed, capped:false };
-  const raw = hours * a.rate;
-  const pts = a.cap ? Math.min(raw, a.cap) : raw;
-  return { raw:raw, pts:pts, capped: a.cap ? raw > a.cap : false };
-}
-
-function viewDetail(){
-  const s = spec();
-  const a = actById(state.picked) || s.activities[0];
-  if (!a) return '<div class="empty"><b>مفيش نشاط</b></div>';
-  const c = calcFor(a, state.hours);
-  return '<div class="stack view-in">' +
-    '<button class="back" data-back="1">' + svg(I.chev, 16) + '<span>رجوع للأنشطة</span></button>' +
-    '<div class="detail-grid">' +
-      '<section class="card panel">' +
-        '<div><span class="pill" style="background:' + CATS[a.cat].color + '1f;color:' + CATS[a.cat].color + '">' + CATS[a.cat].label + '</span></div>' +
-        '<h2>' + a.name + '</h2>' +
-        '<div class="kv"><span class="pill">' + a.rateLabel + '</span><span class="pill">' + a.capLabel + '</span></div>' +
-        (a.unit === 'hour'
-          ? '<div class="slider-head"><span>عدد الساعات</span><b id="hVal">' + state.hours + '</b></div>' +
-            '<input id="hRange" type="range" min="1" max="20" step="1" value="' + state.hours + '" aria-label="عدد الساعات">'
-          : '<p class="muted" style="font-size:13px">النشاط ده بنقاط ثابتة، مفيش ساعات تتحسب.</p>') +
-        '<div class="steps" id="calcSteps">' + stepsHTML(a, c) + '</div>' +
-      '</section>' +
-      '<section class="card panel">' +
-        '<h2>النتيجة</h2>' +
-        '<div class="step result"><span>النقاط اللي هتتحسب</span><b id="resultPts">' + fmt(c.pts) + ' نقطة</b></div>' +
-        (state.added
-          ? '<div class="status-card ok" style="padding:14px"><div class="s-head"><span class="s-ico">' + svg(I.check, 17) + '</span><h2 style="font-size:13.5px">اتضاف للنشاطات</h2></div><p style="font-size:12.5px">الرصيد بقى ' + state.earned + ' نقطة. الشهادة بتتسجل في شهاداتك بنقاطها.</p></div>' +
-            '<button class="btn ghost" data-nav="home">شوف رصيدك</button>'
-          : '<button class="btn" data-add="1">' + svg(I.plus, 17) + ' أضف النشاط</button>') +
-        '<p class="muted" style="font-size:11.5px;line-height:1.7">الأرقام دي من جدول المجلس للأطباء البشريين، والسقوف بتتقصّ تلقائيًا.</p>' +
-      '</section>' +
-    '</div>' +
-  '</div>';
-}
-
-function stepsHTML(a, c){
-  let out = '';
-  if (a.unit === 'hour'){
-    out += '<div class="step"><span>' + state.hours + ' ساعة × ' + a.rate + '</span><b>' + fmt(c.raw) + '</b></div>';
-    if (c.capped) out += '<div class="step cut"><span>السقف بيقصّ الناتج</span><b>' + a.cap + '</b></div>';
-  } else {
-    out += '<div class="step"><span>نقاط ثابتة للنشاط</span><b>' + a.fixed + '</b></div>';
-  }
-  return out;
 }
 
 const CAT_DESC = {
