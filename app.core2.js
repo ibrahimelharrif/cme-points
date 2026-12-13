@@ -75,6 +75,14 @@ function renderSheet(){
   const host = document.getElementById('sheetHost');
   if (!host) return;
   host.innerHTML = sheetHTML();
+  const pre = (state.sheet && state.sheet.type === 'add') ? state.sheet.preset : null;
+  if (pre){
+    const sel = document.getElementById('fType');
+    if (sel){
+      const hit = [...sel.options].find(o => o.value === pre);
+      if (hit){ sel.value = hit.value; sel.dispatchEvent(new Event('change', { bubbles:true })); }
+    }
+  }
   host.classList.toggle('on', !!state.sheet);
   document.body.classList.toggle('sheet-open', !!state.sheet);
   if (state.sheet && state.sheet.type === 'add'){
@@ -270,6 +278,8 @@ document.addEventListener('click', (e) => {
   if (reg){ state.sheet = null; renderSheet(); toast('التسجيل بيتم من صفحة الجهة — النسخة التجريبية مش بتسجل فعليًا'); return; }
   const addc = e.target.closest('[data-addcert]');
   if (addc){ state.sheet = { type:'add' }; state.tmpImg = null; renderSheet(); return; }
+  const addt = e.target.closest('[data-addtype]');
+  if (addt){ state.sheet = { type:'add', preset: addt.dataset.addtype }; state.tmpImg = null; renderSheet(); return; }
   const cert = e.target.closest('[data-cert]');
   if (cert){ state.sheet = { type:'cert', id:cert.dataset.cert }; renderSheet(); return; }
   const cc = e.target.closest('[data-ccat]');
