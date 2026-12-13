@@ -729,8 +729,8 @@ try{
     state.view = 'login';
   }
   const rv = routeFromHash();
-  if (!_sess && !state.signup){ state.view = 'login'; }
   if (rv) state.view = rv;
+  if (!_sess && !state.signup){ state.view = 'login'; }
   state.view = state.view || 'home';
   try{ history.replaceState({ v:state.view }, '', '#/' + state.view); }catch(e){}
   setView(state.view);
