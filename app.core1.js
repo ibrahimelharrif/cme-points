@@ -1,7 +1,8 @@
 function liName(n){ n = String(n||''); return n.indexOf('ال')===0 ? 'لل' + n.slice(2) : 'لـ' + n; }
 function certYears(){
   const cur = new Date().getFullYear();
-  const ys = [cur-4, cur-3, cur-2, cur-1, cur];
+  const cy = (typeof cycleYears === 'function') ? cycleYears() : null;
+  const ys = cy || [cur-4, cur-3, cur-2, cur-1, cur];
   const pts = {};
   state.certs.forEach(c => {
     const m = /(\d{4})/.exec(String(c.date || ''));
@@ -42,7 +43,7 @@ const NAV = [
 ];
 const TABS = ['home','activities','centers','calc','certificates'];
 const TITLES = {
-  home:['أهلا ' + SESS_NAME, 'دورة ' + CYCLE],
+  home:['أهلا ' + SESS_NAME, LICENCE ? 'دورة ' + CYCLE : 'تاريخ الترخيص مطلوب'],
   get homeName(){ return 'أهلا ' + displayName(); },
   activities:['أحدث الأنشطة','مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته'],
   centers:['المنصات والمراكز المعتمدة','منصات مذكورة في صفحات المجلس، والفئات جاهزة لسجل الجهات'],
@@ -256,7 +257,7 @@ function viewHome(){
   return '<div class="stack view-in">' + specLabel() + lvlRow() +
 
   '<section class="hero">' +
-    '<div class="hero-top"><span>دورتك ' + CYCLE + '</span><span class="pill">باقي ' + DAYS_LEFT + ' يوم</span></div>' +
+    '<div class="hero-top"><span>' + (LICENCE ? 'دورتك ' + CYCLE : 'حدد تاريخ إصدار ترخيصك') + '</span>' + (LICENCE ? '<span class="pill">باقي ' + DAYS_LEFT + ' يوم</span>' : '') + '</div>' +
     '<div class="hero-main"><b class="hero-num" id="heroNum" data-v="0">0</b><span class="hero-unit">من ' + total + ' نقطة</span></div>' +
     '<div class="bar"><i id="heroBar" style="width:0%"></i></div>' +
     '<div class="hero-foot"><span>' + remaining + ' نقطة باقية</span><span>' + pct + '%</span></div>' +
@@ -286,7 +287,7 @@ function viewHome(){
       '<div class="s-head"><span class="s-ico">' + sic(met ? 'board' : 'warn', 19) + '</span><h2>' + (met ? 'الشرط متحقق' : 'هل استوفيت شرط المجلس؟') + '</h2></div>' +
       '<p>' + (met
         ? 'أيوه. رصيدك ' + earned + ' نقطة من ' + total + '، والشرط متحقق قبل نهاية الدورة.'
-        : 'لسه. باقي <b>' + remaining + ' نقطة</b> قبل 31 ديسمبر، والمجلس بيطلب نشاط في 3 سنين على الأقل من الخمس — إنت عندك نشاط في ' + yearsOn + ' سنين.') + '</p>' +
+        : 'لسه. باقي <b>' + remaining + ' نقطة</b> قبل ' + (LICENCE ? cycleEndLabel() : 'نهاية الدورة') + '، والمجلس بيطلب نشاط في 3 سنين على الأقل من الخمس — إنت عندك نشاط في ' + yearsOn + ' سنين.') + '</p>' +
       '<p class="muted" style="font-size:11.5px">' + s.rule + '.</p>' +
       '<div><button class="btn sm" data-nav="activities">شوف الأنشطة اللي بتنقصك</button></div>' +
     '</section>' +
@@ -619,16 +620,33 @@ function ruleDetail(r, t){
     '</div>';
 }
 
+function licenceAsk(){
+  return '<section class="card calc-intro lic-ask">' +
+    '<div class="ch"><div><b>تاريخ إصدار ترخيص المزاولة</b><span>دورتك الخمس سنين بتبدأ من تاريخ إصدار الترخيص، مش من أول يناير.</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
+    '<div class="lic-row"><input type="date" id="licIn" class="lic-in" aria-label="تاريخ إصدار ترخيص المزاولة"><button class="btn sm" onclick="saveLicence()">احسب دورتي</button></div>' +
+    '<p class="muted tiny">مفيش سنين ولا دورة معروضة قبل ما تكتب التاريخ، عشان مفيش أرقام مخترعة.</p>' +
+  '</section>';
+}
+function saveLicence(){
+  var el = document.getElementById('licIn');
+  var v = (el && el.value) ? el.value : '';
+  if (!v) return;
+  try { localStorage.setItem('cme.licence', v); } catch(e){}
+  location.reload();
+}
 function viewCalc(){
   const key = state.spec;
   const s = spec();
   const t = ehcOf(key);
   const yearsOn = certYears().filter(y => y.p > 0).length;
-  const intro = '<section class="card calc-intro">' +
-    '<div class="ch"><div><b>' + (t && t.total ? t.total + ' نقطة في 5 سنين' : 'القواعد لسه مش منشورة') + '</b><span>' + ((t && t.cycle) || s.rule) + '</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
-    '<div class="yr">' + certYears().map(y => '<i class="' + (y.p > 0 ? 'on' : '') + '">' + y.y + '</i>').join('') + '</div>' +
-    '<p class="muted tiny">لازم نشاط في 3 سنين على الأقل من الخمس. عندك نشاط في ' + yearsOn + ' سنين.</p>' +
-  '</section>';
+  const intro = LICENCE
+    ? '<section class="card calc-intro">' +
+        '<div class="ch"><div><b>' + (t && t.total ? t.total + ' نقطة في 5 سنين' : 'القواعد لسه مش منشورة') + '</b><span>' + ((t && t.cycle) || s.rule) + '</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
+        '<div class="yr">' + certYears().map(y => '<i class="' + (y.p > 0 ? 'on' : '') + '">' + y.y + '</i>').join('') + '</div>' +
+        '<p class="muted tiny">السنة ' + cycleYearIndex() + ' من 5 · الدورة بتقفل ' + cycleEndLabel() + ' · بتقدم طلب التجديد قبل ' + renewalLabel() + ' (٦ شهور قبل الانتهاء).</p>' +
+        '<p class="muted tiny">لازم نشاط في 3 سنين على الأقل من الخمس. عندك نشاط في ' + yearsOn + ' سنين.</p>' +
+      '</section>'
+    : licenceAsk();
 
   if (!t || t.unpublished || !t.groups.length){
     return '<div class="stack view-in">' + specLabel() + intro +
@@ -954,4 +972,4 @@ function viewCerts(){
     '</section>' +
     tiles +
   '</div>';
-                                       }
+}
