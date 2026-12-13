@@ -580,7 +580,18 @@ function catOf(label){
 /* the categories come from the specialty's own page, in its order and its words */
 function allCats(key){
   const t = ehcOf(key);
-  return (t && t.cats) ? t.cats : [];
+  if (t && t.cats && t.cats.length) return t.cats;
+  /* no published model for this specialty yet: group its rows by activity type instead of
+     showing an empty tab */
+  const out = [];
+  ehcRows(key).forEach(r => {
+    const d = CAT_DEFS.find(x => x.re.test(r[0]));
+    if (!d) return;
+    let hit = out.find(x => x.key === d.key);
+    if (!hit){ hit = { key:d.key, label:d.label, attendable:d.attendable, why:d.why || '', delivery:'', rows:[] }; out.push(hit); }
+    hit.rows.push(r);
+  });
+  return out;
 }
 /* only the council terms that specialty's page genuinely does not have */
 function missingCats(key){
