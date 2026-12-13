@@ -366,8 +366,8 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .pips{display:flex;gap:5px;flex:none}
 .pips i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s var(--ease)}
 .pips i.on{background:var(--accent)}
-.hero-pills{display:inline-flex;align-items:center;gap:6px}
-.pill.streak{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.17);color:#fff}
+.streak-chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:#3a2a08;background:var(--amber);border-radius:99px;padding:3px 8px;flex:none}
+.streak-chip b{font-weight:700}
 
 /* ---------- events feed ---------- */
 .evts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -379,7 +379,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .evt-meta{font-size:11.5px;color:var(--ink-3)}
 .evt-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
 .evt-pts{font-size:12px;color:var(--ink-2)}
-@media (max-width:1023px){ .evts{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:1023px){ .evts{grid-template-columns:minmax(0,1fr)} .toolbar .muted{display:none} }
 
 /* ---------- centres ---------- */
 .ch{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -411,7 +411,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .certs-head .ch{align-items:center;flex-wrap:wrap}
 .certs-head .ch b{font-size:14.5px;display:block}
 .certs-head .ch span{font-size:11.5px;color:var(--ink-3)}
-.cert{display:flex;gap:12px;align-items:center;text-align:start;width:100%;padding:12px 14px;cursor:pointer;transition:transform .16s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
+.cert{display:flex;flex-direction:row;gap:12px;align-items:center;text-align:start;width:100%;padding:12px 14px;cursor:pointer;transition:transform .16s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
 .cert:hover{transform:translateY(-1px);box-shadow:var(--sh-hi);border-color:#d5dced}
 .cert-thumb{width:46px;height:46px;border-radius:13px;background:var(--line-2);display:grid;place-items:center;color:var(--ink-3);flex:none;overflow:hidden}
 .cert-thumb img{width:100%;height:100%;object-fit:cover}
@@ -844,7 +844,7 @@ function renderNav(){
   $('#nav').innerHTML = html;
   $('#tabbar').innerHTML = NAV.filter(n => TABS.indexOf(n.key) > -1).map(n =>
     '<button class="tab" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
-      '<span class="ico-wrap">' + sic(n.key, 21) + (n.key === 'alerts' ? badgeHtml : '') + '</span>' + '<span>' + n.label + '</span></button>').join('');
+      '<span class="ico-wrap">' + sic(n.key, 21) + '</span>' + '<span>' + n.short + '</span></button>').join('');
   syncTabbarClear();
 }
 
@@ -927,6 +927,7 @@ function lvlRow(){
   return '<div class="lvl">' +
     '<span class="lvl-ico">' + sic('badge', 18) + '</span>' +
     '<span class="lvl-main"><b>' + t.name + '</b><span>' + (t.next ? 'باقي ' + (t.next.at - t.pct) + '% على «' + t.next.name + '»' : 'خلصت الدورة، جدد الترخيص') + '</span></span>' +
+    '<span class="streak-chip">' + svg(I.flame, 12) + '<b>' + state.streak + '</b></span>' +
     '<span class="pips" aria-hidden="true">' + pips + '</span>' +
   '</div>';
 }
@@ -952,7 +953,7 @@ function viewHome(){
   return '<div class="stack view-in">' + specLabel() + lvlRow() +
 
   '<section class="hero">' +
-    '<div class="hero-top"><span>دورتك ' + CYCLE + '</span><span class="hero-pills"><span class="pill streak">' + svg(I.flame, 12) + ' ' + state.streak + ' يوم متتابع</span><span class="pill">باقي ' + DAYS_LEFT + ' يوم</span></span></div>' +
+    '<div class="hero-top"><span>دورتك ' + CYCLE + '</span><span class="pill">باقي ' + DAYS_LEFT + ' يوم</span></div>' +
     '<div class="hero-main"><b class="hero-num" id="heroNum" data-v="0">0</b><span class="hero-unit">من ' + total + ' نقطة</span></div>' +
     '<div class="bar"><i id="heroBar" style="width:0%"></i></div>' +
     '<div class="hero-foot"><span>' + remaining + ' نقطة باقية</span><span>' + pct + '%</span></div>' +
