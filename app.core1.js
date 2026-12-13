@@ -1,3 +1,4 @@
+try{ if(!localStorage.getItem('cme.session')){ location.replace('auth.html'); } }catch(e){}
 function liName(n){ n = String(n||''); return n.indexOf('ال')===0 ? 'لل' + n.slice(2) : 'لـ' + n; }
 function certYears(){
   const cur = new Date().getFullYear();
