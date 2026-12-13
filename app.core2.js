@@ -155,7 +155,7 @@ function renderSheet(){
 
 function viewAlerts(){
   const alerts = [
-    { tone:'danger', ico:I.alert, title:'باقي ' + DAYS_LEFT + ' يوم على نهاية دورتك', body:'الدورة بتقفل 31 ديسمبر 2026، وناقصك ' + Math.max(0, (spec().total||0) - certTotals().earned) + ' نقطة.' },
+    { tone:'danger', ico:I.alert, title:'باقي ' + DAYS_LEFT + ' يوم على نهاية دورتك', body:'الدورة بتقفل ' + (LICENCE ? cycleEndLabel() : 'نهاية الدورة') + '، وناقصك ' + Math.max(0, (spec().total||0) - certTotals().earned) + ' نقطة.' },
     { tone:'tip', ico:I.clock, title:'الويبنار مبيزيدش عن 50% من ساعاتك', body:'ده شرط المجلس في الطب البشري، والتطبيق بيحسبه معاك أول بأول.' },
     { tone:'note', ico:I.cal, title:'نشاط جديد في تخصصك', body:'مؤتمر القاهرة الدولي للباطنة، 18 ساعة معتمدة، والتسجيل بيقفل 30 ديسمبر.' }
   ];
