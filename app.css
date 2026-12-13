@@ -799,7 +799,7 @@ html[data-theme="white"] .ico3d{filter:hue-rotate(48deg) saturate(.28)}
 html[data-theme="pink"] .ico3d{filter:hue-rotate(158deg) saturate(.85)}
 html[data-theme="sky"] .ico3d{filter:hue-rotate(33deg) saturate(.95)}
 /* palette popover, opened from the DrPoints mark */
-.sw-pop{position:absolute;top:calc(100% + 8px);inset-inline-start:auto;inset-inline-end:0;z-index:60;display:none;gap:8px;align-items:center;
+.sw-pop{position:fixed;top:0;left:0;right:auto;z-index:60;display:none;gap:8px;align-items:center;
   padding:8px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);
   box-shadow:0 18px 40px -24px rgba(15,23,42,.55)}
 .sw-pop.on{display:flex;animation:swpop .18s var(--ease)}
