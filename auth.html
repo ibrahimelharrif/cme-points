@@ -807,6 +807,10 @@ function viewLogin(){
   );
 }
 
+/* every fresh entry into the auth page starts at the first step: a draft only
+   resumes inside the same signup attempt, never across visits */
+try{ sessionStorage.removeItem('cme.pending'); }catch(e){}
+
 /* ---------- router ---------- */
 function route(){
   const h = (location.hash || '#/').replace(/^#/, '');
