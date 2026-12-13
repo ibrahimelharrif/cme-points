@@ -686,6 +686,14 @@ document.addEventListener('change', function(e){
   else if (t.id === 'cgov'){ state.centerGov = t.value; setView('centers', { animate:false }); }
 });
 var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click', toggleLang);
+var _mascot=document.querySelector('.top-brand'); if(_mascot){ _mascot.setAttribute('role','button'); _mascot.setAttribute('tabindex','0'); _mascot.setAttribute('aria-label','الثيم'); _mascot.addEventListener('click', function(e){ e.preventDefault(); togglePalette(); }); }
+document.addEventListener('click', function(e){
+  var pop = document.getElementById('swPop');
+  if (!pop || !pop.classList.contains('on')) return;
+  if (pop.contains(e.target)) return;
+  if (e.target.closest && e.target.closest('.top-brand')) return;
+  pop.classList.remove('on');
+});
 ['logoutBtn','logoutBtn2'].forEach(function(id){
   var b = document.getElementById(id);
   if (b) b.addEventListener('click', function(){
@@ -713,17 +721,23 @@ try{
   const whoSub = document.querySelector('.who span'); if (whoSub) whoSub.textContent = spec().name;
 }catch(e){}
 try{
-  if ((location.hash || '').replace(/^#\/?/, '') === 'signup'){
+  var _h = (location.hash || '').replace(/^#\/?/, '');
+  var _sess = null; try{ _sess = JSON.parse(localStorage.getItem('cme.session') || 'null'); }catch(e){}
+  if (_h === 'signup'){
     state.signup = true; state.accStep = 1; state.accDraft = {}; state.view = 'account';
+  } else if (!_sess){
+    state.view = 'login';
   }
   const rv = routeFromHash();
+  if (!_sess && !state.signup){ state.view = 'login'; }
   if (rv) state.view = rv;
   state.view = state.view || 'home';
   try{ history.replaceState({ v:state.view }, '', '#/' + state.view); }catch(e){}
   setView(state.view);
 }catch(e){ console.error('boot', e); }
 window.addEventListener('popstate', function(){
-  const v = routeFromHash() || 'home';
+  var _s2 = null; try{ _s2 = JSON.parse(localStorage.getItem('cme.session') || 'null'); }catch(e){}
+  const v = _s2 ? (routeFromHash() || 'home') : 'login';
   window.__histNav = true;
   try{ setView(v, { animate:false }); }catch(e){ console.error('pop', e); }
 });
