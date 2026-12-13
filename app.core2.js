@@ -264,6 +264,13 @@ document.addEventListener('click', (e) => {
   const rule = e.target.closest('[data-rule]');
   if (rule){
     // toggle in place: no re-render, no scroll change, no motion of any kind
+    // if the tab is still animating in, stop it dead so a tap never runs with motion
+    const vw = document.getElementById('view');
+    if (vw){
+      vw.classList.remove('view-in');
+      vw.querySelectorAll('.view-in').forEach(n => n.classList.remove('view-in'));
+      vw.getAnimations({ subtree:true }).forEach(a => { if (a.playState === 'running') a.cancel(); });
+    }
     const id = rule.dataset.rule;
     const wasOpen = rule.getAttribute('aria-expanded') === 'true';
     const shut = (b) => {
