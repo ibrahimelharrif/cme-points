@@ -808,7 +808,24 @@ const $ = (s) => document.querySelector(s);
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 const SESS = (function(){ try { return JSON.parse(localStorage.getItem('cme.session') || 'null'); } catch(e){ return null; } })();
-const SESS_NAME = (SESS && SESS.name) ? SESS.name : 'د. محمد';
+function accountName(){
+  try{
+    const sess = JSON.parse(localStorage.getItem('cme.session') || 'null');
+    if (sess && sess.name) return sess.name;
+    if (sess && sess.email){
+      const list = JSON.parse(localStorage.getItem('cme.accounts') || '[]');
+      const a = list.find(x => x && x.email === sess.email);
+      if (a && a.name) return a.name;
+    }
+  }catch(e){}
+  return '';
+}
+function displayName(){
+  const raw = String(accountName() || '').replace(/^\s*د\.?\s*/, '').trim();
+  if (!raw) return 'د. محمد';
+  return state.spec === 'nursing' ? raw : 'د. ' + raw;
+}
+const SESS_NAME = displayName();
 
 const NAV = [
   { key:'home', label:'الرئيسية', short:'الرئيسية', icon:I.home },
@@ -821,6 +838,7 @@ const NAV = [
 const TABS = ['home','activities','centers','calc','certificates'];
 const TITLES = {
   home:['أهلا ' + SESS_NAME, 'دورة ' + CYCLE],
+  get homeName(){ return 'أهلا ' + displayName(); },
   activities:['أحدث الأنشطة','مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته'],
   centers:['المنصات والمراكز المعتمدة','الجهات اللي نشاطها بيتحسب، مرتبة بالفئة'],
   calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والسقف بيقصّ إمتى'],
@@ -886,7 +904,7 @@ function setView(key, opts){
   state.view = key;
   if (key !== 'detail') state.added = false;
   const t = TITLES[key] || TITLES.home;
-  $('#ttl').textContent = t[0];
+  $('#ttl').textContent = (key === 'home') ? TITLES.homeName : t[0];
   $('#sub').textContent = t[1];
   renderNav();
   const v = $('#view');
@@ -1270,7 +1288,7 @@ function evtSheetHTML(){
       '<div class="sheet-h"><b>' + it.name + '</b><span class="evt-kind">' + it.kind + '</span></div>' +
       '<div class="sheet-meta">' + it.org + '</div>' +
       '<div class="evt-facts">' +
-        fact('المكان', it.place + (it.gov ? ' · ' + it.gov : '')) +
+        fact('المكان', (it.gov && it.gov !== it.place) ? it.place + ' · ' + it.gov : it.place) +
         fact('التاريخ', it.date) +
         fact('المدة', it.hours ? it.hours + ' ساعة' : 'مش مرتبط بساعات') +
         fact('النقاط', c ? 'حتى ' + fmt(c.pts) + ' نقطة' : 'الجدول مش متاح للتخصص ده') +
@@ -1879,7 +1897,7 @@ try{
   }catch(e){}
   const sessSpec = (sess && sess.spec) || (acc && acc.spec) || null;
   if (sessSpec && SPECIALTIES.some(x => x.key === sessSpec)) state.spec = sessSpec;
-  const sessName = (sess && sess.name) || (acc && acc.name) || null;
+  const sessName = displayName();
   if (sessName){
     const who = document.querySelector('.who b'); if (who) who.textContent = sessName;
     const av = document.querySelector('.avatar'); if (av) av.textContent = sessName.replace(/^د\.?\s*/, '').slice(0, 1) || 'م';
@@ -1891,4 +1909,4 @@ try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-  </html>
+        </html>
