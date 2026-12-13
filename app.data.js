@@ -292,9 +292,7 @@ const state = {
   centerGov:'all',
   sheet:null,
   tmpImg:null,
-  earned:97,
   years:[{y:2022,p:12},{y:2023,p:34},{y:2024,p:41},{y:2025,p:10},{y:2026,p:0}],
-  cats:{ group:62, self:25, assessment:10 },
   certs:[
     { id:'c1', type:'مؤتمر دولي', title:'مؤتمر الجمعية المصرية للقلب', provider:'الجمعية المصرية للقلب', date:'مارس 2025', points:24, status:'recorded', desc:'حضور 12 ساعة في المؤتمر السنوي، منها جلستان عن قصور القلب. النقاط اتقصّت على سقف المؤتمر.' },
     { id:'c2', type:'ورشة محلية', title:'ورشة عمل محلية: أساسيات السونار', provider:'مستشفى طنطا الجامعي', date:'أغسطس 2025', points:12, status:'recorded', desc:'ورشة عملية 6 ساعات، والتقييم في آخر الورشة كان جزء من الاعتماد.' },
