@@ -25,7 +25,9 @@ function viewSignup(){
       '<h1>بياناتك</h1><p class="lead">'+(SPEC_LABEL[p.spec] || '')+' — الإيميل والباسورد للدخول بعد كده.</p>' + dots +
       '<div class="field"><label for="name">الاسم</label><input class="input" id="name" value="'+esc(nameVal)+'" placeholder="'+(nurse ? 'الاسم' : 'د. محمد')+'" autocomplete="name"></div>' +
       '<div class="field"><label for="email">الإيميل</label><input class="input" id="email" type="email" dir="ltr" value="'+esc(p.email||'')+'" placeholder="you@example.com" autocomplete="email"></div>' +
-      '<div class="field"><label for="pass">الباسورد</label><input class="input" id="pass" type="password" dir="ltr" value="'+esc(p.pass||'')+'" placeholder="8 حروف على الأقل" autocomplete="new-password"></div>' +
+      '<div class="field"><label for="phone">رقم الموبايل</label><input class="input" id="phone" type="tel" dir="ltr" value="'+esc(p.phone||'')+'" placeholder="01xxxxxxxxx" autocomplete="tel" inputmode="tel"><div class="f-err" id="fe-phone"></div></div>' +
+      '<div class="field"><label for="lic">تاريخ إصدار ترخيص المزاولة</label><input class="input" id="lic" type="date" lang="ar" value="'+esc(p.lic||'')+'"><div class="f-err" id="fe-lic"></div></div>' +
+      '<div class="field"><label for="pass">الباسورد</label><input class="input" id="pass" type="password" dir="ltr" value="'+esc(p.pass||'')+'" placeholder="8 حروف على الأقل" autocomplete="new-password"><div class="f-err" id="fe-pass"></div></div>' +
       '<div class="err" id="err"></div>' +
       '<button class="btn btn-primary btn-block" id="next2" style="margin-top:20px">كمّل التسجيل</button>' +
       '<p class="auth-foot"><a href="#/signup" id="back1">رجوع</a></p>'
@@ -105,17 +107,41 @@ function bindSignup(){
   }
   if (p.step === 2){
     $('#back1').addEventListener('click', (ev) => { ev.preventDefault(); store.setPending({ spec: p.spec, step: 1 }); route(); });
+    const setFieldErr = (id, msg) => {
+      const inp = $('#' + id), box = inp ? inp.closest('.field') : null, e = $('#fe-' + id);
+      if (box) box.classList.toggle('bad', !!msg);
+      if (e) e.textContent = msg || '';
+    };
+    ['name','email','phone','lic','pass'].forEach(id => {
+      const inp = $('#' + id);
+      if (inp) inp.addEventListener('input', () => setFieldErr(id, ''));
+    });
     $('#next2').addEventListener('click', () => {
       let name = $('#name').value.trim();
       if (p.spec === 'nursing') name = name.replace(/^د\.?\s*/, '').trim();
       else if (name && !/^د\.?\s/.test(name)) name = 'د. ' + name;
       const email = $('#email').value.trim().toLowerCase();
       const pass = $('#pass').value;
-      if (name.length < 2) return showErr('اكتب اسمك.');
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showErr('الإيميل مش صحيح.');
-      if (pass.length < 8) return showErr('الباسورد 8 حروف على الأقل.');
-      if (store.find(email)) return showErr('الإيميل ده مستخدم بالفعل. جرّب تسجيل الدخول.');
-      store.setPending({ spec: p.spec, step: 3, name, email, pass });
+      const phone = ($('#phone').value || '').replace(/[\s\-()]/g, '');
+      const lic = $('#lic').value;
+      const e = $('#err'); if (e) e.classList.remove('on');
+      let bad = false, first = null;
+      const fail = (id, msg) => { setFieldErr(id, msg); if (!bad) first = $('#' + id); bad = true; };
+      if (name.length < 2) fail('name', 'اكتب اسمك.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fail('email', 'الإيميل مش صحيح، مثال: name@example.com');
+      else if (store.find(email)) fail('email', 'الإيميل ده مستخدم بالفعل. جرّب تسجيل الدخول.');
+      if (!phone) fail('phone', 'اكتب رقم الموبايل.');
+      else if (!/^(?:\+?20|0)?1[0125]\d{8}$/.test(phone)) fail('phone', 'رقم مصري، ١١ رقم ويبدأ بـ 01.');
+      if (!lic) fail('lic', 'تاريخ إصدار الترخيص مطلوب، والنقاط بتتحسب منه.');
+      else {
+        const d = new Date(lic + 'T00:00:00'), now = new Date();
+        if (isNaN(d.getTime())) fail('lic', 'التاريخ مش مفهوم.');
+        else if (d.getTime() > now.getTime()) fail('lic', 'التاريخ في المستقبل، اكتب تاريخ إصدار الترخيص.');
+        else if (d.getFullYear() < 1960) fail('lic', 'التاريخ قديم بشكل غير منطقي، راجع سنة الإصدار.');
+      }
+      if (pass.length < 8) fail('pass', 'الباسورد ٨ حروف على الأقل.');
+      if (bad){ if (first && first.focus) first.focus(); return; }
+      store.setPending({ spec: p.spec, step: 3, name, email, pass, phone, lic });
       route();
     });
   }
@@ -126,13 +152,14 @@ function bindSignup(){
     $('#verify').addEventListener('click', () => {
       const code = ($('#code').value || '').replace(/\D/g,'');
       if (code !== DEMO_CODE) return showErr('الكود مش صح. الكود التجريبي ظاهر فوق.');
-      const acc = { name: p.name, email: p.email, pass: p.pass, spec: p.spec };
+      const acc = { name: p.name, email: p.email, pass: p.pass, spec: p.spec, phone: p.phone || '', licence: p.lic || '' };
       const list = store.accounts().filter(a => a.email !== acc.email);
       list.push(acc);
       store.save(list);
       store.signIn(acc);
+      try{ if (acc.licence) localStorage.setItem('cme.licence', acc.licence); }catch(e){}
       sessionStorage.removeItem('cme.pending');
-      location.href = 'app.html';
+      location.href = 'app.html#/home';
     });
     input && input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('#verify').click(); });
   }
@@ -145,7 +172,8 @@ function bindLogin(){
     const acc = store.find(email);
     if (!acc || acc.pass !== pass) return showErr('الإيميل أو الباسورد مش صح. الحسابات الجاهزة ظاهرة فوق.');
     store.signIn(acc);
-    location.href = 'app.html';
+    try{ if (acc.licence) localStorage.setItem('cme.licence', acc.licence); }catch(e){}
+    location.href = 'app.html#/home';
   };
   $('#login').addEventListener('click', go);
   $('#pass').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') go(); });
@@ -153,7 +181,8 @@ function bindLogin(){
     const acc = store.find(b.dataset.demo);
     if (!acc) return showErr('الحساب التجريبي مش متاح، جرّب تكتب الإيميل والباسورد.');
     store.signIn(acc);
-    location.href = 'app.html';
+    try{ if (acc.licence) localStorage.setItem('cme.licence', acc.licence); }catch(e){}
+    location.href = 'app.html#/home';
   }));
 }
 
