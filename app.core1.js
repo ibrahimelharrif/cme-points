@@ -684,7 +684,7 @@ function accValidate3(){
 }
 function accCard(inner, step){
   var dots = '<div class="acc-dots"><i class="' + (step>=1?'on':'') + '"></i><i class="' + (step>=2?'on':'') + '"></i><i class="' + (step>=3?'on':'') + '"></i></div>';
-  return '<section class="card">' + dots + inner + '</section>';
+  return '<section class="card acc-card">' + dots + inner + '</section>';
 }
 function viewAccount(){
   const lic = LICENCE || '';
@@ -723,11 +723,11 @@ function viewAccount(){
     ['رقم الموبايل', accountPhone() ? '<span dir="ltr">' + esc(accountPhone()) + '</span>' : '—']
   ];
   return '<div class="stack view-in">' + specLabel() +
-    '<section class="card">' +
+    '<section class="card acc-card">' +
       '<div class="card-head"><h2>بياناتك</h2></div>' +
       rows.map(function(r){ return '<div class="acc-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') +
     '</section>' +
-    '<section class="card">' +
+    '<section class="card acc-card">' +
       '<div class="card-head"><h2>تاريخ إصدار ترخيص المزاولة</h2></div>' +
       '<p class="muted tiny">تاريخك المسجل: ' + fmtDate(licDate()) + '</p>' +
       '<div class="lic-row"><input type="date" id="licIn" class="lic-in" lang="ar" value="' + lic + '"><button class="btn sm" onclick="saveLicence()">احفظ</button></div>' +
