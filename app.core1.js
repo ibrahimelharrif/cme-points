@@ -506,7 +506,7 @@ const CAT_DEFS = [
   { key:'conf',     label:'مؤتمرات',              attendable:true,  re:/مؤتمر/ },
   { key:'workshop', label:'ورش عمل',              attendable:true,  re:/ورش/ },
   { key:'sciDay',   label:'أيام علمية',           attendable:true,  re:/يوم علمي/ },
-  { key:'elearn',   label:'تعلم إلكتروني',        attendable:false, re:/تعلم إلكتروني|إلكتروني|ويبينار/,
+  { key:'elearn',   label:'تعلم إلكتروني',        attendable:false, re:/تعلم إلكتروني|دورة إلكترونية|ويبينار/,
     why:'دورة أو ويبينار أونلاين. بيتحسب بشهادته، مش بتحضره في مكان.' },
   { key:'course',   label:'دورات',                attendable:true,  re:/دور/ },
   { key:'lecture',  label:'محاضرات',              attendable:true,  re:/محاضر/ },
