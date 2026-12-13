@@ -543,9 +543,9 @@ textarea.input{resize:vertical;min-height:64px}
 .tile b{font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .tile span{font-size:12px;color:var(--ink-2)}
 .tile.lav,.tile.sky{background:#F2F6F7;color:var(--ink)}
-.tile.mint{background:#0B5F58;border-color:transparent;color:#fff}
+.tile.mint{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:28px;color:#fff;backdrop-filter:blur(16px) saturate(140%);box-shadow:0 26px 52px -34px rgba(2,20,20,.6), inset 0 1px 0 rgba(255,255,255,.18)}
 .tile.mint b{color:#fff}
-.tile.mint span{color:rgba(255,255,255,.9)}
+.tile.mint span{color:rgba(255,255,255,.92)}
 .tile.mint .t-ico{background:none;color:#fff}
 .card{border-radius:26px;border:1px solid rgba(15, 23, 42,.09);background:#fff;box-shadow:var(--sh)}
 .card-head h2{font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.15}
