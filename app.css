@@ -568,7 +568,7 @@ textarea.input{resize:vertical;min-height:64px}
 .btn.ghost:hover{background:#fff;filter:none;box-shadow:0 1px 2px rgba(15, 23, 42,.08),0 14px 28px -12px rgba(15, 23, 42,.3)}
 .chip{border-radius:99px;border-color:rgba(15, 23, 42,.14)}
 .chip:hover{border-color:rgba(15, 23, 42,.3)}
-.chip[aria-pressed="true"]{background:#0B5F58;border-color:#0B5F58;color:#fff}
+.chip[aria-pressed="true"]{background:#0B5F58;border-color:#fff;color:#fff;box-shadow:0 0 0 2px rgba(11,95,88,.45)}
 .search{border-radius:99px;border-color:rgba(15, 23, 42,.14)}
 .status-card.warn{background:#fdf7ea;border-color:#f0e2c2}
 .status-card.ok{background:linear-gradient(180deg,#EFFAF8,#e3f4ec);border-color:#C7F0EA}
