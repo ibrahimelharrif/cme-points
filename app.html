@@ -378,6 +378,9 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .evt-pts{font-size:12px;color:var(--ink-2);white-space:nowrap}
 .sel-gov{flex:0 0 auto;max-width:168px;font-size:12.5px;padding:8px 11px;border-radius:12px;color:var(--ink-2);background:#fff}
 .evt{cursor:pointer}
+.type-hint{font-size:12px;color:var(--ink-3);margin-top:6px;min-height:16px}
+.evt-rules{display:grid;gap:6px;margin:2px 0 10px;font-size:12px;color:var(--ink-3)}
+.evt-rules span{padding:7px 10px;border:1px solid var(--line-2);border-radius:10px}
 .evt-facts{display:grid;gap:0;margin:12px 0 6px}
 .fact{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px;padding:10px 0;border-bottom:1px solid var(--line-2)}
 .fact:last-child{border-bottom:0}
@@ -1255,14 +1258,14 @@ function feedItems(){
   const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const d = (n) => { const x = new Date(Date.now() + n*86400000); return x.getDate() + ' ' + M[x.getMonth()]; };
   return [
-    { id:'f1', type:'conf', kind:'مؤتمر', name:'مؤتمر القاهرة الدولي للباطنة', act:'m-int-conf', match:['conf'], hours:18, date:d(6), place:'القاهرة', gov:'القاهرة', org:'جمعية الباطنة المصرية' },
-    { id:'f2', type:'course', kind:'ورشة عمل', name:'ورشة السونار التداخلية', act:'m-int-ws', match:['ws','course'], hours:8, date:d(11), place:'الإسكندرية', gov:'الإسكندرية', org:'مركز التدريب الجامعي' },
-    { id:'f3', type:'course', kind:'ندوة', name:'ندوة الصدفية: ما بعد البيولوجي', act:'m-local-conf', match:['lecture','ws'], hours:3, date:d(14), place:'أونلاين', gov:null, org:'الجمعية المصرية للجلد' },
-    { id:'f4', type:'research', kind:'مشاركة في بحث', name:'مشاركة في بحث: سجل قصور القلب', act:'m-int-pub', match:['pub'], hours:0, date:d(19), place:'القاهرة', gov:'القاهرة', org:'الجمعية المصرية للقلب' },
-    { id:'f5', type:'conf', kind:'مؤتمر', name:'مؤتمر أمراض القلب التداخلية', act:'m-int-conf', match:['conf'], hours:16, date:d(27), place:'الغردقة', gov:'البحر الأحمر', org:'جمعية القلب' },
-    { id:'f6', type:'course', kind:'دورة', name:'دورة ECG للممارسين', act:'m-int-ws', match:['course','ws'], hours:6, date:d(3), place:'أونلاين', gov:null, org:'أكاديمية التدريب الطبي' },
-    { id:'f7', type:'conf', kind:'مؤتمر', name:'مؤتمر طنطا للجهاز الهضمي', act:'m-local-conf', match:['conf'], hours:9, date:d(33), place:'طنطا', gov:'الغربية', org:'جامعة طنطا' },
-    { id:'f8', type:'course', kind:'دورة', name:'دورة التجميل غير الجراحي', act:'m-int-ws', match:['course','ws'], hours:5, date:d(40), place:'المنصورة', gov:'الدقهلية', org:'كلية الطب — المنصورة' }
+    { id:'f1', kind:'conf', name:'مؤتمر القاهرة الدولي للباطنة', hours:18, date:d(6), place:'القاهرة', gov:'القاهرة', org:'جمعية الباطنة المصرية' },
+    { id:'f2', kind:'workshop', name:'ورشة السونار التداخلية', hours:8, date:d(11), place:'الإسكندرية', gov:'الإسكندرية', org:'مركز التدريب الجامعي' },
+    { id:'f3', kind:'seminar', name:'ندوة الصدفية: ما بعد البيولوجي', hours:3, date:d(14), place:'أونلاين', gov:null, org:'الجمعية المصرية للجلد' },
+    { id:'f5', kind:'conf', name:'مؤتمر أمراض القلب التداخلية', hours:16, date:d(27), place:'الغردقة', gov:'البحر الأحمر', org:'جمعية القلب' },
+    { id:'f6', kind:'course', name:'دورة ECG للممارسين', hours:6, date:d(3), place:'أونلاين', gov:null, org:'أكاديمية التدريب الطبي' },
+    { id:'f7', kind:'conf', name:'مؤتمر طنطا للجهاز الهضمي', hours:9, date:d(33), place:'طنطا', gov:'الغربية', org:'جامعة طنطا' },
+    { id:'f8', kind:'course', name:'دورة التجميل غير الجراحي', hours:5, date:d(40), place:'المنصورة', gov:'الدقهلية', org:'كلية الطب — المنصورة' },
+    { id:'f9', kind:'lecture', name:'محاضرة: إدارة الضغط في العيادة', hours:2, date:d(21), place:'أونلاين', gov:null, org:'الجمعية المصرية لارتفاع الضغط' }
   ];
 }
 
@@ -1276,16 +1279,17 @@ function ruleForItem(s, it){
 function viewActivities(){
   const s = spec();
   const q = state.search.trim();
-  const all = feedItems();
-  const list = all.filter(it => (state.filter === 'all' || it.type === state.filter) && (state.gov === 'all' || it.gov === state.gov) && (!q || it.name.includes(q)));
+  const kinds = attendKinds(state.spec);
+  if (state.filter !== 'all' && kinds.indexOf(state.filter) < 0) state.filter = 'all';
+  const all = feedItems().filter(it => kinds.indexOf(it.kind) > -1);
+  const list = all.filter(it => (state.filter === 'all' || it.kind === state.filter) && (state.gov === 'all' || it.gov === state.gov) && (!q || it.name.includes(q)));
   const cards = list.map(it => {
-    const row = ehcRowFor(state.spec, it);
-    const c = row ? { pts:row[1], cap:row[2] } : null;
+    const rows = rowsOfKind(state.spec, it.kind);
     return '<article class="evt" data-evt="' + it.id + '" role="button" tabindex="0" aria-label="' + it.name + '">' +
-      '<div class="evt-top"><span class="evt-date">' + it.date + '</span><span class="evt-kind">' + it.kind + '</span></div>' +
+      '<div class="evt-top"><span class="evt-date">' + it.date + '</span><span class="evt-kind">' + KIND_LABEL[it.kind] + '</span></div>' +
       '<b>' + it.name + '</b>' +
       '<span class="evt-meta">' + it.org + ' · ' + it.place + (it.hours ? ' · ' + it.hours + ' ساعة' : '') + '</span>' +
-      '<div class="evt-foot"><span class="evt-pts">' + (c ? c.pts + ' · ' + c.cap : 'الجدول مش متاح') + '</span>' +
+      '<div class="evt-foot"><span class="evt-pts">' + rateSummary(rows) + '</span>' +
       '<span class="evt-more">' + svg(I.chev, 15) + '</span></div>' +
     '</article>';
   }).join('');
@@ -1295,7 +1299,7 @@ function viewActivities(){
       '<select class="input sel-gov" id="gov" aria-label="فلترة حسب المحافظة">' + govOptions(state.gov, all) + '</select>' +
       '<div class="chips">' +
         '<button class="chip" data-chip="all" aria-pressed="' + (state.filter === 'all') + '">الكل</button>' +
-        ACT_TYPES.map(t => '<button class="chip" data-chip="' + t.key + '" aria-pressed="' + (state.filter === t.key) + '">' + t.label + '</button>').join('') +
+        attendKinds(state.spec).map(k => '<button class="chip" data-chip="' + k + '" aria-pressed="' + (state.filter === k) + '">' + KIND_LABEL[k] + '</button>').join('') +
       '</div>' +
     '</div>' +
     '<div class="feed-count">' + list.length + ' نشاط متاح</div>' +
@@ -1420,6 +1424,37 @@ function ehcRows(key){
   if (!t || !t.groups) return [];
   return t.groups.reduce((a, g) => a.concat(g.rows), []);
 }
+const KIND_LABEL = { conf:'مؤتمرات', workshop:'ورش عمل', course:'دورات', lecture:'محاضرات', seminar:'ندوات', sciDay:'أيام علمية' };
+function rowKind(name){
+  if (/متحدث|مدرب/.test(name)) return null;          /* a role, not an event you attend */
+  if (/مؤتمر/.test(name)) return 'conf';
+  if (/ورشة/.test(name)) return 'workshop';
+  if (/دورة/.test(name)) return 'course';
+  if (/محاضرة/.test(name)) return 'lecture';
+  if (/ندوة/.test(name)) return 'seminar';
+  if (/يوم علمي/.test(name)) return 'sciDay';
+  return null;                                        /* not attendable: goes to the certificate flow */
+}
+function attendKinds(key){
+  const out = [];
+  ehcRows(key).forEach(r => { const k = rowKind(r[0]); if (k && out.indexOf(k) < 0) out.push(k); });
+  return out;
+}
+function certTypes(key){ return ehcRows(key).filter(r => rowKind(r[0]) === null); }
+function rowsOfKind(key, kind){ return ehcRows(key).filter(r => rowKind(r[0]) === kind); }
+function numOf(v){ const m = String(v).match(/[\d.]+/); return m ? parseFloat(m[0]) : null; }
+function rangeOf(arr){
+  if (!arr.length) return '';
+  const lo = Math.min.apply(null, arr), hi = Math.max.apply(null, arr);
+  return lo === hi ? String(lo) : lo + '–' + hi;
+}
+function rateSummary(rows){
+  if (!rows.length) return 'الجدول مش متاح';
+  if (rows.length === 1) return rows[0][1] + ' · ' + rows[0][2];
+  const rates = rows.map(r => numOf(r[1])).filter(n => n !== null);
+  const caps = rows.map(r => numOf(r[2])).filter(n => n !== null);
+  return (rates.length ? rangeOf(rates) + ' نقطة لكل ساعة' : '') + (caps.length ? ' · أقصى ' + rangeOf(caps) : '');
+}
 function ehcRowFor(key, it){
   const rows = ehcRows(key);
   if (!rows.length) return null;
@@ -1508,21 +1543,21 @@ function evtSheetHTML(){
   const it = feedItems().find(x => x.id === (state.sheet && state.sheet.id));
   if (!it) return '';
   const s = spec();
-  const row = ehcRowFor(state.spec, it);
-  const c = row ? { pts:row[1], cap:row[2] } : null;
+  const rows = rowsOfKind(state.spec, it.kind);
   const fact = (k, v) => '<div class="fact"><span>' + k + '</span><b>' + v + '</b></div>';
   return '<div class="sheet-bg" data-sheetclose="1"></div>' +
     '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + it.name + '">' +
       '<div class="sheet-grip"></div>' +
-      '<div class="sheet-h"><b>' + it.name + '</b><span class="evt-kind">' + it.kind + '</span></div>' +
+      '<div class="sheet-h"><b>' + it.name + '</b><span class="evt-kind">' + KIND_LABEL[it.kind] + '</span></div>' +
       '<div class="sheet-meta">' + it.org + '</div>' +
       '<div class="evt-facts">' +
         fact('المكان', (it.gov && it.gov !== it.place) ? it.place + ' · ' + it.gov : it.place) +
         fact('التاريخ', it.date) +
         fact('المدة', it.hours ? it.hours + ' ساعة' : 'مش مرتبط بساعات') +
-        fact('النقاط', c ? c.pts + ' · ' + c.cap : 'الجدول مش متاح للتخصص ده') +
+        fact('النقاط', rateSummary(rows)) +
         fact('التسجيل', 'من صفحة الجهة، ويقفل قبل النشاط بـ 3 أيام') +
       '</div>' +
+      (rows.length > 1 ? '<div class="evt-rules">' + rows.map(r => '<span>' + r[0] + ' · ' + r[1] + ' · ' + r[2] + '</span>').join('') + '</div>' : '') +
       '<div class="sheet-acts"><button class="btn" data-evtreg="' + it.id + '">سجّل في النشاط</button><button class="btn ghost" data-sheetclose="1">إغلاق</button></div>' +
     '</div>';
 }
@@ -1561,6 +1596,10 @@ function addSheetHTML(){
           '<input id="fImg" type="file" accept="image/*" hidden>' +
           '<span class="upl-in" id="uplIn">' + svg(I.image, 22) + '<b>ارفع صورة الشهادة</b><span>JPG أو PNG</span></span>' +
         '</label>' +
+        '<div class="field"><label for="fType">نوع النشاط</label><select class="input" id="fType">' +
+          '<option value="">اختار النوع</option>' +
+          certTypes(state.spec).map(r => '<option value="' + esc(r[0]) + '">' + r[0] + '</option>').join('') +
+        '</select><div class="type-hint" id="typeHint"></div></div>' +
         '<div class="field"><label for="fTitle">اسم الشهادة</label><input class="input" id="fTitle" placeholder="مؤتمر أمراض القلب السنوي" autocomplete="off"></div>' +
         '<div class="field"><label for="fProv">الجهة</label><input class="input" id="fProv" placeholder="جمعية القلب" autocomplete="off"></div>' +
         '<div class="field"><label for="fPts">النقاط</label><input class="input" id="fPts" type="number" min="0" max="200" step="1" inputmode="numeric" placeholder="12"></div>' +
@@ -1582,6 +1621,14 @@ function renderSheet(){
     if (inp) inp.onchange = onPickImage;
     const f = document.getElementById('addForm');
     if (f) f.onsubmit = onSubmitCert;
+    const sel = document.getElementById('fType');
+    if (sel) sel.onchange = () => {
+      const hit = certTypes(state.spec).find(r => r[0] === sel.value);
+      const hint = document.getElementById('typeHint');
+      if (hint) hint.textContent = hit ? (hit[1] + ' · ' + hit[2]) : '';
+      const pts = document.getElementById('fPts');
+      if (hit && pts && !pts.value){ const n = numOf(hit[1]); if (n !== null) pts.value = String(n); }
+    };
   }
 }
 
@@ -1748,7 +1795,8 @@ function onSubmitCert(ev){
   const err = document.getElementById('addErr');
   if (!title){ if (err) err.textContent = 'اكتب اسم الشهادة الأول.'; return; }
   if (!(pts >= 0) || isNaN(pts)){ if (err) err.textContent = 'اكتب عدد النقاط.'; return; }
-  const c = { id:'c' + Date.now(), title:title, provider:(prov || 'جهة غير محددة'), date:'النهارده',
+  const type = val('fType');
+  const c = { id:'c' + Date.now(), title:title, type:type, provider:(prov || 'جهة غير محددة'), date:'النهارده',
               points:Math.round(pts), status:'review', desc:desc, img:state.tmpImg || null };
   state.certs.unshift(c);
   state.sheet = null; state.tmpImg = null;
@@ -2138,4 +2186,4 @@ try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-         </html>
+  </html>
