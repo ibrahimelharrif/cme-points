@@ -498,3 +498,8 @@ html[dir="rtl"] body{line-height:1.75}
   .hero-badge img{width:76px;height:76px;filter:drop-shadow(0 12px 20px rgba(2,20,20,.42))}
 }
 @media (prefers-reduced-motion:reduce){.hero-badge{animation:none}}
+
+/* per-field validation, landing style */
+.f-err{display:none;font-size:11.5px;color:#a4372b;margin-top:6px}
+.field.bad .f-err{display:block}
+.field.bad .input{border-color:#e0b4ae;box-shadow:0 0 0 4px rgba(196,58,44,.08)}
