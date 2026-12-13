@@ -308,24 +308,35 @@ function viewActivities(){
     '</article>';
   }).join('');
 
+  const recsOf = (key) => state.certs.filter(c => { const cc = catOf(String(c.type || '')); return cc && cc.key === key; });
   const chips = '<button class="chip" data-chip="all" aria-pressed="' + (state.filter === 'all') + '">الكل</button>' +
     cats.map(c => {
-      const n = c.attendable ? all.filter(it => it.kind === c.key).length : null;
+      const n = c.attendable ? all.filter(it => it.kind === c.key).length : recsOf(c.key).length;
       return '<button class="chip" data-chip="' + c.key + '" aria-pressed="' + (state.filter === c.key) + '">' + c.label +
-        (n === null ? '<i class="c">+</i>' : '<i class="c">' + n + '</i>') + '</button>';
+        '<i class="c">' + n + '</i></button>';
     }).join('');
 
   let body;
   if (!cats.length){
     body = '<div class="empty"><b>قواعد التخصص ده لسه مش منشورة</b><span>مفيش جدول أنشطة منشور من المجلس، فلما ينشر هنعرض كل فئاته هنا.</span></div>';
   } else if (active && !active.attendable){
-    const first = active.rows[0];
+    const recs = recsOf(active.key);
+    const cards2 = recs.map(c =>
+      '<article class="evt" data-cert="' + c.id + '" role="button" tabindex="0" aria-label="' + esc(c.title) + '">' +
+        '<div class="evt-top"><span class="evt-date">' + c.date + '</span><span class="evt-kind">' + active.label + '</span></div>' +
+        '<b>' + esc(c.title) + '</b>' +
+        '<span class="evt-meta">' + esc(c.provider || '') + (c.type ? ' · ' + esc(c.type) : '') + '</span>' +
+        '<div class="evt-foot"><span class="evt-pts">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
+        '<span class="evt-more">' + svg(I.chev, 15) + '</span></div>' +
+      '</article>').join('');
     body = '<section class="card">' +
-      '<div class="card-head"><h2>' + active.label + '</h2><span class="card-sub">' + active.rows.length + ' بند في جدولك</span></div>' +
-      '<div class="rows">' + active.rows.map(r => '<div class="row"><span class="r-main"><span class="r-line"><b>' + r[0] + '</b></span><span>' + r[1] + (r[2] ? ' · ' + r[2] : '') + '</span></span></div>').join('') + '</div>' +
-      '<p class="muted tiny">' + (active.why || 'نشاط مش بيتحضر، بيتحسب بالشهادة.') + '</p>' +
-      '<div class="sheet-acts" style="padding:0 16px 16px"><button class="btn" data-addtype="' + esc(first[0]) + '">' + svg(I.plus, 16) + ' أضف شهادة ' + active.label + '</button></div>' +
-    '</section>';
+        '<div class="card-head"><h2>' + active.label + '</h2><span class="card-sub">' + active.rows.length + ' بند في جدولك</span></div>' +
+        '<div class="rows">' + active.rows.map(r => '<div class="row"><span class="r-main"><span class="r-line"><b>' + r[0] + '</b></span><span>' + r[1] + (r[2] ? ' · ' + r[2] : '') + '</span></span></div>').join('') + '</div>' +
+        '<p class="muted tiny">' + (active.why || 'نشاط مش بيتحضر، بيتحسب بالشهادة.') + '</p>' +
+      '</section>' +
+      (cards2 ? '<div class="evts">' + cards2 + '</div>'
+              : '<div class="empty"><b>مفيش شهادات في ' + active.label + ' لسه</b><span>أول ما تضيف شهادة من النوع ده هتظهر هنا بنقاطها.</span></div>') +
+      '<div class="sheet-acts" style="padding:0 4px"><button class="btn" data-addtype="' + esc(active.rows[0][0]) + '">' + svg(I.plus, 16) + ' سجّل ' + active.label + '</button></div>';
   } else {
     body = (cards
       ? '<div class="evts">' + cards + '</div>'
@@ -339,7 +350,7 @@ function viewActivities(){
       '<select class="input sel-gov" id="gov" aria-label="فلترة حسب المحافظة">' + govOptions(state.gov, all) + '</select>' +
       '<div class="chips">' + chips + '</div>' +
     '</div>' +
-    '<div class="feed-count">' + (active && !active.attendable ? active.label + ' · بيتحسب بالشهادة' : list.length + ' نشاط متاح · نماذج للعرض') + '</div>' +
+    '<div class="feed-count">' + (active && !active.attendable ? recsOf(active.key).length + ' شهادة مسجّلة في ' + active.label : list.length + ' نشاط متاح · نماذج للعرض') + '</div>' +
     body +
     (miss.length && cats.length ? '<p class="muted tiny">مفيش في جدول تخصصك: ' + miss.join('، ') + '</p>' : '') +
   '</div>';
