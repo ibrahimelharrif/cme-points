@@ -636,12 +636,17 @@ function licencePointer(){
   return '<section class="card calc-intro"><div class="ch"><div><b>تاريخ إصدار ترخيص المزاولة</b><span>حدده من الإعدادات، ونقاطك الخمس سنين بتتحسب منه.</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
     '<button class="btn sm" data-nav="account">افتح الإعدادات</button></section>';
 }
-/* ---------- settings: language ---------- */
+/* ---------- settings: language + dark mode ---------- */
+function isDark(){ try{ return localStorage.getItem('cme.dark') === '1'; }catch(e){ return false; } }
+function applyMode(){ try{ document.documentElement.setAttribute('data-theme', isDark() ? 'dark' : 'green'); }catch(e){} }
+function toggleDark(){ try{ localStorage.setItem('cme.dark', isDark() ? '0' : '1'); }catch(e){} applyMode(); setView(state.view || 'account', { animate:false, keepScroll:true }); }
 function settingsCard(){
   return '<section class="card acc-card set-card">' +
     '<div class="card-head"><h2>الإعدادات</h2></div>' +
     '<div class="set-row"><div class="set-l"><b>اللغة</b><span>عربي أو English</span></div>' +
       '<button class="set-btn" type="button" onclick="toggleLang()">' + (LANG === 'en' ? 'English' : 'عربي') + '</button></div>' +
+    '<div class="set-row"><div class="set-l"><b>الوضع الليلي</b><span>خلفية غامقة تريّح العين بالليل</span></div>' +
+      '<button class="set-btn" type="button" onclick="toggleDark()" aria-pressed="' + (isDark() ? 'true' : 'false') + '">' + (isDark() ? 'مفتوح' : 'مقفول') + '</button></div>' +
   '</section>';
 }
 function viewAccount(){
@@ -1024,4 +1029,4 @@ function viewCerts(){
     tiles +
   '</div>';
 }
-try{ document.documentElement.setAttribute('data-theme','green'); localStorage.removeItem('cme.theme'); }catch(e){}
+try{ localStorage.removeItem('cme.theme'); applyMode(); }catch(e){}
