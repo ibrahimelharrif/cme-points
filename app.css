@@ -87,8 +87,8 @@ svg{display:block}
 }
 .top-title h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
 .top-brand{display:flex;align-items:center;gap:7px;margin-bottom:5px}
-.top-brand .top-logo{display:block;width:19px;height:auto;flex:none;filter:brightness(0) invert(1)}
-.top-brand b{font-family:var(--font-ui,inherit);font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.top-brand .top-logo{display:block;width:19px;height:auto;flex:none}
+.top-brand b{font-family:var(--font-ui,inherit);font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
 .top-title p{font-size:12.5px;color:var(--ink-3);margin-top:1px}
 .top-side{display:flex;align-items:center;gap:9px;flex:none}
 .icon-btn{
@@ -499,11 +499,11 @@ textarea.input{resize:vertical;min-height:64px}
 .top,.content{position:relative;z-index:1}
 .top{
   margin:12px 20px 0;padding:9px 12px;border:1px solid rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.5);
-  border-radius:22px;background:transparent;backdrop-filter:none;border-color:rgba(255,255,255,.18);
-  box-shadow:none
+  border-radius:22px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:0 22px 50px -26px rgba(2, 20, 20,.6)
 }
-.top-title h1{font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.2;color:#fff}
-.top-title p{font-size:11px;color:rgba(255,255,255,.88)}
+.top-title h1{font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.2}
+.top-title p{font-size:11px;color:#3c5347}
 .icon-btn{border-color:rgba(15, 23, 42,.12);background:rgba(255,255,255,.7)}
 .icon-btn{line-height:1;font-size:12.5px;font-weight:700;letter-spacing:.02em;padding:0}
 .avatar,.avatar-sm{padding-bottom:3px;line-height:1}
