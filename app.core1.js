@@ -748,14 +748,12 @@ function saveBlob(name, blob){
 function viewCerts(){
   const pts = state.certs.reduce((a,c) => a + (c.points || 0), 0);
   const tiles = state.certs.map(c =>
-    '<div class="card cert">' +
-      '<button class="cert-main" data-cert="' + c.id + '" aria-label="' + esc(certLine(c.title)) + '">' +
-        '<span class="cert-top"><b>' + certLine(c.title) + '</b></span>' +
-        '<span class="cert-sub">' + esc(c.provider || '') + ' · ' + esc(c.date || '') + '</span>' +
-        '<span class="cert-foot"><span class="pts-pill">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
-          '<span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span>' +
-          '<button class="cert-dl" data-dl="' + c.id + '" aria-label="تحميل" title="تحميل">' + svg(DL_ICON, 14) + '</button></span>' +
-      '</button>' +
+    '<div class="card cert" data-cert="' + c.id + '" role="button" tabindex="0" aria-label="' + esc(certLine(c.title)) + '">' +
+      '<span class="cert-top"><b>' + certLine(c.title) + '</b></span>' +
+      '<span class="cert-sub">' + esc(c.provider || '') + ' · ' + esc(c.date || '') + '</span>' +
+      '<span class="cert-foot"><span class="pts-pill">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
+        '<span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span>' +
+        '<button class="cert-dl" data-dl="' + c.id + '" aria-label="تحميل" title="تحميل">' + svg(DL_ICON, 14) + '</button></span>' +
     '</div>').join('');
   return '<div class="stack view-in certs">' +
     '<section class="card certs-head">' +
