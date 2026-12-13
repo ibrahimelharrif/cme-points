@@ -155,11 +155,11 @@ function renderSheet(){
 
 function viewAlerts(){
   const alerts = [
-    { tone:'danger', ico:I.alert, title:'باقي ' + DAYS_LEFT + ' يوم على نهاية دورتك', body:'الدورة بتقفل ' + (LICENCE ? cycleEndLabel() : 'نهاية الدورة') + '، وناقصك ' + Math.max(0, (spec().total||0) - certTotals().earned) + ' نقطة.' },
+    LICENCE ? { tone:'danger', ico:I.alert, title:'باقي ' + DAYS_LEFT + ' يوم على نهاية دورتك', body:'الدورة بتقفل ' + cycleEndLabel() + '، وناقصك ' + Math.max(0, (spec().total||0) - certTotals().earned) + ' نقطة.' } : null,
     { tone:'tip', ico:I.clock, title:'الويبنار مبيزيدش عن 50% من ساعاتك', body:'ده شرط المجلس في الطب البشري، والتطبيق بيحسبه معاك أول بأول.' },
     { tone:'note', ico:I.cal, title:'نشاط جديد في تخصصك', body:'مؤتمر القاهرة الدولي للباطنة، 18 ساعة معتمدة، والتسجيل بيقفل 30 ديسمبر.' }
   ];
-  return '<div class="stack view-in">' + alerts.map(a =>
+  return '<div class="stack view-in">' + alerts.filter(Boolean).map(a =>
     '<div class="alert ' + (a.tone === 'danger' ? 'danger' : a.tone === 'tip' ? 'tip' : '') + '">' +
       '<span class="a-ico">' + svg(a.ico, 17) + '</span>' +
       '<div><b>' + a.title + '</b><span>' + a.body + '</span></div>' +
