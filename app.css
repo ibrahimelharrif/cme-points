@@ -781,3 +781,9 @@ html[data-theme="sky"]{--shell:#0E5A8A;--deep-b:#0E5A8A;--deep-a:#35A3DC;--brand
 .sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 2px #fff}
 .sw i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:0}
 .sw[aria-pressed="true"] i{opacity:1}
+/* demo verification-code note */
+.demo-note{display:flex;align-items:flex-start;gap:9px;margin:12px 0 14px;padding:11px 13px;border-radius:16px;
+  background:var(--mint);border:1px solid var(--line-2);font-size:11.5px;line-height:1.65;color:var(--ink-2)}
+.demo-note b{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:99px;
+  background:var(--deep-b);color:#fff;margin-top:1px}
+.demo-note span b{background:none;color:var(--deep-b);font-size:12.5px;letter-spacing:.08em;padding:0}
