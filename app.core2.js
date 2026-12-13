@@ -155,7 +155,7 @@ function renderSheet(){
 
 function viewAlerts(){
   const alerts = [
-    LICENCE ? { tone:'danger', ico:I.alert, title:'باقي ' + DAYS_LEFT + ' يوم على نهاية دورتك', body:'الدورة بتقفل ' + cycleEndLabel() + '، وناقصك ' + Math.max(0, (spec().total||0) - certTotals().earned) + ' نقطة.' } : null,
+    LICENCE ? { tone:'danger', ico:I.alert, title:'باقي ' + DAYS_LEFT + ' يوم على نهاية النقاط', body:'النقاط لحد ' + cycleEndLabel() + '، وناقصك ' + Math.max(0, (spec().total||0) - certTotals().earned) + ' نقطة.' } : null,
     { tone:'tip', ico:I.clock, title:'الويبنار مبيزيدش عن 50% من ساعاتك', body:'ده شرط المجلس في الطب البشري، والتطبيق بيحسبه معاك أول بأول.' },
     { tone:'note', ico:I.cal, title:'نشاط جديد في تخصصك', body:'مؤتمر القاهرة الدولي للباطنة، 18 ساعة معتمدة، والتسجيل بيقفل 30 ديسمبر.' }
   ];
@@ -376,14 +376,14 @@ var EN = {
 "متابعة نقاط التعليم الطبي المستمر":"Track your CME points",
 "نقاطك كلها في مكان واحد":"All your points in one place",
 "من غير ورق ولا حسابات":"No paperwork, no guesswork",
-"تطبيق بيجمع شهاداتك، ويحسب نقاطك على قواعد المجلس، ويقولك ناقصك كام قبل ما الدورة تخلص — قبل ما تتقفل في مشكلة تجديد.":"It gathers your certificates, scores them against the board's rules, and tells you exactly what is missing before the cycle ends.",
+"تطبيق بيجمع شهاداتك، ويحسب نقاطك على قواعد المجلس، ويقولك ناقصك كام قبل ما النقاط تخلص — قبل ما تتقفل في مشكلة تجديد.":"It gathers your certificates, scores them against the board's rules, and tells you exactly what is missing before the cycle ends.",
 "نسخة تجريبية كاملة على المتصفح — من غير بيانات حقيقية.":"A full demo in your browser, no real data.",
-"دورة 2022 – 2026":"Cycle 2022 – 2026","باقي 21 يوم":"21 days left","من 250 نقطة":"of 250 points",
+"نقاطك 2022 – 2026":"Your points 2022 – 2026","باقي 21 يوم":"21 days left","من 250 نقطة":"of 250 points",
 "153 نقطة باقية":"153 points left","مؤكدة":"confirmed","سنين فيها نشاط":"years with activity",
-"الأرقام اللي بتفرق":"The numbers that matter","قواعد الدورة":"Cycle rules","على مين؟":"in short",
-"الدورة خمس سنين، والحساب مش مجموع بسيط: كل نشاط ليه معامل وسقف، ولازم نشاط في 3 سنين على الأقل.":"A cycle runs five years. Each activity has a rate and a cap, and you need activity in at least 3 of the 5.",
+"الأرقام اللي بتفرق":"The numbers that matter","قواعد النقاط":"Points rules","على مين؟":"in short",
+"النقاط على خمس سنين، والحساب مش مجموع بسيط: كل نشاط ليه معامل وسقف، ولازم نشاط في 3 سنين على الأقل.":"Points run across five years. Each activity has a rate and a cap, and you need activity in at least 3 of the 5.",
 "الحد الأدنى":"Minimum","نقطة":"points","نقاط":"points","سنين":"years",
-"لكل دورة خمس سنين":"per five-year cycle",
+"لكل خمس سنين":"per five years",
 "الحد الأدنى لتجديد الترخيص في الطب البشري، موزّع على فئات النشاط.":"The minimum to renew a licence in human medicine, spread across activity categories.",
 "شرط إضافي":"Extra condition","فيها نشاط فعلي":"with real activity",
 "مش كفاية تجمع النقاط في سنة واحدة؛ لازم نشاط في 3 سنين من أصل 5.":"Collecting everything in one year is not enough; activity must span 3 of the 5 years.",
@@ -391,22 +391,22 @@ var EN = {
 "المؤتمر الدولي بيسقّف عند 30 نقطة، والتعلم الذاتي ليه سقف سنوي منفصل.":"An international conference caps at 30 points, and self-learning has its own yearly cap.",
 "شهادات":"certificates","تجديد":"renewal","توزيع":"breakdown",
 "مش مجرد عدّاد":"Not just a counter","بيحسب صح":"it does the maths right",
-"النقطة اللي بتتحسب غلط بتكلّفك دورة كاملة. التطبيق بيطبّق القاعدة قبل ما يضيف الرقم.":"A point counted wrong costs you a whole cycle. The rule is applied before the number is added.",
+"النقطة اللي بتتحسب غلط بتكلّفك الخمس سنين كلها. التطبيق بيطبّق القاعدة قبل ما يضيف الرقم.":"A point counted wrong costs you the whole five years. The rule is applied before the number is added.",
 "حساب بالسقوف":"Capped scoring",
 "كل نشاط ليه معامل وسقف. لو النشاط تعدّى السقف، بيظهرلك الجزء المرفوض بدل ما الرقم يطلع ناقص من غير سبب.":"Every activity has a rate and a cap. If it goes over the cap, you see the rejected part instead of a number that quietly comes out short.",
 "توزيع على الفئات":"Category breakdown",
-"تعليم جماعي، تعلّم ذاتي، تقويم — وتشوف نسبة كل فئة من إجمالي الدورة في نظرة واحدة.":"Group learning, self learning, assessment, each as a share of the whole cycle at a glance.",
+"تعليم جماعي، تعلّم ذاتي، تقويم — وتشوف نسبة كل فئة من إجمالي النقاط في نظرة واحدة.":"Group learning, self learning, assessment, each as a share of the total points at a glance.",
 "تنبيه قبل الآخر":"A warning before the end",
-"تنبيه قبل نهاية الدورة بالناقص، وتنبيه تاني لأي شهادة ناقصة بياناتها.":"A warning before the cycle ends with what is missing, and another for any certificate missing a detail.",
+"تنبيه قبل نهاية النقاط بالناقص، وتنبيه تاني لأي شهادة ناقصة بياناتها.":"A warning before the points period ends with what is missing, and another for any certificate missing a detail.",
 "ثلاث خطوات":"Three steps","وبس":"that is it","اختار تخصصك":"Pick your specialty",
 "كل تخصص ليه جدول نقاط مختلف. الطب البشري 250 نقطة، والصيدلة والتمريض ليهم جداولهم.":"Every specialty has its own table. Human medicine is 250 points; pharmacy and nursing have theirs.",
 "سجّل شهاداتك":"Log your certificates",
 "اسم النشاط، الساعات، الجهة المنظّمة. التطبيق بيحوّلها نقاط على معامل النشاط.":"Activity, hours, organiser. The app turns them into points at the activity rate.",
 "شوف ناقصك":"See what is missing",
-"رصيدك، توزيعه على الفئات، والسنين اللي فيها نشاط — وكل ده قبل ما الدورة تخلص.":"Your balance, its split by category, and the years with activity, all before the cycle ends.",
+"رصيدك، توزيعه على الفئات، والسنين اللي فيها نشاط — وكل ده قبل ما النقاط تخلص.":"Your balance, its split by category, and the years with activity, all before the points period ends.",
 "تخصصات":"Specialties","مدعومة":"supported","الطب البشري":"Human medicine","طب الأسنان":"Dentistry",
 "الصيدلة":"Pharmacy","العلاج الطبيعي":"Physiotherapy","التمريض":"Nursing",
-"ابدأ بدورتك الحالية":"Start your current cycle","وشوف ناقصك كام":"and see what is missing",
+"ابدأ من نقاطك الحالية":"Start from your current points","وشوف ناقصك كام":"and see what is missing",
 "حساب تجريبي في دقيقة: اختار طبيب أو صيدلي، إيميل وباسورد، وكود تحقق بيظهرلك على الشاشة.":"A demo account in a minute: pick doctor or pharmacist, email and password, and a code shown on screen.",
 "عندي حساب":"I have an account","الرئيسية":"Home","الداشبورد":"Dashboard","الأنشطة":"Activities","شهاداتي":"Certificates","التنبيهات":"Alerts",
 "أحدث الأنشطة":"Latest activities","مؤتمرات":"Conferences","ورش عمل":"Workshops","دورات":"Courses","محاضرات":"Lectures","ندوات":"Seminars","أيام علمية":"Scientific days","الجيزة":"Giza","القليوبية":"Qalyubia","الشرقية":"Sharqia","المنوفية":"Monufia","البحيرة":"Beheira","المنيا":"Minya","سوهاج":"Sohag","مسجّلة":"Recorded","من شهاداتك":"from your certificates","تخصصك من التسجيل":"your specialty, set at registration","شهاداتك محفوظة عندك بنقاطها":"Your certificates, saved with their points","المنصات والمراكز المعتمدة":"Platforms and centres","طريقة حساب النقاط":"How points work","المراكز":"Centres","طريقة الحساب":"How it works",
@@ -414,7 +414,7 @@ var EN = {
 "جهة في الدليل":"bodies listed","الكل":"All","جهة":"bodies","متاح":"Open","حتى":"up to","نشاط متاح":"activities open","الجدول مش متاح":"Table not available",
 "آخر النشاطات المسجلة":"Recently logged","أضف شهادة":"Add certificate","شهادة":"certificates","صفر نقطة":"zero points",
 "المعادلة في 3 خطوات":"The maths in three steps","الفئات اللي بتتحسب":"Categories that count","جدول النشاط":"Activity table","مفيش جدول منشور للتخصص ده":"No table published for this specialty",
-"بداية الدورة":"Start of the cycle","ربع الطريق":"A quarter in","نص الطريق":"Halfway","قريب من التجديد":"Close to renewal","الدورة مكتملة":"Cycle complete",
+"بداية النقاط":"Start of the points","ربع الطريق":"A quarter in","نص الطريق":"Halfway","قريب من التجديد":"Close to renewal","النقاط مكتملة":"Points complete",
 "ارفع صورة الشهادة":"Upload the certificate image","اسم الشهادة":"Certificate name","الجهة":"Provider","النقاط":"Points","وصف":"Description","إلغاء":"Cancel","إغلاق":"Close","تفاصيل الشهادة":"Certificate details",
 
 "نسخة تجريبية للعرض. الحساب والكود بيتموا على المتصفح بس (مفيش سيرفر ولا إيميل حقيقي)، والأرقام قواعد استرشادية — راجع دايماً قواعد المجلس الأعلى للتخصصات الطبية قبل تجديد الترخيص.":"Demo only. Accounts and the code live in the browser (no server, no real email), and the figures are indicative. Always check the board's own rules before renewing a licence.",
@@ -434,11 +434,11 @@ var EN = {
 "أهلا د. محمد":"Hi Dr. Mohamed",
 "طب بشري":"Medicine",
 "علاج طبيعي":"Physiotherapy",
-"دورتك 2022 – 2026":"Your cycle 2022 – 2026",
+"نقاطك 2022 – 2026":"Your points 2022 – 2026",
 "4 من 5":"4 of 5",
 
 "نقطة باقية قبل 31 ديسمبر":"points left before 31 December",
-"من نقاط الدورة":"of the cycle points",
+"من إجمالي النقاط":"of the total points",
 "تعلم ذاتي":"Self-learning",
 "لسه. باقي 153 نقطة قبل 31 ديسمبر، والمجلس بيطلب نشاط في 3 سنين على الأقل من الخمس — إنت عندك نشاط في 4 سنين.":"Not yet. You have 153 points left before 31 December, and the board requires activity in at least 3 of the 5 years - you have activity in 4.",
 "250 نقطة في 5 سنين، ونشاط في 3 سنين على الأقل.":"250 points across 5 years, with activity in at least 3 of them.",
@@ -491,7 +491,7 @@ var EN = {
 "النتيجة":"Result",
 "نقاط ثابتة":"fixed points",
 "الشرط متحقق":"Condition met",
-"، والشرط متحقق قبل نهاية الدورة.":", and the condition is met before the cycle ends.",
+"، والشرط متحقق قبل نهاية النقاط.":", and the condition is met before the points period ends.",
 "مفيش نشاط بالاسم ده":"No activity with that name",
 "جرّب كلمة تانية أو شيل فلتر النوع.":"Try another word or clear the type filter.",
 "مفيش نشاط":"No activities",
@@ -513,7 +513,7 @@ var EN = {
 "أيوه. رصيدك ":"Yes. Your balance is ",
 
 "مؤكدة":"confirmed",
-"من نقاط الدورة":"of the cycle points",
+"من إجمالي النقاط":"of the total points",
 "سنين فيها نشاط":"years with activity",
 "مفيش جدول نقاط للعلاج الطبيعي":"No points table for physiotherapy",
 "المجلس لسه ما نشرش قواعد التخصص ده، فمفيش نشاط نقدر نحسبه.":"The board has not published rules for this specialty, so there is no activity we can score.",
@@ -606,8 +606,8 @@ var DATA_EN = {
   '1 نقطة':'1 point',
   ' نشاط':' activities',
   'باقي ':'',
-  ' يوم على نهاية دورتك':' days left in your cycle',
-  'الدورة بتقفل 31 ديسمبر 2026، وناقصك ':'Your cycle closes on 31 December 2026, and you are ',
+  ' يوم على نهاية النقاط':' days left before the points period ends',
+  'النقاط لحد 1 يونيو 2027، وناقصك ':'Points run until 1 June 2027, and you are ',
   ' نقطة.':' points short.',
   'لسه. باقي ':'Not yet. You have ',
   'قبل 31 ديسمبر، والمجلس بيطلب نشاط في 3 سنين على الأقل من الخمس — إنت عندك نشاط في 4 سنين.':'points left before 31 December, and the board requires activity in at least 3 of the 5 years - you have activity in 4.',
@@ -690,7 +690,7 @@ var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click'
   var b = document.getElementById(id);
   if (b) b.addEventListener('click', function(){
     try{ localStorage.removeItem('cme.session'); }catch(e){}
-    location.href = './';
+    location.href = 'auth.html#/login';
   });
 });
 try{
