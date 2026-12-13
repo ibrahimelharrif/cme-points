@@ -721,23 +721,14 @@ try{
   const whoSub = document.querySelector('.who span'); if (whoSub) whoSub.textContent = spec().name;
 }catch(e){}
 try{
-  var _h = (location.hash || '').replace(/^#\/?/, '');
-  var _sess = null; try{ _sess = JSON.parse(localStorage.getItem('cme.session') || 'null'); }catch(e){}
-  if (_h === 'signup'){
-    state.signup = true; state.accStep = 1; state.accDraft = {}; state.view = 'account';
-  } else if (!_sess){
-    state.view = 'login';
-  }
   const rv = routeFromHash();
   if (rv) state.view = rv;
-  if (!_sess && !state.signup){ state.view = 'login'; }
   state.view = state.view || 'home';
   try{ history.replaceState({ v:state.view }, '', '#/' + state.view); }catch(e){}
   setView(state.view);
 }catch(e){ console.error('boot', e); }
 window.addEventListener('popstate', function(){
-  var _s2 = null; try{ _s2 = JSON.parse(localStorage.getItem('cme.session') || 'null'); }catch(e){}
-  const v = _s2 ? (routeFromHash() || 'home') : 'login';
+  const v = routeFromHash() || 'home';
   window.__histNav = true;
   try{ setView(v, { animate:false }); }catch(e){ console.error('pop', e); }
 });
