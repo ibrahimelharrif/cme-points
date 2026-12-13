@@ -118,7 +118,7 @@ svg{display:block}
   border-radius:var(--r-ctl);border:1px solid transparent;background:var(--accent);color:#fff;
   font-size:14px;font-weight:600;cursor:pointer;transition:transform .16s var(--ease),background .18s var(--ease)
 }
-.btn:hover{background:#3149bd}
+.btn:hover{filter:brightness(1.06)}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{background:#F6F9FF;border-color:#D7E2EA}
