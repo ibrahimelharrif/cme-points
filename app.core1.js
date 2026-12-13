@@ -597,9 +597,9 @@ function ehcRowFor(key, it){
 function ruleDetail(r, t){
   const rate = String(r[1] || ''), cap = String(r[2] || '');
   const lines = [];
-  if (/ضعف/.test(rate)) lines.push('النقاط بتتضاعف: الحد الأدنى ليك إنك تكون المتحدث أو المدرب، والضعف بيتطبق على نقاط النشاط نفسه.');
-  else if (/لكل/.test(rate)) lines.push('الحساب لكل نشاط مش لكل ساعة: ' + rate + '.');
+  if (/ضعف/.test(rate)) lines.push('النقاط بتتضاعف: الضعف بيتطبق على نقاط النشاط نفسه، ودورك هنا إنك تكون المتحدث أو المدرب.');
   else if (/ساعة/.test(rate)) lines.push('الحساب بالساعة: ' + rate + '، والمدة بتتحسب من الشهادة.');
+  else if (/لكل/.test(rate)) lines.push('الحساب لكل نشاط مش لكل ساعة: ' + rate + '.');
   else if (rate) lines.push('القيمة في الجدول: ' + rate + '.');
   if (/أقصى/.test(cap)) lines.push('السقف بيلغي الزيادة: ' + cap + '، وأي حاجة فوقه مش بتتحسب.');
   else if (cap) lines.push('الشرط المرتبط بالبند: ' + cap + '.');
