@@ -138,7 +138,7 @@ function renderSheet(){
 
 function viewAlerts(){
   const alerts = [
-    { tone:'danger', ico:I.alert, title:'باقي ' + DAYS_LEFT + ' يوم على نهاية دورتك', body:'الدورة بتقفل 31 ديسمبر 2026، وناقصك ' + Math.max(0, (spec().total||0) - state.earned) + ' نقطة.' },
+    { tone:'danger', ico:I.alert, title:'باقي ' + DAYS_LEFT + ' يوم على نهاية دورتك', body:'الدورة بتقفل 31 ديسمبر 2026، وناقصك ' + Math.max(0, (spec().total||0) - certTotals().earned) + ' نقطة.' },
     { tone:'tip', ico:I.clock, title:'الويبنار مبيزيدش عن 50% من ساعاتك', body:'ده شرط المجلس في الطب البشري، والتطبيق بيحسبه معاك أول بأول.' },
     { tone:'note', ico:I.cal, title:'نشاط جديد في تخصصك', body:'مؤتمر القاهرة الدولي للباطنة، 18 ساعة معتمدة، والتسجيل بيقفل 30 ديسمبر.' }
   ];
@@ -162,11 +162,6 @@ function animateHome(){
   document.querySelectorAll('.donut circle[data-len]').forEach(c => {
     requestAnimationFrame(() => { c.setAttribute('stroke-dasharray', c.dataset.len + ' ' + (2 * Math.PI * 52).toFixed(1)); });
   });
-}
-
-function animateDetail(){
-  const el = $('#resultPts');
-  if (el) countUp(el, Number(el.textContent.replace(/[^\d.]/g, '')) || 0, 0);
 }
 
 /* ---------------- binding ---------------- */
@@ -193,8 +188,6 @@ function revealInit(root){
 function bind(){
   const view = $('#view');
   view.onclick = (e) => {
-    const pick = e.target.closest('[data-pick]');
-    if (pick){ state.picked = pick.dataset.pick; state.added = false; setView('detail'); return; }
     const back = e.target.closest('[data-back]');
     if (back){ setView('activities'); return; }
     const chip = e.target.closest('[data-chip]');
@@ -212,44 +205,7 @@ function bind(){
     }
     const evt = e.target.closest('[data-evt]');
     if (evt){ state.sheet = { type:'evt', id:evt.dataset.evt }; renderSheet(); return; }
-    const ap = e.target.closest('[data-approve]');
-    if (ap){
-      const c = state.certs.find(x => x.id === ap.dataset.approve);
-      if (c){
-        c.status = 'recorded';
-        state.earned += c.points;
-        state.recent.unshift({ date:'النهارده', name:c.title, meta:'شهادة معتمدة', pts:c.points, cat:'group' });
-        toast('اتعمدت: ' + c.title + ' — ' + c.points + ' نقطة');
-        setView('certificates');
-      }
-      return;
-    }
-    const add = e.target.closest('[data-add]');
-    if (add){
-      const a = actById(state.picked);
-      const c = calcFor(a, state.hours);
-      state.earned += c.pts;
-      state.cats[a.cat] += c.pts;
-      const y = state.years.find(y => y.y === 2026); if (y) y.p += c.pts;
-      state.recent.unshift({ date:'النهارده', name:a.name, meta:(a.unit === 'hour' ? state.hours + ' ساعات' : 'نقاط ثابتة'), pts:c.pts, cat:a.cat });
-      state.added = true;
-      toast('أُضيف: ' + a.name + ' — ' + fmt(c.pts) + ' نقطة');
-      setView('detail', { animate:true });
-      return;
-    }
   };
-
-  const range = $('#hRange');
-  if (range){
-    range.oninput = () => {
-      state.hours = Number(range.value);
-      const a = actById(state.picked);
-      const c = calcFor(a, state.hours);
-      const hv = $('#hVal'); if (hv) hv.textContent = state.hours;
-      const steps = $('#calcSteps'); if (steps) steps.innerHTML = stepsHTML(a, c);
-      const res = $('#resultPts'); if (res) res.textContent = fmt(c.pts) + ' نقطة';
-    };
-  }
 
   const q = $('#q');
   if (q){
@@ -260,24 +216,6 @@ function bind(){
       if (i){ i.focus(); const n = i.value.length; try { i.setSelectionRange(n, n); } catch(err){} }
     };
   }
-}
-
-function refreshActivities(keepFocus){
-  const s = spec();
-  const q = state.search.trim();
-  const list = s.activities.filter(a => (state.filter === 'all' || a.cat === state.filter) && (!q || a.name.includes(q)));
-  const wrap = document.querySelector('#view .items');
-  if (!wrap) return;
-  wrap.innerHTML = list.map(a =>
-    '<button class="item" data-pick="' + a.id + '">' +
-      '<span class="dot-c" style="background:' + CATS[a.cat].color + '"></span>' +
-      '<span class="i-main"><b>' + a.name + '</b><span>' + a.rateLabel + ' · ' + a.capLabel + '</span></span>' +
-      '<span class="i-chev">' + svg(I.chev, 16) + '</span>' +
-    '</button>').join('');
-  const counter = document.querySelector('#view .toolbar .muted');
-  if (counter) counter.textContent = list.length + ' نشاط';
-  document.querySelectorAll('#view [data-chip]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chip === state.filter)));
-  if (keepFocus && q){ const input = $('#q'); input.focus(); input.setSelectionRange(q.length, q.length); }
 }
 
 /* ---------------- sheet + certificates ---------------- */
@@ -355,19 +293,6 @@ document.addEventListener('click', (e) => {
   if (inSheet){
     const cl = e.target.closest('[data-sheetclose]');
     if (cl){ state.sheet = null; renderSheet(); return; }
-    const ap = e.target.closest('[data-approve]');
-    if (ap){
-      const c = state.certs.find(x => x.id === ap.dataset.approve);
-      if (c){
-        c.status = 'recorded';
-        state.earned += c.points;
-        state.recent.unshift({ date:'النهارده', name:c.title, meta:'شهادة معتمدة', pts:c.points, cat:'group' });
-        toast('اتعمدت: ' + c.title + ' — ' + c.points + ' نقطة');
-      }
-      state.sheet = null;
-      setView('certificates');
-      renderSheet();
-    }
   }
 });
 
