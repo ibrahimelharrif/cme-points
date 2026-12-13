@@ -12,6 +12,7 @@ const I = {
   alert:'M12 4.2 3.4 19.8h17.2zM12 9.6v4.2M12 17.2h.01',
   search:'M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.4-4.4',
   target:'M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z',
+  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.5 20c0-3.8 3.4-5.8 7.5-5.8s7.5 2 7.5 5.8',
   trend:'M4 16.5 9.2 11l3.3 3.2L20 7M20 7h-4.6M20 7v4.4',
   cal:'M4.8 6.6h14.4v13.2H4.8zM8.4 3.8v4M15.6 3.8v4M4.8 10.6h14.4',
   pin:'M12 4.6a5.4 5.4 0 0 1 5.4 5.4c0 3.6-5.4 9.4-5.4 9.4S6.6 13.6 6.6 10A5.4 5.4 0 0 1 12 4.6zM12 8.3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z',
@@ -285,7 +286,7 @@ const SPECIALTIES = [
 
 const state = {
   view:'home',
-  spec:'medicine',
+  spec:(function(){ try{ var a = (typeof sessionAccount === 'function') ? sessionAccount() : null; if (a && a.spec) return a.spec; var ss = JSON.parse(localStorage.getItem('cme.session') || 'null'); if (ss && ss.spec) return ss.spec; }catch(e){} return 'medicine'; })(),
   streak:12,
   centerCat:'all',
   gov:'all',
@@ -319,7 +320,21 @@ const state = {
 const spec = () => SPECIALTIES.find(s => s.key === state.spec);
 const actById = (id) => spec().activities.find(a => a.id === id);
 /* ---- the five-year cycle is derived from the licence issue date, never typed ---- */
-function licenceISO(){ try { return localStorage.getItem('cme.licence') || ''; } catch(e){ return ''; } }
+function sessionAccount(){
+  try{
+    var sess = JSON.parse(localStorage.getItem('cme.session') || 'null');
+    if (!sess || !sess.email) return null;
+    var list = JSON.parse(localStorage.getItem('cme.accounts') || '[]');
+    return (list || []).find(function(a){ return a && a.email === sess.email; }) || null;
+  }catch(e){ return null; }
+}
+function licenceISO(){
+  try{
+    var a = sessionAccount();
+    if (a && a.licence) return a.licence;
+    return localStorage.getItem('cme.licence') || '';
+  }catch(e){ return ''; }
+}
 const LICENCE = licenceISO();
 function licDate(){
   const p = String(LICENCE || '').split('-').map(Number);
