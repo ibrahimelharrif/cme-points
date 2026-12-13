@@ -327,8 +327,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
     display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);justify-items:center;position:fixed;
     inset-inline:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;
     background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border:1px solid var(--line);
-    border-radius:26px;padding:8px;
-    box-shadow:0 12px 28px rgba(20,26,46,.10),0 1px 2px rgba(20,26,46,.05)
+    border-radius:26px;padding:8px
   }
   body::after{
     content:'';position:fixed;inset-inline:0;bottom:0;height:var(--tabbar-clear);z-index:39;pointer-events:none;
@@ -343,13 +342,127 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
   .tab:active{transform:scale(.96)}
   .tab .ico{transition:background .18s var(--ease),color .18s var(--ease);border-radius:11px;padding:5px;width:30px;height:30px;color:inherit}
   .tab[aria-current="page"]{
-    background:linear-gradient(158deg,var(--brand-2),var(--brand));color:#fff;font-weight:600;
-    box-shadow:0 8px 18px rgba(30,42,90,.22)
+    background:linear-gradient(158deg,var(--brand-2),var(--brand));color:#fff;font-weight:600
   }
   .tab[aria-current="page"]:hover{background:linear-gradient(158deg,var(--brand-2),var(--brand));color:#fff}
   .tab[aria-current="page"] .ico{color:#fff}
   .toasts{bottom:104px;inset-inline:24px;transform:none;align-items:center}
 }
+
+
+/* ---------- specialty label ---------- */
+.spec-label{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:7px 13px;border-radius:99px;
+  border:1px solid var(--line);background:var(--card);font-size:12.5px;color:var(--ink-2)}
+.spec-label .sl-ico{color:var(--accent);display:grid;place-items:center}
+.spec-label b{font-weight:600;color:var(--ink)}
+.spec-label .sl-sub{font-size:11px;color:var(--ink-3)}
+
+/* ---------- level row / streak ---------- */
+.lvl{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.lvl-ico{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:var(--mint);color:var(--mint-ink);flex:none}
+.lvl-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.lvl-main b{font-size:13.5px;font-weight:600}
+.lvl-main span{font-size:11.5px;color:var(--ink-3)}
+.pips{display:flex;gap:5px;flex:none}
+.pips i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .3s var(--ease)}
+.pips i.on{background:var(--accent)}
+.streak-chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:#3a2a08;background:var(--amber);border-radius:99px;padding:3px 8px;flex:none}
+.streak-chip b{font-weight:700}
+
+/* ---------- events feed ---------- */
+.evts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.evt{display:flex;flex-direction:column;gap:5px;padding:14px 15px;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:transform .16s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
+.evt:hover{transform:translateY(-1px);box-shadow:var(--sh-hi);border-color:#d5dced}
+.evt-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.evt-date{font-size:11.5px;font-weight:600;color:var(--accent)}
+.evt b{font-size:14px;font-weight:600;line-height:1.35}
+.evt-meta{font-size:11.5px;color:var(--ink-3)}
+.evt-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
+.evt-pts{font-size:12px;color:var(--ink-2)}
+@media (max-width:1023px){ .evts{grid-template-columns:minmax(0,1fr)} .toolbar .muted{display:none} }
+
+/* ---------- centres ---------- */
+.ch{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.centers-head{display:flex;flex-direction:column;gap:12px;padding:16px}
+.centers-head .ch b{font-size:15px;display:block}
+.centers-head .ch span{font-size:12px;color:var(--ink-3);line-height:1.55;display:block;margin-top:3px}
+.centers-head .s-ico,.calc-intro .s-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--mint-ink);flex:none}
+.c-ico{display:inline-grid;place-items:center;margin-inline-end:7px;color:var(--accent);vertical-align:-3px}
+
+/* ---------- how points work ---------- */
+.calc-intro{display:flex;flex-direction:column;gap:12px;padding:16px}
+.calc-intro .ch b{font-size:16px;display:block}
+.calc-intro .ch span{font-size:12px;color:var(--ink-3);line-height:1.6;display:block;margin-top:3px}
+.yr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.yr i{font-style:normal;font-size:11px;text-align:center;padding:7px 0;border-radius:9px;background:var(--line-2);color:var(--ink-3)}
+.yr i.on{background:var(--mint);color:var(--mint-ink);font-weight:600}
+.flow{display:flex;flex-direction:column}
+.flow-row{display:flex;gap:12px;padding:13px 18px;border-top:1px solid var(--line-2);align-items:flex-start}
+.flow-row:first-child{border-top:0}
+.f-n{width:22px;height:22px;border-radius:50%;background:var(--line-2);color:var(--ink-2);font-size:11.5px;font-weight:600;display:grid;place-items:center;flex:none}
+.f-ico{color:var(--accent);flex:none;display:grid;place-items:center;width:22px;height:22px}
+.f-main{display:flex;flex-direction:column;gap:2px}
+.f-main b{font-size:13.5px;font-weight:600}
+.f-main span{font-size:12px;color:var(--ink-2);line-height:1.6}
+.tiny{font-size:11.5px;line-height:1.65}
+
+/* ---------- certificates ---------- */
+.certs-head{padding:14px 16px}
+.certs-head .ch{align-items:center;flex-wrap:wrap}
+.certs-head .ch b{font-size:14.5px;display:block}
+.certs-head .ch span{font-size:11.5px;color:var(--ink-3)}
+.cert{display:flex;flex-direction:row;gap:12px;align-items:center;text-align:start;width:100%;padding:12px 14px;cursor:pointer;transition:transform .16s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
+.cert:hover{transform:translateY(-1px);box-shadow:var(--sh-hi);border-color:#d5dced}
+.cert-thumb{width:46px;height:46px;border-radius:13px;background:var(--line-2);display:grid;place-items:center;color:var(--ink-3);flex:none;overflow:hidden}
+.cert-thumb img{width:100%;height:100%;object-fit:cover}
+.cert-body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.cert-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cert-top b{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cert-sub{font-size:11.5px;color:var(--ink-3)}
+.cert-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pts-pill{font-size:11.5px;font-weight:600;color:var(--mint-ink);background:var(--mint);border-radius:8px;padding:2px 9px}
+.cert-more{color:#b9c0d4;display:grid;place-items:center}
+
+/* ---------- sheet ---------- */
+#sheetHost{display:none}
+#sheetHost.on{display:block}
+body.sheet-open{overflow:hidden}
+.sheet-bg{position:fixed;inset:0;background:rgba(10,20,30,.42);z-index:70;animation:fadeIn .18s var(--ease) both}
+.sheet{
+  position:fixed;inset-inline:0;bottom:0;z-index:71;background:var(--card);border-radius:22px 22px 0 0;
+  padding:10px 18px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;
+  max-height:88vh;overflow:auto;animation:sheetIn .26s var(--ease) both
+}
+@media (min-width:1024px){
+  .sheet{inset-inline:auto;left:50%;bottom:auto;top:50%;translate:-50% -50%;width:520px;border-radius:20px}
+}
+.sheet-grip{width:42px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 4px;flex:none}
+.sheet-img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;background:var(--line-2)}
+.sheet-img.ph{display:grid;place-items:center;height:150px;color:var(--ink-3)}
+.sheet-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sheet-h b{font-size:16px;font-weight:600;line-height:1.35}
+.sheet-meta{font-size:12px;color:var(--ink-3)}
+.sheet-pts{font-size:22px;font-weight:600;color:var(--mint-ink)}
+.sheet-desc{font-size:13px;color:var(--ink-2);line-height:1.7}
+.sheet-reason{font-size:12.5px;color:var(--danger);background:var(--danger-wash);border-radius:12px;padding:10px 12px}
+.sheet-acts{display:flex;gap:8px;margin-top:4px}
+.sheet-acts .btn{flex:1}
+.sheet-form{display:flex;flex-direction:column;gap:10px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:var(--ink-2)}
+.input{
+  font:inherit;font-size:13.5px;color:var(--ink);background:#F8FAFF;border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;width:100%;outline:none;transition:border-color .16s var(--ease),background .16s var(--ease)
+}
+.input:focus{border-color:#0B5F58;background:#fff}
+textarea.input{resize:vertical;min-height:64px}
+.err{font-size:12px;color:var(--danger);min-height:0}
+.upl{display:block;border:1px dashed #cfd8e6;border-radius:14px;padding:14px;cursor:pointer;background:#F8FAFF}
+.upl-in{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-3);font-size:11.5px}
+.upl-in b{font-size:13px;color:var(--ink-2)}
+.upl img{width:100%;max-height:180px;object-fit:cover;border-radius:10px;display:block}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
 /* ---------- motion ---------- */
 .view-in{animation:viewIn .26s var(--ease) both}
@@ -527,7 +640,7 @@ html[dir="rtl"] body{line-height:1.75}
 </style>
 </head>
 <body>
-<svg id="s-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><linearGradient id="scG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#99F6E4" stop-opacity=".95"/><stop offset="1" stop-color="#14B8A6" stop-opacity=".35"/></linearGradient></defs><symbol id="s-home" viewBox="0 0 24 24"><path d="M3.8 10.6 12 4.1l8.2 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9.6v9.8a.9.9 0 0 0 .9.9h10.2a.9.9 0 0 0 .9-.9V9.6Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="s-activities" viewBox="0 0 24 24"><rect x="4" y="4" width="6.6" height="6.6" rx="2" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol><symbol id="s-certificates" viewBox="0 0 24 24"><circle cx="12" cy="9.2" r="5.4" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M8.9 13.6 7.6 20.4l4.4-2.2 4.4 2.2-1.3-6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s-alerts" viewBox="0 0 24 24"><path d="M6.6 16.4h10.8c-1.4-1.5-1.7-2.8-1.7-5.4a3.7 3.7 0 0 0-7.4 0c0 2.6-.3 3.9-1.7 5.4Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.2 19.2a1.9 1.9 0 0 0 3.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-doc" viewBox="0 0 24 24"><path d="M6 3.8h7l4.4 4.4v11.4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.8a1 1 0 0 1 1-1Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 3.8v4.4h4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="s-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="url(#scG)" stroke="currentColor" stroke-width="2"/></symbol><symbol id="s-trend" viewBox="0 0 24 24"><circle cx="8.2" cy="8.4" r="2.7" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><circle cx="15.8" cy="15.6" r="2.7" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M17.8 6.2 6.2 17.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-board" viewBox="0 0 24 24"><path d="M12 3.6 19 6v6.2c0 4.2-3 7-7 8.2-4-1.2-7-4-7-8.2V6Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12.1l2.3 2.3 4.2-4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s-warn" viewBox="0 0 24 24"><path d="M12 4.2 3.9 19.4h16.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.8v4M12 16.9h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-cat-group" viewBox="0 0 24 24"><circle cx="9.2" cy="8.6" r="2.8" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M4.4 19.2a4.8 4.8 0 0 1 9.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15.4 6.4a2.6 2.6 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-cat-self" viewBox="0 0 24 24"><path d="M12 6.8C10.4 5.6 8 5.2 6 5.8v12.2c2-.6 4.4-.2 6 1 1.6-1.2 4-1.6 6-1V5.8c-2-.6-4.4-.2-6 1Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.8v12.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol><symbol id="s-cat-assessment" viewBox="0 0 24 24"><rect x="5" y="5.4" width="14" height="14.4" rx="2.6" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M9.2 3.8h5.6v3.4H9.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12.4l2.1 2.1 4-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<svg id="s-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><linearGradient id="scG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#99F6E4" stop-opacity=".95"/><stop offset="1" stop-color="#14B8A6" stop-opacity=".35"/></linearGradient></defs><symbol id="s-home" viewBox="0 0 24 24"><path d="M3.8 10.6 12 4.1l8.2 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9.6v9.8a.9.9 0 0 0 .9.9h10.2a.9.9 0 0 0 .9-.9V9.6Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="s-activities" viewBox="0 0 24 24"><rect x="4" y="4" width="6.6" height="6.6" rx="2" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol><symbol id="s-certificates" viewBox="0 0 24 24"><circle cx="12" cy="9.2" r="5.4" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M8.9 13.6 7.6 20.4l4.4-2.2 4.4 2.2-1.3-6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s-alerts" viewBox="0 0 24 24"><path d="M6.6 16.4h10.8c-1.4-1.5-1.7-2.8-1.7-5.4a3.7 3.7 0 0 0-7.4 0c0 2.6-.3 3.9-1.7 5.4Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.2 19.2a1.9 1.9 0 0 0 3.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-doc" viewBox="0 0 24 24"><path d="M6 3.8h7l4.4 4.4v11.4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.8a1 1 0 0 1 1-1Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 3.8v4.4h4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="s-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="url(#scG)" stroke="currentColor" stroke-width="2"/></symbol><symbol id="s-trend" viewBox="0 0 24 24"><circle cx="8.2" cy="8.4" r="2.7" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><circle cx="15.8" cy="15.6" r="2.7" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M17.8 6.2 6.2 17.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-board" viewBox="0 0 24 24"><path d="M12 3.6 19 6v6.2c0 4.2-3 7-7 8.2-4-1.2-7-4-7-8.2V6Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12.1l2.3 2.3 4.2-4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s-warn" viewBox="0 0 24 24"><path d="M12 4.2 3.9 19.4h16.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.8v4M12 16.9h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-cat-group" viewBox="0 0 24 24"><circle cx="9.2" cy="8.6" r="2.8" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M4.4 19.2a4.8 4.8 0 0 1 9.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M15.4 6.4a2.6 2.6 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="s-cat-self" viewBox="0 0 24 24"><path d="M12 6.8C10.4 5.6 8 5.2 6 5.8v12.2c2-.6 4.4-.2 6 1 1.6-1.2 4-1.6 6-1V5.8c-2-.6-4.4-.2-6 1Z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.8v12.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol><symbol id="s-cat-assessment" viewBox="0 0 24 24"><rect x="5" y="5.4" width="14" height="14.4" rx="2.6" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M9.2 3.8h5.6v3.4H9.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12.4l2.1 2.1 4-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s-centers" viewBox="0 0 24 24"><path d="M12 4.6a5.4 5.4 0 0 1 5.4 5.4c0 3.6-5.4 9.4-5.4 9.4S6.6 13.6 6.6 10A5.4 5.4 0 0 1 12 4.6z" fill="url(#scG)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.9" r="1.9" fill="#fff" stroke="currentColor" stroke-width="1.6"/></symbol><symbol id="s-calc" viewBox="0 0 24 24"><rect x="5.2" y="3.8" width="13.6" height="16.4" rx="2.6" fill="url(#scG)" stroke="currentColor" stroke-width="2"/><path d="M8.6 8h6.8M8.6 11.8h1.5M12 11.8h1.5M15.4 11.8h.01M8.6 15.6h1.5M12 15.6h1.5M15.4 15.6h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol><symbol id="s-badge" viewBox="0 0 24 24"><path d="M12 3.8l2.4 1.7 2.9-.2 1 2.8 2.3 1.8-1.1 2.7 1.1 2.7-2.3 1.8-1 2.8-2.9-.2L12 21.4l-2.4-1.7-2.9.2-1-2.8-2.3-1.8L4.5 12.6 3.4 9.9l2.3-1.8 1-2.8 2.9.2z" fill="url(#scG)" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.9 12.4l2.1 2.1 4-4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <div class="app">
   <aside class="side">
     <a class="brand" href="./" aria-label="الموقع التعريفي">
@@ -561,6 +674,7 @@ html[dir="rtl"] body{line-height:1.75}
   <nav class="tabbar" id="tabbar" aria-label="التنقل"></nav>
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="sheetHost"></div>
 <script>
 /* ---------------- icons ---------------- */
 const I = {
@@ -577,7 +691,10 @@ const I = {
   search:'M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.4-4.4',
   target:'M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z',
   trend:'M4 16.5 9.2 11l3.3 3.2L20 7M20 7h-4.6M20 7v4.4',
-  cal:'M4.8 6.6h14.4v13.2H4.8zM8.4 3.8v4M15.6 3.8v4M4.8 10.6h14.4'
+  cal:'M4.8 6.6h14.4v13.2H4.8zM8.4 3.8v4M15.6 3.8v4M4.8 10.6h14.4',
+  pin:'M12 4.6a5.4 5.4 0 0 1 5.4 5.4c0 3.6-5.4 9.4-5.4 9.4S6.6 13.6 6.6 10A5.4 5.4 0 0 1 12 4.6zM12 8.3a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z',
+  flame:'M12 4.2c2.7 3 4.7 4.9 4.7 7.5a4.7 4.7 0 0 1-9.4 0c0-1.5.6-2.6 1.7-3.6.2 1.4.8 2.2 1.8 2.6-.4-2.2.2-4.4 1.2-6.5z',
+  image:'M4.4 5.4h15.2v13.2H4.4zM4.4 15.2l4.3-4 3.4 3.2 3-2.8 4.5 4.2M15.6 9.4h.01'
 };
 const svg = (d, s=20) => '<svg class="ico" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
 const sic = (n, s=18) => '<svg class="sico" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#s-'+n+'"/></svg>';
@@ -619,6 +736,12 @@ const SPECIALTIES = [
       { id:'p-int-pub', name:'نشر بحث في مجلة دولية', cat:'self', unit:'fixed', fixed:30, rateLabel:'30 نقطة', capLabel:'لكل بحث' },
       { id:'p-exam', name:'المشاركة في امتحان مهني معتمد', cat:'assessment', unit:'fixed', fixed:10, cap:30, rateLabel:'10 نقاط لكل امتحان', capLabel:'أقصى 30 في العام' }
     ]},
+  { key:'dentistry', short:'أسنان', name:'طب الأسنان', total:0, empty:true, demo:true,
+    rule:'جدول طب الأسنان مش مضاف في النسخة التجريبية', activities:[] },
+  { key:'veterinary', short:'بيطري', name:'الطب البيطري', total:0, empty:true, demo:true,
+    rule:'جدول الطب البيطري مش مضاف في النسخة التجريبية', activities:[] },
+  { key:'nursing', short:'تمريض', name:'التمريض', total:0, empty:true, demo:true,
+    rule:'جدول التمريض مش مضاف في النسخة التجريبية', activities:[] },
   { key:'physiotherapy', short:'علاج طبيعي', name:'العلاج الطبيعي', total:0, empty:true,
     rule:'صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط منشور', activities:[] }
 ];
@@ -626,14 +749,18 @@ const SPECIALTIES = [
 const state = {
   view:'home',
   spec:'medicine',
+  streak:12,
+  centerCat:'all',
+  sheet:null,
+  tmpImg:null,
   earned:97,
   years:[{y:2022,p:12},{y:2023,p:34},{y:2024,p:41},{y:2025,p:10},{y:2026,p:0}],
   cats:{ group:62, self:25, assessment:10 },
   certs:[
-    { id:'c1', title:'مؤتمر الجمعية المصرية للقلب', provider:'الجمعية المصرية للقلب', date:'مارس 2025', points:24, status:'counted' },
-    { id:'c2', title:'ورشة عمل محلية: أساسيات السونار', provider:'مستشفى طنطا الجامعي', date:'أغسطس 2025', points:12, status:'counted' },
-    { id:'c3', title:'مؤتمر السكر والغدد الصماء', provider:'الجمعية العربية للسكر', date:'نوفمبر 2026', points:20, status:'review' },
-    { id:'c4', title:'دورة تدريبية أونلاين', provider:'منصة تدريب خاصة', date:'يوليو 2026', points:0, status:'rejected', reason:'النشاط مش معتمد مسبقًا من المجلس' }
+    { id:'c1', title:'مؤتمر الجمعية المصرية للقلب', provider:'الجمعية المصرية للقلب', date:'مارس 2025', points:24, status:'counted', desc:'حضور 12 ساعة في المؤتمر السنوي، منها جلستان عن قصور القلب. النقاط اتقصّت على سقف المؤتمر.' },
+    { id:'c2', title:'ورشة عمل محلية: أساسيات السونار', provider:'مستشفى طنطا الجامعي', date:'أغسطس 2025', points:12, status:'counted', desc:'ورشة عملية 6 ساعات، والتقييم في آخر الورشة كان جزء من الاعتماد.' },
+    { id:'c3', title:'مؤتمر السكر والغدد الصماء', provider:'الجمعية العربية للسكر', date:'نوفمبر 2026', points:20, status:'review', desc:'الشهادة مرفوعة ومعاها الأجندة. المجلس بيراجع الاعتماد المسبق للنشاط قبل ما النقاط تتأكد.' },
+    { id:'c4', title:'دورة تدريبية أونلاين', provider:'منصة تدريب خاصة', date:'يوليو 2026', points:0, status:'rejected', reason:'النشاط مش معتمد مسبقًا من المجلس', desc:'المنصة مش في قائمة الجهات المعتمدة، فالدورة ماحتسبتش. لو المنصة اتضافت للقائمة، الشهادة ممكن تتراجع تاني.' }
   ],
   recent:[
     { date:'28 نوفمبر', name:'ورشة جراحة الجلد الجزئي', meta:'تعليم جماعي · 3 ساعات', pts:4, cat:'group' },
@@ -660,14 +787,19 @@ const $ = (s) => document.querySelector(s);
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 const NAV = [
-  { key:'home', label:'الرئيسية', icon:I.home },
-  { key:'activities', label:'الأنشطة', icon:I.grid },
-  { key:'certificates', label:'شهاداتي', icon:I.award },
-  { key:'alerts', label:'التنبيهات', icon:I.bell }
+  { key:'home', label:'الرئيسية', short:'الرئيسية', icon:I.home },
+  { key:'activities', label:'أحدث الأنشطة', short:'أحدث الأنشطة', icon:I.grid },
+  { key:'centers', label:'المنصات والمراكز المعتمدة', short:'المراكز', icon:I.doc },
+  { key:'calc', label:'طريقة حساب النقاط', short:'طريقة الحساب', icon:I.target },
+  { key:'certificates', label:'شهاداتي', short:'شهاداتي', icon:I.award },
+  { key:'alerts', label:'التنبيهات', short:'التنبيهات', icon:I.bell }
 ];
+const TABS = ['home','activities','centers','calc','certificates'];
 const TITLES = {
   home:['أهلا د. محمد','دورة ' + CYCLE],
-  activities:['الأنشطة','كل نشاط بمعدله وسقفه قبل ما تضيفه'],
+  activities:['أحدث الأنشطة','مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته'],
+  centers:['المنصات والمراكز المعتمدة','الجهات اللي نشاطها بيتحسب، مرتبة بالفئة'],
+  calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والسقف بيقصّ إمتى'],
   detail:['تفاصيل النشاط','احسب النقاط قبل ما ترفع الشهادة'],
   certificates:['شهاداتي','اللي محتسب، واللي لسه بيتراجع، والمرفوض'],
   alerts:['التنبيهات','حاجات محتاجة منك قرار قبل 31 ديسمبر']
@@ -710,9 +842,9 @@ function renderNav(){
       '<span>' + n.label + '</span>' +
     '</button>').join('');
   $('#nav').innerHTML = html;
-  $('#tabbar').innerHTML = NAV.map(n =>
+  $('#tabbar').innerHTML = NAV.filter(n => TABS.indexOf(n.key) > -1).map(n =>
     '<button class="tab" data-nav="' + n.key + '"' + (state.view === n.key ? ' aria-current="page"' : '') + '>' +
-      '<span class="ico-wrap">' + sic(n.key, 21) + (n.key === 'alerts' ? badgeHtml : '') + '</span>' + '<span>' + n.label + '</span></button>').join('');
+      '<span class="ico-wrap">' + sic(n.key, 21) + '</span>' + '<span>' + n.short + '</span></button>').join('');
   syncTabbarClear();
 }
 
@@ -742,6 +874,7 @@ function setView(key, opts){
   window.scrollTo({ top: 0, behavior: 'auto' });
   bind();
   if (window.__lang) applyLang();
+  renderSheet();
   revealInit(v);
   if (key === 'home') animateHome();
   if (key === 'detail') animateDetail();
@@ -750,15 +883,18 @@ function setView(key, opts){
 function render(){
   if (state.view === 'home') return viewHome();
   if (state.view === 'activities') return viewActivities();
+  if (state.view === 'centers') return viewCenters();
+  if (state.view === 'calc') return viewCalc();
   if (state.view === 'detail') return viewDetail();
   if (state.view === 'certificates') return viewCerts();
   return viewAlerts();
 }
 
 /* ---------------- views ---------------- */
-function specChips(){
-  return '<div class="chips" role="group" aria-label="التخصص">' + SPECIALTIES.map(s =>
-    '<button class="chip" data-spec="' + s.key + '" aria-pressed="' + (s.key === state.spec) + '">' + s.short + '</button>').join('') + '</div>';
+function specLabel(){
+  const s = spec();
+  return '<div class="spec-label"><span class="sl-ico">' + sic('badge', 15) + '</span>' +
+    '<b>' + s.name + '</b><span class="sl-sub">تخصصك من التسجيل</span></div>';
 }
 
 function donutSVG(){
@@ -776,6 +912,26 @@ function donutSVG(){
     '</svg><div class="donut-mid"><b>' + fmt(state.earned) + '</b><span>نقطة</span></div></div>';
 }
 
+function tierInfo(){
+  const total = spec().total || 0;
+  const pct = total ? Math.min(100, Math.round(state.earned / total * 100)) : 0;
+  const TIERS = [{ at:0, name:'بداية الدورة' }, { at:25, name:'ربع الطريق' }, { at:50, name:'نص الطريق' }, { at:75, name:'قريب من التجديد' }, { at:100, name:'الدورة مكتملة' }];
+  let idx = 0;
+  TIERS.forEach((t, i) => { if (pct >= t.at) idx = i; });
+  return { pct:pct, idx:idx, name:TIERS[idx].name, next:TIERS[idx + 1] || null };
+}
+
+function lvlRow(){
+  const t = tierInfo();
+  const pips = [0, 25, 50, 75, 100].map(v => '<i class="' + (t.pct >= v ? 'on' : '') + '"></i>').join('');
+  return '<div class="lvl">' +
+    '<span class="lvl-ico">' + sic('badge', 18) + '</span>' +
+    '<span class="lvl-main"><b>' + t.name + '</b><span>' + (t.next ? 'باقي ' + (t.next.at - t.pct) + '% على «' + t.next.name + '»' : 'خلصت الدورة، جدد الترخيص') + '</span></span>' +
+    '<span class="streak-chip">' + svg(I.flame, 12) + '<b>' + state.streak + '</b></span>' +
+    '<span class="pips" aria-hidden="true">' + pips + '</span>' +
+  '</div>';
+}
+
 function viewHome(){
   const s = spec();
   const total = s.total || 0;
@@ -789,12 +945,12 @@ function viewHome(){
   const catTotal = Object.values(state.cats).reduce((a,b)=>a+b,0) || 1;
 
   if (s.empty){
-    return '<div class="stack view-in">' + specChips() +
-      '<div class="empty"><b>مفيش قواعد منشورة للعلاج الطبيعي</b>' +
-      '<span>صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط ولا سقوف. التطبيق بيقول كده بدل ما يخترع أرقام.</span></div></div>';
+    return '<div class="stack view-in">' + specLabel() +
+      '<div class="empty"><b>مفيش جدول نقاط لـ' + s.name + ' في النسخة التجريبية</b>' +
+      '<span>' + (s.demo ? 'الجدول مش مضاف هنا لسه، والتطبيق بيقول كده بدل ما يخترع أرقام.' : 'صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط ولا سقوف. التطبيق بيقول كده بدل ما يخترع أرقام.') + '</span></div></div>';
   }
 
-  return '<div class="stack view-in">' + specChips() + '' +
+  return '<div class="stack view-in">' + specLabel() + lvlRow() +
 
   '<section class="hero">' +
     '<div class="hero-top"><span>دورتك ' + CYCLE + '</span><span class="pill">باقي ' + DAYS_LEFT + ' يوم</span></div>' +
@@ -855,31 +1011,96 @@ function viewHome(){
   '</div>';
 }
 
+function feedItems(){
+  const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const d = (n) => { const x = new Date(Date.now() + n*86400000); return x.getDate() + ' ' + M[x.getMonth()]; };
+  return [
+    { id:'f1', name:'مؤتمر القاهرة الدولي للباطنة', cat:'group', act:'m-int-conf', hours:18, date:d(6), place:'القاهرة', org:'جمعية الباطنة المصرية' },
+    { id:'f2', name:'ورشة السونار التداخلية', cat:'group', act:'m-int-ws', hours:8, date:d(11), place:'الإسكندرية', org:'مركز التدريب الجامعي' },
+    { id:'f3', name:'ندوة الصدفية: ما بعد البيولوجي', cat:'group', act:'m-local-conf', hours:3, date:d(14), place:'أونلاين', org:'الجمعية المصرية للجلد' },
+    { id:'f4', name:'التقويم المعرفي — الربع الرابع', cat:'assessment', act:'m-cog', hours:4, date:d(19), place:'أونلاين', org:'المجلس الصحي' },
+    { id:'f5', name:'مؤتمر أمراض القلب التداخلية', cat:'group', act:'m-int-conf', hours:16, date:d(27), place:'الغردقة', org:'جمعية القلب' },
+    { id:'f6', name:'قراءة عدد دورية — ديسمبر', cat:'self', act:'m-journal', hours:0, date:d(3), place:'أونلاين', org:'المجلة الطبية' }
+  ];
+}
+
 function viewActivities(){
   const s = spec();
-  if (s.empty){
-    return '<div class="stack view-in">' + specChips() +
-      '<div class="empty"><b>مفيش جدول نقاط للعلاج الطبيعي</b><span>المجلس لسه ما نشرش قواعد التخصص ده، فمفيش نشاط نقدر نحسبه.</span></div></div>';
-  }
   const q = state.search.trim();
-  const list = s.activities.filter(a => (state.filter === 'all' || a.cat === state.filter) && (!q || a.name.includes(q)));
-  return '<div class="stack view-in">' + specChips() +
+  const list = feedItems().filter(it => (state.filter === 'all' || it.cat === state.filter) && (!q || it.name.includes(q)));
+  const cards = list.map(it => {
+    const a = s.activities.find(x => x.id === it.act);
+    const c = a ? calcFor(a, it.hours || 1) : null;
+    return '<article class="evt">' +
+      '<div class="evt-top"><span class="evt-date">' + it.date + '</span><span class="tag ok">متاح</span></div>' +
+      '<b>' + it.name + '</b>' +
+      '<span class="evt-meta">' + it.org + ' · ' + it.place + (it.hours ? ' · ' + it.hours + ' ساعة' : '') + '</span>' +
+      '<div class="evt-foot"><span class="evt-pts">' + (c ? 'حتى ' + fmt(c.pts) + ' نقطة' : 'الجدول مش متاح') + '</span>' +
+      (c ? '<button class="btn sm" data-pick="' + a.id + '">احسبها</button>' : '') + '</div>' +
+    '</article>';
+  }).join('');
+  return '<div class="stack view-in">' + specLabel() +
     '<div class="toolbar">' +
       '<label class="search">' + svg(I.search, 17) + '<input id="q" type="search" placeholder="دوّر على نشاط" value="' + esc(q) + '" aria-label="بحث في الأنشطة"></label>' +
       '<div class="chips">' +
         '<button class="chip" data-chip="all" aria-pressed="' + (state.filter === 'all') + '">الكل</button>' +
         Object.keys(CATS).map(k => '<button class="chip" data-chip="' + k + '" aria-pressed="' + (state.filter === k) + '">' + CATS[k].label + '</button>').join('') +
       '</div>' +
-      '<span class="muted" style="font-size:12px;margin-inline-start:auto">' + list.length + ' نشاط</span>' +
+      '<span class="muted" style="font-size:12px;margin-inline-start:auto">' + list.length + ' نشاط متاح</span>' +
     '</div>' +
-    '<div class="items">' + list.map(a =>
-      '<button class="item" data-pick="' + a.id + '">' +
-        '<span class="dot-c" style="background:' + CATS[a.cat].color + '"></span>' +
-        '<span class="i-main"><b>' + a.name + '</b><span>' + a.rateLabel + ' · ' + a.capLabel + '</span></span>' +
-        '<span class="i-chev">' + svg(I.chev, 16) + '</span>' +
-      '</button>').join('') +
-    '</div>' +
-    (list.length ? '' : '<div class="empty"><b>مفيش نشاط بالاسم ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع.</span></div>') +
+    (cards ? '<div class="evts">' + cards + '</div>' : '<div class="empty"><b>مفيش نشاط بالاسم ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع.</span></div>') +
+    '<section class="card">' +
+      '<div class="card-head"><h2>آخر النشاطات المسجلة</h2><button class="link" data-nav="certificates">كل الشهادات</button></div>' +
+      '<div class="rows">' + state.recent.map(r =>
+        '<div class="row"><span class="r-date">' + r.date + '</span>' +
+        '<span class="r-main"><span class="r-line"><span class="r-ico" style="color:' + (CATS[r.cat] ? CATS[r.cat].color : '#0D9488') + '">' + sic('cat-' + (r.cat || 'group'), 16) + '</span><b>' + r.name + '</b></span><span>' + r.meta + '</span></span>' +
+        '<span class="r-pts">+' + r.pts + '</span></div>').join('') +
+      '</div>' +
+    '</section>' +
+  '</div>';
+}
+
+const CENTER_CATS = [
+  { key:'assoc', label:'جمعيات طبية', ico:'cat-group' },
+  { key:'uni', label:'جامعات ومستشفيات جامعية', ico:'board' },
+  { key:'priv', label:'مراكز تدريب خاصة', ico:'target' },
+  { key:'online', label:'منصات تعليم أونلاين', ico:'cat-self' }
+];
+const CENTERS = [
+  { cat:'assoc', name:'جمعية القلب — القاهرة', city:'القاهرة', kinds:'مؤتمرات · ندوات', cap:'حتى 30 نقطة' },
+  { cat:'assoc', name:'جمعية الجلد — القاهرة', city:'القاهرة', kinds:'مؤتمرات · ورش', cap:'حتى 20 نقطة' },
+  { cat:'assoc', name:'جمعية السكر والغدد', city:'الإسكندرية', kinds:'مؤتمرات', cap:'حتى 30 نقطة' },
+  { cat:'uni', name:'مستشفى جامعي — طنطا', city:'طنطا', kinds:'ورش · تقويم', cap:'حتى 20 نقطة' },
+  { cat:'uni', name:'مستشفى جامعي — عين شمس', city:'القاهرة', kinds:'مؤتمرات · ورش', cap:'حتى 30 نقطة' },
+  { cat:'uni', name:'كلية الطب — المنصورة', city:'المنصورة', kinds:'محاضرات · تقويم', cap:'حتى 10 نقاط' },
+  { cat:'priv', name:'مركز تدريب معتمد — الإسكندرية', city:'الإسكندرية', kinds:'ورش عملية', cap:'حتى 20 نقطة' },
+  { cat:'priv', name:'مركز تدريب معتمد — الجيزة', city:'الجيزة', kinds:'دورات قصيرة', cap:'حتى 20 نقطة' },
+  { cat:'online', name:'منصة تعليم طبي — أونلاين', city:'أونلاين', kinds:'دورات · ويبنار', cap:'حتى 20 نقطة' },
+  { cat:'online', name:'مكتبة دوريات طبية', city:'أونلاين', kinds:'تعلم ذاتي', cap:'حتى 8 نقاط' }
+];
+
+function viewCenters(){
+  const cats = state.centerCat === 'all' ? CENTER_CATS : CENTER_CATS.filter(c => c.key === state.centerCat);
+  return '<div class="stack view-in">' +
+    '<section class="card centers-head">' +
+      '<div class="ch"><div><b>' + CENTERS.length + ' جهة في الدليل</b><span>الجهات اللي نشاطها بيتحسب في الدورة، ومقسومة على فئات</span></div>' +
+      '<span class="s-ico">' + sic('centers', 20) + '</span></div>' +
+      '<div class="chips">' +
+        '<button class="chip" data-ccat="all" aria-pressed="' + (state.centerCat === 'all') + '">الكل</button>' +
+        CENTER_CATS.map(c => '<button class="chip" data-ccat="' + c.key + '" aria-pressed="' + (state.centerCat === c.key) + '">' + c.label + '</button>').join('') +
+      '</div>' +
+    '</section>' +
+    cats.map(c => {
+      const rows = CENTERS.filter(x => x.cat === c.key);
+      return '<section class="card">' +
+        '<div class="card-head"><h2><span class="c-ico">' + sic(c.ico, 16) + '</span>' + c.label + '</h2><span class="muted" style="font-size:11.5px">' + rows.length + ' جهة</span></div>' +
+        '<div class="rows">' + rows.map(x =>
+          '<div class="row"><span class="r-main"><span class="r-line"><b>' + x.name + '</b></span><span>' + x.city + ' · ' + x.kinds + '</span></span>' +
+          '<span class="r-pts">' + x.cap + '</span></div>').join('') +
+        '</div>' +
+      '</section>';
+    }).join('') +
+    '<p class="muted tiny">الدليل ده توضيحي في النسخة التجريبية، والقائمة الحقيقية بتتحدّث من المجلس.</p>' +
   '</div>';
 }
 
@@ -932,20 +1153,131 @@ function stepsHTML(a, c){
   return out;
 }
 
-function viewCerts(){
-  const labels = { counted:'محتسبة', review:'قيد المراجعة', rejected:'مرفوضة' };
-  const cls = { counted:'ok', review:'wait', rejected:'no' };
-  return '<div class="stack view-in certs">' +
-    state.certs.map(c =>
-      '<section class="card cert">' +
-        '<div class="cert-top"><b>' + c.title + '</b><span class="tag ' + cls[c.status] + '">' + labels[c.status] + '</span></div>' +
-        '<div class="cert-sub">' + c.provider + ' · ' + c.date + '</div>' +
-        '<div class="cert-foot"><span>' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
-          (c.status === 'review' ? '<button class="btn sm ghost" data-approve="' + c.id + '">اعتماد</button>' : '') +
-          (c.status === 'rejected' ? '<span style="color:var(--danger)">' + c.reason + '</span>' : '') +
-        '</div>' +
-      '</section>').join('') +
+const CAT_DESC = {
+  group:'مؤتمرات وورش وندوات ومحاضرات',
+  self:'قراءة ونشر ودرجات علمية',
+  assessment:'تقويم معرفي وتقويم ذاتي'
+};
+
+function flowRow(n, ico, title, body){
+  return '<div class="flow-row"><span class="f-n">' + n + '</span><span class="f-ico">' + sic(ico, 17) + '</span>' +
+    '<span class="f-main"><b>' + title + '</b><span>' + body + '</span></span></div>';
+}
+
+function viewCalc(){
+  const s = spec();
+  const total = s.total || 0;
+  const yearsOn = state.years.filter(y => y.p > 0).length;
+  return '<div class="stack view-in">' + specLabel() +
+    '<section class="card calc-intro">' +
+      '<div class="ch"><div><b>' + (total ? total + ' نقطة في 5 سنين' : 'الجدول مش متاح') + '</b><span>' + s.rule + '</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
+      '<div class="yr">' + state.years.map(y => '<i class="' + (y.p > 0 ? 'on' : '') + '">' + y.y + '</i>').join('') + '</div>' +
+      '<p class="muted tiny">لازم نشاط في 3 سنين على الأقل من الخمس. عندك نشاط في ' + yearsOn + ' سنين.</p>' +
+    '</section>' +
+    '<section class="card">' +
+      '<div class="card-head"><h2>المعادلة في 3 خطوات</h2></div>' +
+      '<div class="flow">' +
+        flowRow(1, 'calc', 'الساعات × معامل النشاط', 'كل نشاط ليه معامل: مؤتمر دولي 2 لكل ساعة، محلي 1، والتعلم الذاتي بنقاط ثابتة.') +
+        flowRow(2, 'board', 'السقف بيقصّ', 'لو الناتج عدّى سقف النشاط، بيتحسب السقف بس، والفرق بيظهرلك مرفوض مش ناقص من غير سبب.') +
+        flowRow(3, 'trend', 'بيتجمع على الدورة', 'مجموع النشاطات بيتقارن بالحد الأدنى للدورة، ومعاه شرط النشاط في 3 سنين.') +
+      '</div>' +
+    '</section>' +
+    '<section class="card">' +
+      '<div class="card-head"><h2>الفئات اللي بتتحسب</h2></div>' +
+      '<div class="rows">' + Object.keys(CATS).map(k =>
+        '<div class="row"><span class="r-main"><span class="r-line"><span class="dot-c" style="background:' + CATS[k].color + '"></span><b>' + CATS[k].label + '</b></span><span>' + CAT_DESC[k] + '</span></span></div>').join('') +
+      '</div>' +
+    '</section>' +
+    '<section class="card">' +
+      '<div class="card-head"><h2>جدول النشاط — ' + s.name + '</h2></div>' +
+      (s.activities.length
+        ? '<div class="rows">' + s.activities.map(a =>
+            '<div class="row"><span class="r-main"><span class="r-line"><b>' + a.name + '</b></span><span>' + a.rateLabel + ' · ' + a.capLabel + '</span></span></div>').join('') + '</div>'
+        : '<div class="empty"><b>مفيش جدول منشور للتخصص ده</b><span>النسخة التجريبية مش مضاف فيها جدول ' + s.name + '، فمفيش أرقام نقدر نعرضها.</span></div>') +
+    '</section>' +
+    '<p class="muted tiny">الصفحة دي بتشرح القاعدة. الحساب بيحصل على النشاط نفسه من تاب أحدث الأنشطة.</p>' +
   '</div>';
+}
+
+const CERT_LABELS = { counted:'محتسبة', review:'قيد المراجعة', rejected:'مرفوضة' };
+const CERT_CLS = { counted:'ok', review:'wait', rejected:'no' };
+
+function viewCerts(){
+  const counted = state.certs.filter(c => c.status === 'counted').length;
+  const review = state.certs.filter(c => c.status === 'review').length;
+  return '<div class="stack view-in certs">' +
+    '<section class="card certs-head">' +
+      '<div class="ch"><div><b>' + state.certs.length + ' شهادة</b><span>' + counted + ' محتسبة · ' + review + ' قيد المراجعة</span></div>' +
+      '<button class="btn" data-addcert="1">' + svg(I.plus, 17) + ' أضف شهادة</button></div>' +
+    '</section>' +
+    state.certs.map(c =>
+      '<button class="card cert" data-cert="' + c.id + '">' +
+        '<span class="cert-thumb">' + (c.img ? '<img src="' + c.img + '" alt="صورة الشهادة">' : sic('certificates', 20)) + '</span>' +
+        '<span class="cert-body">' +
+          '<span class="cert-top"><b>' + c.title + '</b><span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span></span>' +
+          '<span class="cert-sub">' + c.provider + ' · ' + c.date + '</span>' +
+          '<span class="cert-foot"><span class="pts-pill">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
+          '<span class="cert-more">' + svg(I.chev, 14) + '</span></span>' +
+        '</span>' +
+      '</button>').join('') +
+  '</div>';
+}
+
+function sheetHTML(){
+  const sh = state.sheet;
+  if (!sh) return '';
+  if (sh.type === 'add') return addSheetHTML();
+  const c = state.certs.find(x => x.id === sh.id);
+  if (!c) return '';
+  return '<div class="sheet-bg" data-sheetclose="1"></div>' +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="تفاصيل الشهادة">' +
+      '<div class="sheet-grip"></div>' +
+      (c.img ? '<img class="sheet-img" src="' + c.img + '" alt="صورة الشهادة">' : '<div class="sheet-img ph">' + sic('certificates', 34) + '</div>') +
+      '<div class="sheet-h"><b>' + c.title + '</b><span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span></div>' +
+      '<div class="sheet-meta">' + c.provider + ' · ' + c.date + '</div>' +
+      '<div class="sheet-pts">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</div>' +
+      (c.desc ? '<p class="sheet-desc">' + c.desc + '</p>' : '') +
+      (c.reason ? '<p class="sheet-reason">' + c.reason + '</p>' : '') +
+      '<div class="sheet-acts">' +
+        (c.status === 'review' ? '<button class="btn" data-approve="' + c.id + '">اعتماد الشهادة</button>' : '') +
+        '<button class="btn ghost" data-sheetclose="1">إغلاق</button>' +
+      '</div>' +
+    '</div>';
+}
+
+function addSheetHTML(){
+  return '<div class="sheet-bg" data-sheetclose="1"></div>' +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="أضف شهادة">' +
+      '<div class="sheet-grip"></div>' +
+      '<div class="sheet-h"><b>أضف شهادة</b></div>' +
+      '<div class="sheet-meta">ارفع صورة الشهادة واكتب نقاطها ووصف قصير.</div>' +
+      '<form id="addForm" class="sheet-form" novalidate>' +
+        '<label class="upl" id="uplBox">' +
+          '<input id="fImg" type="file" accept="image/*" hidden>' +
+          '<span class="upl-in" id="uplIn">' + svg(I.image, 22) + '<b>ارفع صورة الشهادة</b><span>JPG أو PNG</span></span>' +
+        '</label>' +
+        '<div class="field"><label for="fTitle">اسم الشهادة</label><input class="input" id="fTitle" placeholder="مؤتمر أمراض القلب السنوي" autocomplete="off"></div>' +
+        '<div class="field"><label for="fProv">الجهة</label><input class="input" id="fProv" placeholder="جمعية القلب" autocomplete="off"></div>' +
+        '<div class="field"><label for="fPts">النقاط</label><input class="input" id="fPts" type="number" min="0" max="200" step="1" inputmode="numeric" placeholder="12"></div>' +
+        '<div class="field"><label for="fDesc">وصف</label><textarea class="input" id="fDesc" rows="3" placeholder="حضور 6 ساعات، منها ورشة عملية"></textarea></div>' +
+        '<div class="err" id="addErr"></div>' +
+        '<div class="sheet-acts"><button class="btn" type="submit">أضف الشهادة</button><button class="btn ghost" type="button" data-sheetclose="1">إلغاء</button></div>' +
+      '</form>' +
+    '</div>';
+}
+
+function renderSheet(){
+  const host = document.getElementById('sheetHost');
+  if (!host) return;
+  host.innerHTML = sheetHTML();
+  host.classList.toggle('on', !!state.sheet);
+  document.body.classList.toggle('sheet-open', !!state.sheet);
+  if (state.sheet && state.sheet.type === 'add'){
+    const inp = document.getElementById('fImg');
+    if (inp) inp.onchange = onPickImage;
+    const f = document.getElementById('addForm');
+    if (f) f.onsubmit = onSubmitCert;
+  }
 }
 
 function viewAlerts(){
@@ -1011,8 +1343,6 @@ function bind(){
     if (back){ setView('activities'); return; }
     const chip = e.target.closest('[data-chip]');
     if (chip){ state.filter = chip.dataset.chip; refreshActivities(); return; }
-    const sp = e.target.closest('[data-spec]');
-    if (sp){ state.spec = sp.dataset.spec; state.filter = 'all'; state.search = ''; setView('home'); return; }
     const ap = e.target.closest('[data-approve]');
     if (ap){
       const c = state.certs.find(x => x.id === ap.dataset.approve);
@@ -1076,6 +1406,65 @@ function refreshActivities(keepFocus){
   if (keepFocus && q){ const input = $('#q'); input.focus(); input.setSelectionRange(q.length, q.length); }
 }
 
+/* ---------------- sheet + certificates ---------------- */
+function onPickImage(e){
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    state.tmpImg = r.result;
+    const box = document.getElementById('uplIn');
+    if (box) box.outerHTML = '<img src="' + r.result + '" alt="معاينة الشهادة">';
+  };
+  r.readAsDataURL(f);
+}
+
+function onSubmitCert(ev){
+  ev.preventDefault();
+  const val = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
+  const title = val('fTitle').trim();
+  const prov = val('fProv').trim();
+  const pts = Number(val('fPts'));
+  const desc = val('fDesc').trim();
+  const err = document.getElementById('addErr');
+  if (!title){ if (err) err.textContent = 'اكتب اسم الشهادة الأول.'; return; }
+  if (!(pts >= 0) || isNaN(pts)){ if (err) err.textContent = 'اكتب عدد النقاط.'; return; }
+  const c = { id:'c' + Date.now(), title:title, provider:(prov || 'جهة غير محددة'), date:'النهارده',
+              points:Math.round(pts), status:'review', desc:desc, img:state.tmpImg || null };
+  state.certs.unshift(c);
+  state.sheet = null; state.tmpImg = null;
+  setView('certificates');
+  renderSheet();
+  toast('اتضافت: ' + c.title + ' — ' + c.points + ' نقطة في انتظار الاعتماد');
+}
+
+document.addEventListener('click', (e) => {
+  const addc = e.target.closest('[data-addcert]');
+  if (addc){ state.sheet = { type:'add' }; state.tmpImg = null; renderSheet(); return; }
+  const cert = e.target.closest('[data-cert]');
+  if (cert){ state.sheet = { type:'cert', id:cert.dataset.cert }; renderSheet(); return; }
+  const cc = e.target.closest('[data-ccat]');
+  if (cc){ state.centerCat = cc.dataset.ccat; setView('centers'); return; }
+  const inSheet = e.target.closest('#sheetHost');
+  if (inSheet){
+    const cl = e.target.closest('[data-sheetclose]');
+    if (cl){ state.sheet = null; renderSheet(); return; }
+    const ap = e.target.closest('[data-approve]');
+    if (ap){
+      const c = state.certs.find(x => x.id === ap.dataset.approve);
+      if (c && c.status === 'review'){
+        c.status = 'counted';
+        state.earned += c.points;
+        state.recent.unshift({ date:'النهارده', name:c.title, meta:'شهادة معتمدة', pts:c.points, cat:'group' });
+        toast('اتعمدت: ' + c.title + ' — ' + c.points + ' نقطة');
+      }
+      state.sheet = null;
+      setView('certificates');
+      renderSheet();
+    }
+  }
+});
+
 /* ---------------- boot ---------------- */
 document.addEventListener('click', (e) => {
   const nav = e.target.closest('[data-nav]');
@@ -1125,6 +1514,14 @@ var EN = {
 "ابدأ بدورتك الحالية":"Start your current cycle","وشوف ناقصك كام":"and see what is missing",
 "حساب تجريبي في دقيقة: اختار طبيب أو صيدلي، إيميل وباسورد، وكود تحقق بيظهرلك على الشاشة.":"A demo account in a minute: pick doctor or pharmacist, email and password, and a code shown on screen.",
 "عندي حساب":"I have an account","الرئيسية":"Home","الداشبورد":"Dashboard","الأنشطة":"Activities","شهاداتي":"Certificates","التنبيهات":"Alerts",
+"أحدث الأنشطة":"Latest activities","المنصات والمراكز المعتمدة":"Platforms and centres","طريقة حساب النقاط":"How points work","المراكز":"Centres","طريقة الحساب":"How it works",
+"مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته":"Conferences and workshops open now, plus what you logged","الجهات اللي نشاطها بيتحسب، مرتبة بالفئة":"Bodies whose activity counts, grouped by category","إزاي النقطة بتتحسب، والسقف بيقصّ إمتى":"How a point is counted, and when the cap bites",
+"جهة في الدليل":"bodies listed","الكل":"All","جهة":"bodies","متاح":"Open","حتى":"up to","نشاط متاح":"activities open","الجدول مش متاح":"Table not available",
+"آخر النشاطات المسجلة":"Recently logged","أضف شهادة":"Add certificate","شهادة":"certificates","محتسبة":"counted","صفر نقطة":"zero points",
+"المعادلة في 3 خطوات":"The maths in three steps","الفئات اللي بتتحسب":"Categories that count","جدول النشاط":"Activity table","مفيش جدول منشور للتخصص ده":"No table published for this specialty",
+"بداية الدورة":"Start of the cycle","ربع الطريق":"A quarter in","نص الطريق":"Halfway","قريب من التجديد":"Close to renewal","الدورة مكتملة":"Cycle complete",
+"ارفع صورة الشهادة":"Upload the certificate image","اسم الشهادة":"Certificate name","الجهة":"Provider","النقاط":"Points","وصف":"Description","إلغاء":"Cancel","إغلاق":"Close","اعتماد الشهادة":"Approve certificate","تفاصيل الشهادة":"Certificate details",
+
 "نسخة تجريبية للعرض. الحساب والكود بيتموا على المتصفح بس (مفيش سيرفر ولا إيميل حقيقي)، والأرقام قواعد استرشادية — راجع دايماً قواعد المجلس الأعلى للتخصصات الطبية قبل تجديد الترخيص.":"Demo only. Accounts and the code live in the browser (no server, no real email), and the figures are indicative. Always check the board's own rules before renewing a licence.",
 "اختار صفتك الأول — النقاط والسقوف بتختلف بين طبيب وصيدلي.":"Pick your role first. Points and caps differ between a doctor and a pharmacist.",
 "طبيب":"Doctor","بشري أو أسنان":"Medicine or dentistry","صيدلي":"Pharmacist","صيدلة إكلينيكية أو عامة":"Clinical or general pharmacy",
@@ -1386,8 +1783,18 @@ var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click'
     location.href = './';
   });
 });
+try{
+  const sess = JSON.parse(localStorage.getItem('cme.session') || 'null');
+  if (sess && sess.spec && SPECIALTIES.some(x => x.key === sess.spec)) state.spec = sess.spec;
+  if (sess && sess.name){
+    const who = document.querySelector('.who b'); if (who) who.textContent = sess.name;
+    const av = document.querySelector('.avatar'); if (av) av.textContent = sess.name.replace(/^د\.?\s*/, '').slice(0, 1) || 'م';
+    const av2 = document.querySelector('.avatar-sm'); if (av2) av2.textContent = av ? av.textContent : 'م';
+  }
+  const whoSub = document.querySelector('.who span'); if (whoSub) whoSub.textContent = spec().name;
+}catch(e){}
 try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-</html>
+    </html>
