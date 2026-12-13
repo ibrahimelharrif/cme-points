@@ -813,3 +813,26 @@ html[data-theme="sky"] .ico3d{filter:hue-rotate(33deg) saturate(.95)}
 .signin-alt{margin:12px 0 2px;font-size:12px;color:var(--ink-3);text-align:center}
 .link-inline{border:0;background:none;padding:0;font:inherit;color:var(--deep-b);font-weight:600;cursor:pointer;text-decoration:underline}
 .signin-card .acc-actions{margin-top:4px}
+
+/* ---------- dark mode (the only alternative to the default light look) ---------- */
+html[data-theme="dark"]{
+  --shell:#0B1220; --card:#131C2B; --line:rgba(255,255,255,.10); --line-2:#1E2A3B;
+  --ink:#E9EFF7; --ink-2:#AEBACB; --ink-3:#8492A5;
+  --mint:#12302C; --mint-ink:#7FE3C6; --deep-b:#0B5F58; --brand:#14B8A6; --accent:#14B8A6;
+  --sh:0 1px 2px rgba(0,0,0,.5), 0 20px 44px -34px rgba(0,0,0,.9);
+  --sh-hi:0 1px 2px rgba(0,0,0,.55), 0 28px 60px -34px rgba(0,0,0,.95);
+}
+html[data-theme="dark"] .top{background:rgba(19,28,43,.86);border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .tabbar{background:rgba(19,28,43,.94);border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .tab{color:var(--ink-3)}
+html[data-theme="dark"] .tab[aria-current="page"]{background:var(--deep-b);color:#fff}
+html[data-theme="dark"] .icon-btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10);color:var(--ink)}
+html[data-theme="dark"] .chip{background:#1B2433;color:var(--ink-2);border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--deep-b);color:#fff}
+html[data-theme="dark"] .set-btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10);color:var(--ink)}
+html[data-theme="dark"] .tile.mint{background:#12302C;border-color:rgba(127,227,198,.18)}
+html[data-theme="dark"] .tile.mint b{color:#7FE3C6}
+html[data-theme="dark"] .tile.mint span{color:#9FB3B0}
+html[data-theme="dark"] .bar{background:rgba(255,255,255,.14)}
+html[data-theme="dark"] .side{background:transparent}
+html[data-theme="dark"] .nav-item:hover{background:rgba(255,255,255,.08)}
