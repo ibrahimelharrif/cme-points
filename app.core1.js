@@ -42,7 +42,7 @@ const NAV = [
   { key:'account', label:'الحساب', short:'الحساب', icon:I.user },
   { key:'alerts', label:'التنبيهات', short:'التنبيهات', icon:I.bell }
 ];
-const TABS = ['home','activities','centers','calc','certificates','account'];
+const TABS = ['home','activities','centers','calc','certificates'];
 const TITLES = {
   home:['أهلا ' + SESS_NAME, LICENCE ? 'نقاطك ' + CYCLE : 'تاريخ الترخيص مطلوب'],
   get homeName(){ return 'أهلا ' + displayName(); },
@@ -50,7 +50,7 @@ const TITLES = {
   centers:['المنصات والمراكز المعتمدة','منصات مذكورة في صفحات المجلس، والفئات جاهزة لسجل الجهات'],
   calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والسقف بيقصّ إمتى'],
   certificates:['شهاداتي','شهاداتك محفوظة عندك بنقاطها'],
-  account:['الحساب','تاريخ ترخيصك، ومنه بنحسب نقاطك'],
+  account:['الإعدادات','اللغة، الثيم، وتاريخ ترخيصك'],
   alerts:['التنبيهات','حاجات محتاجة منك قرار قبل ' + (LICENCE ? cycleEndLabel() : 'نهاية النقاط')]
 };
 
@@ -631,8 +631,8 @@ function ruleDetail(r, t){
 
 function accountPhone(){ try{ var a = (typeof sessionAccount === 'function') ? sessionAccount() : null; return a && a.phone ? a.phone : ''; }catch(e){ return ''; } }
 function licencePointer(){
-  return '<section class="card calc-intro"><div class="ch"><div><b>تاريخ إصدار ترخيص المزاولة</b><span>حدده من تبويب الحساب، ونقاطك الخمس سنين بتتحسب منه.</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
-    '<button class="btn sm" data-nav="account">افتح تبويب الحساب</button></section>';
+  return '<section class="card calc-intro"><div class="ch"><div><b>تاريخ إصدار ترخيص المزاولة</b><span>حدده من الإعدادات، ونقاطك الخمس سنين بتتحسب منه.</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
+    '<button class="btn sm" data-nav="account">افتح الإعدادات</button></section>';
 }
 function accDraft(){ state.accDraft = state.accDraft || {}; return state.accDraft; }
 function accStep(){ return state.accStep || 1; }
@@ -694,13 +694,31 @@ function accCard(inner, step){
   var dots = '<div class="acc-dots"><i class="' + (step>=1?'on':'') + '"></i><i class="' + (step>=2?'on':'') + '"></i><i class="' + (step>=3?'on':'') + '"></i></div>';
   return '<section class="card acc-card">' + dots + inner + '</section>';
 }
+
+/* ---------- settings: language + theme ---------- */
+function themeList(){ return [['green','أخضر','#0B5F58'],['beige','بيج','#7A5B3C'],['white','أبيض','#E9EDF1'],['pink','وردي','#8E2F5C'],['sky','سماوي','#0E5A8A']]; }
+function themeNow(){ try{ return localStorage.getItem('cme.theme') || 'green'; }catch(e){ return 'green'; } }
+function setTheme(k){ try{ localStorage.setItem('cme.theme', k); }catch(e){} document.documentElement.setAttribute('data-theme', k); }
+function pickTheme(k){ setTheme(k); setView('account', { animate:false }); }
+function settingsCard(){
+  var cur = themeNow();
+  return '<section class="card acc-card set-card">' +
+    '<div class="card-head"><h2>الإعدادات</h2></div>' +
+    '<div class="set-row"><div class="set-l"><b>اللغة</b><span>عربي أو English</span></div>' +
+      '<button class="set-btn" type="button" onclick="toggleLang()">' + (LANG === 'en' ? 'English' : 'عربي') + '</button></div>' +
+    '<div class="set-row col"><div class="set-l"><b>الثيم</b><span>لون الصفحة اللي يريحك، وكل حاجة بتتبعه</span></div>' +
+      '<div class="sw-row">' + themeList().map(function(t){
+        return '<button class="sw" type="button" aria-pressed="' + (cur === t[0] ? 'true' : 'false') + '" title="' + t[1] + '" aria-label="' + t[1] + '" style="--sw:' + t[2] + '" onclick="pickTheme(\'' + t[0] + '\')"><i></i></button>';
+      }).join('') + '</div></div>' +
+  '</section>';
+}
 function viewAccount(){
   const lic = LICENCE || '';
   const step = accStep();
   if (!lic && step < 4){
     const d = accDraft();
     if (step === 1){
-      return '<div class="stack view-in">' + specLabel() + accCard(
+      return '<div class="stack view-in">' + specLabel() + settingsCard() + accCard(
         '<div class="card-head"><h2>اختار تخصصك</h2></div>' +
         '<p class="muted tiny">كل تخصص ليه جدول نقاط وسقوف مختلفة، والتخصص بيتحدد مرة واحدة.</p>' +
         '<div class="acc-specs">' + SPECIALTIES.map(function(sp){
@@ -709,7 +727,7 @@ function viewAccount(){
         '<div class="acc-actions"><button class="btn" onclick="if(!accDraft().spec){toast(\'اختار تخصصك الأول\');}else{accGo(2);}">التالي</button></div>', 1);
     }
     if (step === 2){
-      return '<div class="stack view-in">' + specLabel() + accCard(
+      return '<div class="stack view-in">' + specLabel() + settingsCard() + accCard(
         '<div class="card-head"><h2>بياناتك</h2></div>' +
         '<p class="muted tiny">' + (d.spec ? (SPECIALTIES.find(function(x){return x.key===d.spec;})||{}).name : '') + '</p>' +
         '<div class="acc-field"><label class="acc-lab" for="accName">الاسم</label><input class="lic-in" id="accName" value="' + esc(d.name || '') + '"><div class="acc-err" id="ae-accName"></div></div>' +
@@ -718,7 +736,7 @@ function viewAccount(){
         '<div class="acc-field"><label class="acc-lab" for="accPass">كلمة السر</label><input class="lic-in" id="accPass" type="password" dir="ltr"><div class="acc-err" id="ae-accPass"></div></div>' +
         '<div class="acc-actions"><button class="btn sm ghost" onclick="accGo(1)">رجوع</button><button class="btn sm" onclick="accValidate2()">التالي</button></div>', 2);
     }
-    return '<div class="stack view-in">' + specLabel() + accCard(
+    return '<div class="stack view-in">' + specLabel() + settingsCard() + accCard(
       '<div class="card-head"><h2>تاريخ إصدار ترخيص المزاولة</h2></div>' +
       '<p class="muted tiny">نقاطك الخمس سنين بتبدأ من التاريخ ده، وطلب التجديد قبله بـ ٦ شهور.</p>' +
       '<div class="acc-field"><label class="acc-lab" for="accLic">التاريخ</label><input class="lic-in" id="accLic" type="date" lang="ar" value="' + esc(d.lic || '') + '"><div class="acc-err" id="ae-accLic"></div></div>' +
@@ -730,7 +748,7 @@ function viewAccount(){
     ['التخصص', liName(s.name)],
     ['رقم الموبايل', accountPhone() ? '<span dir="ltr">' + esc(accountPhone()) + '</span>' : '—']
   ];
-  return '<div class="stack view-in">' + specLabel() +
+  return '<div class="stack view-in">' + specLabel() + settingsCard() +
     '<section class="card acc-card">' +
       '<div class="card-head"><h2>بياناتك</h2></div>' +
       rows.map(function(r){ return '<div class="acc-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') +
@@ -1101,3 +1119,4 @@ function viewCerts(){
     tiles +
   '</div>';
 }
+try{ document.documentElement.setAttribute('data-theme', themeNow()); }catch(e){}
