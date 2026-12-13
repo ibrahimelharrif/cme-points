@@ -388,13 +388,14 @@ const CENTER_CATS = [
 const PLATFORMS = [
   { name:'Coursera', spec:'pharmacy', type:'دورات وورش عمل عبر منصات إلكترونية',
     row:'دورات وورش عمل (حضوري أو عن بعد أو منصات إلكترونية)', url:'https://www.coursera.org',
-    note:'صفحة الصيدلة بتسمّيها كمثال على الدورات والورش المقدَّمة عبر منصات إلكترونية.' },
+    note:'صفحة الصيدلة بتسمّيها كمثال على الدورات والورش المقدَّمة عبر منصات إلكترونية.',
+    rate:null },
   { name:'FDI', spec:'dentistry', type:'ويبينار / تعلم إلكتروني', row:'تعلم إلكتروني',
-    url:'https://www.fdiworlddental.org', note:'صفحة طب الأسنان بتسمّيها في الويبينارات.' },
+    url:'https://www.fdiworlddental.org', note:'صفحة طب الأسنان بتسمّيها في الويبينارات.', rate:null },
   { name:'Cochrane', spec:'dentistry', type:'ويبينار / تعلم إلكتروني', row:'تعلم إلكتروني',
-    url:'https://www.cochranelibrary.com', note:'صفحة طب الأسنان بتسمّيها في الويبينارات.' },
+    url:'https://www.cochranelibrary.com', note:'صفحة طب الأسنان بتسمّيها في الويبينارات.', rate:null },
   { name:'ADA', spec:'dentistry', type:'ويبينار / تعلم إلكتروني', row:'تعلم إلكتروني',
-    url:'https://www.ada.org', note:'صفحة طب الأسنان بتسمّيها في الويبينارات.' },
+    url:'https://www.ada.org', note:'صفحة طب الأسنان بتسمّيها في الويبينارات.', rate:null },
 ];
 
 function platRow(specKey, label){
@@ -416,13 +417,16 @@ function platformsCard(){
     const sp = SPECIALTIES.find(x => x.key === p.spec) || { name:'' };
     const r = platRow(p.spec, p.row);
     const rate = r ? ' · ' + r[1] + (r[2] ? ' · ' + r[2] : '') : '';
-    return '<a class="plat" href="' + p.url + '" target="_blank" rel="noopener">' +
-      '<span class="p-main">' +
-        '<b>' + p.name + '<span class="p-go">' + svg("M9.5 14.5 14.5 9.5M10.5 9.5h4v4", 14) + '</span></b>' +
-        '<span class="p-sub">' + sp.name + ' · ' + p.type + rate + '</span>' +
-        '<span class="p-note">' + p.note + '</span>' +
-      '</span>' +
-    '</a>';
+    return '<div class="plat">' +
+      '<a class="plat-link" href="' + p.url + '" target="_blank" rel="noopener">' +
+        '<span class="p-main">' +
+          '<b>' + p.name + '<span class="p-go">' + svg("M9.5 14.5 14.5 9.5M10.5 9.5h4v4", 14) + '</span></b>' +
+          '<span class="p-sub">' + sp.name + ' · ' + p.type + rate + '</span>' +
+          '<span class="p-note">' + p.note + '</span>' +
+        '</span>' +
+      '</a>' +
+      '<button class="plat-sub" data-subplat="' + esc(p.name) + '">' + 'اشترك في المنصة من خلالنا بسعر مخفض' + '</button>' +
+    '</div>';
   }).join('');
   return '<section class="card">' +
     '<div class="card-head"><h2>منصات بتقدّم نشاطات محسوبة</h2><span class="card-sub">اللي صفحات المجلس سمّته</span></div>' +
@@ -716,4 +720,4 @@ function viewCerts(){
         '</span>' +
       '</button>').join('') +
   '</div>';
-    }
+}
