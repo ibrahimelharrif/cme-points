@@ -120,9 +120,15 @@ function syncBand(){
 window.addEventListener('resize', () => syncBand(), { passive:true });
 window.addEventListener('load', () => syncBand());
 
+/* ---- one hash address per tab: reload, bookmark, share, and back all work ---- */
+const ROUTE_KEYS = ['home','activities','centers','calc','certificates','alerts'];
+function routeFromHash(){ const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTE_KEYS.indexOf(h) > -1 ? h : ''; }
+
 function setView(key, opts){
   const changed = state.view !== key;
   state.view = key;
+  if (changed && !window.__histNav){ try{ history.pushState({ v:key }, '', '#/' + key); }catch(e){} }
+  window.__histNav = false;
   const t = TITLES[key] || TITLES.home;
   $('#ttl').textContent = (key === 'home') ? TITLES.homeName : t[0];
   $('#sub').textContent = t[1];
@@ -972,4 +978,4 @@ function viewCerts(){
     '</section>' +
     tiles +
   '</div>';
-        }
+                             }
