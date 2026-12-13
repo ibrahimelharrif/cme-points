@@ -1,3 +1,4 @@
+function liName(n){ n = String(n||''); return n.indexOf('ال')===0 ? 'لل' + n.slice(2) : 'لـ' + n; }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 const SESS = (function(){ try { return JSON.parse(localStorage.getItem('cme.session') || 'null'); } catch(e){ return null; } })();
@@ -199,7 +200,7 @@ function viewHome(){
 
   if (s.empty){
     return '<div class="stack view-in">' + specLabel() +
-      '<div class="empty"><b>مفيش جدول نقاط لـ' + s.name + ' في النسخة التجريبية</b>' +
+      '<div class="empty"><b>مفيش جدول نقاط ' + liName(s.name) + ' في النسخة التجريبية</b>' +
       '<span>' + (s.demo ? 'الجدول مش مضاف هنا لسه، والتطبيق بيقول كده بدل ما يخترع أرقام.' : 'صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط ولا سقوف. التطبيق بيقول كده بدل ما يخترع أرقام.') + '</span></div></div>';
   }
 
