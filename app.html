@@ -1286,7 +1286,7 @@ function viewActivities(){
       '<b>' + it.name + '</b>' +
       '<span class="evt-meta">' + it.org + ' · ' + it.place + (it.hours ? ' · ' + it.hours + ' ساعة' : '') + '</span>' +
       '<div class="evt-foot"><span class="evt-pts">' + (c ? c.pts + ' · ' + c.cap : 'الجدول مش متاح') + '</span>' +
-      (c ? '<button class="btn sm" data-pick="' + a.id + '">احسبها</button>' : '') + '</div>' +
+      '<span class="evt-more">' + svg(I.chev, 15) + '</span></div>' +
     '</article>';
   }).join('');
   return '<div class="stack view-in">' + specLabel() +
@@ -2138,4 +2138,4 @@ try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-  </html>
+         </html>
