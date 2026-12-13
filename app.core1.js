@@ -114,12 +114,14 @@ function setView(key, opts){
   revealInit(v);
   if (key === 'home') animateHome();
   if (key === 'activities'){
-    const row = document.querySelector('.chips');
-    const on = row && row.querySelector('.chip[aria-pressed="true"]');
-    if (row && on){
-      const target = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
-      row.scrollLeft = Math.max(0, target);
-    }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const row = document.querySelector('.chips');
+      const on = row && row.querySelector('.chip[aria-pressed="true"]');
+      if (row && on){
+        const target = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+        row.scrollLeft = Math.max(0, target);
+      }
+    }));
   }
   if (key === 'detail') animateDetail();
 }
@@ -701,4 +703,4 @@ function viewCerts(){
         '</span>' +
       '</button>').join('') +
   '</div>';
-}
+                                                        }
