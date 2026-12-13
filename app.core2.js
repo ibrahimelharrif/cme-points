@@ -330,6 +330,7 @@ document.addEventListener('click', (e) => {
 
 /* ---------------- boot ---------------- */
 document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-dl],[data-dlall]')) return;
   const nav = e.target.closest('[data-nav]');
   if (nav){ setView(nav.dataset.nav); return; }
   const bell = e.target.closest('#bellBtn');
