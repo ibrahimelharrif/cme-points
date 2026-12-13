@@ -170,7 +170,8 @@ function bind(){
       const on = row && row.querySelector('.chip[aria-pressed="true"]');
       if (row && on){
         const rr = row.getBoundingClientRect(), cr = on.getBoundingClientRect();
-        row.scrollLeft += (cr.left - rr.left) - (rr.width - cr.width) / 2;
+        const want = rr.left + (rr.width - cr.width) / 2;
+        row.scrollLeft -= (want - cr.left);
       }
       return;
     }
