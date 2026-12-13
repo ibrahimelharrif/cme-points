@@ -253,7 +253,7 @@ function onSubmitCert(ev){
   const desc = val('fDesc').trim();
   const err = document.getElementById('addErr');
   if (!title){ if (err) err.textContent = 'اكتب اسم الشهادة الأول.'; return; }
-  if (!(pts >= 0) || isNaN(pts)){ if (err) err.textContent = 'اكتب عدد النقاط.'; return; }
+  if (!(pts > 0) || isNaN(pts)){ if (err) err.textContent = 'اكتب عدد النقاط، لازم تكون أكبر من صفر.'; return; }
   const type = val('fType');
   const c = { id:'c' + Date.now(), title:title, type:type, provider:(prov || 'جهة غير محددة'), date:'النهارده',
               points:Math.round(pts), status:'recorded', desc:desc, img:state.tmpImg || null };
@@ -261,7 +261,7 @@ function onSubmitCert(ev){
   state.sheet = null; state.tmpImg = null;
   setView('certificates');
   renderSheet();
-  toast('اتضافت: ' + c.title + ' — ' + c.points + ' نقطة في انتظار الاعتماد');
+  toast('اتضافت: ' + c.title + ' — ' + c.points + ' نقطة');
 }
 
 document.addEventListener('click', (e) => {
@@ -342,7 +342,7 @@ var EN = {
 "ابدأ بدورتك الحالية":"Start your current cycle","وشوف ناقصك كام":"and see what is missing",
 "حساب تجريبي في دقيقة: اختار طبيب أو صيدلي، إيميل وباسورد، وكود تحقق بيظهرلك على الشاشة.":"A demo account in a minute: pick doctor or pharmacist, email and password, and a code shown on screen.",
 "عندي حساب":"I have an account","الرئيسية":"Home","الداشبورد":"Dashboard","الأنشطة":"Activities","شهاداتي":"Certificates","التنبيهات":"Alerts",
-"أحدث الأنشطة":"Latest activities","المنصات والمراكز المعتمدة":"Platforms and centres","طريقة حساب النقاط":"How points work","المراكز":"Centres","طريقة الحساب":"How it works",
+"أحدث الأنشطة":"Latest activities","مسجّلة":"Recorded","من شهاداتك":"from your certificates","تخصصك من التسجيل":"your specialty, set at registration","شهاداتك محفوظة عندك بنقاطها":"Your certificates, saved with their points","المنصات والمراكز المعتمدة":"Platforms and centres","طريقة حساب النقاط":"How points work","المراكز":"Centres","طريقة الحساب":"How it works",
 "مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته":"Conferences and workshops open now, plus what you logged","الجهات اللي نشاطها بيتحسب، مرتبة بالفئة":"Bodies whose activity counts, grouped by category","إزاي النقطة بتتحسب، والسقف بيقصّ إمتى":"How a point is counted, and when the cap bites",
 "جهة في الدليل":"bodies listed","الكل":"All","جهة":"bodies","متاح":"Open","حتى":"up to","نشاط متاح":"activities open","الجدول مش متاح":"Table not available",
 "آخر النشاطات المسجلة":"Recently logged","أضف شهادة":"Add certificate","شهادة":"certificates","صفر نقطة":"zero points",
@@ -578,7 +578,6 @@ function translateNode(n){
   const original = AR_STORE.get(n), key = original.trim();
   if(!key) return;
   if(LANG === 'en' && EN[key]) n.nodeValue = original.replace(key, EN[key]);
-  else if(LANG === 'en' && /[\u0600-\u06FF]/.test(original)) n.nodeValue = enAuto(original);
   else n.nodeValue = original;
 }
 function applyLang(){
