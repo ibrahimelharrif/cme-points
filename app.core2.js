@@ -163,7 +163,17 @@ function bind(){
     const back = e.target.closest('[data-back]');
     if (back){ setView('activities'); return; }
     const chip = e.target.closest('[data-chip]');
-    if (chip){ state.filter = chip.dataset.chip; setView('activities', { animate:false }); return; }
+    if (chip){
+      state.filter = chip.dataset.chip;
+      setView('activities', { animate:false });
+      const row = document.querySelector('.chips');
+      const on = row && row.querySelector('.chip[aria-pressed="true"]');
+      if (row && on){
+        const target = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+        row.scrollLeft = Math.max(0, target);
+      }
+      return;
+    }
     const evt = e.target.closest('[data-evt]');
     if (evt){ state.sheet = { type:'evt', id:evt.dataset.evt }; renderSheet(); return; }
     const ap = e.target.closest('[data-approve]');
