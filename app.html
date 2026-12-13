@@ -725,6 +725,204 @@ const govOptions = (sel, list) => {
     present.map(g => '<option value="' + g + '"' + (sel === g ? ' selected' : '') + '>' + g + '</option>').join('');
 };
 
+/* EHC CPD rules, encoded from the council's own pages (ehc.gov.eg/ar/).
+   Every number here traces to its specialty page; nothing is filled in. */
+const EHC = {
+  medicine: {
+    name:'الطب البشري', url:'https://www.ehc.gov.eg/ar/rules-professional-development-activities?spec=1',
+    total:250, cycle:'5 سنين، ونشاط في 3 سنين على الأقل', unit:'points',
+    groups:[
+      { key:'group', label:'تعليم جماعي', rows:[
+        ['مؤتمر دولي','2 نقطة لكل ساعة','أقصى 30'],
+        ['مؤتمر محلي متخصص','1 نقطة لكل ساعة','أقصى 20'],
+        ['مؤتمر محلي غير متخصص','0.5 نقطة لكل ساعة','أقصى 15'],
+        ['ورشة دولية','1 نقطة لكل ساعة','أقصى 20'],
+        ['ورشة محلية','0.5 نقطة لكل ساعة','أقصى 15'],
+        ['متحدث في جلسة','ضعف نقاط الجلسة','أقصى 10 إضافية لكل مؤتمر']
+      ]},
+      { key:'self', label:'تعلم ذاتي', rows:[
+        ['ماجستير أو دكتوراه أو بورد أو زمالة أو دبلومة عليا معتمدة','50 لكل عام دراسي','بشهادة CCST'],
+        ['تعلم إلكتروني','8 نقاط','لكل نشاط'],
+        ['نشر بحث دولي','25 نقطة','لكل بحث'],
+        ['نشر بحث محلي','10 نقاط','لكل بحث'],
+        ['تحكيم دولي','10 نقاط','لكل تحكيم'],
+        ['تحكيم محلي','5 نقاط','لكل تحكيم'],
+        ['فصل في كتاب','5 نقاط','لكل فصل']
+      ]},
+      { key:'assessment', label:'تقييم', rows:[
+        ['امتحانات أكاديمية ومهنية','2 نقطة لكل ساعة','—'],
+        ['تقييم ذاتي وجودة واعتماد','2 نقطة لكل ساعة','—']
+      ]}
+    ],
+    notes:[
+      'الويبينار مبيزيدش عن 50% من النقاط المحتسبة، و75% للعاملين في محافظات نائية.',
+      'صفحة المجلس بتقول 250 نقطة في شرط التجديد، وفي تعريف عدم الالتزام بتقول 250 ساعة. الوحدتين مش واحدة ومش بنحوّل بينهم.',
+      'قيم القراءة الموجّهة مش واضحة في صفحة المجلس (خلايا الجدول مش متظبطة)، فمش معروضة هنا لحد ما تراجع من الـPDF.'
+    ]
+  },
+  dentistry: {
+    name:'طب الأسنان', url:'https://www.ehc.gov.eg/ar/rules-and-standards-for-continuing-professional-development-activities-for-dental?spec=2',
+    total:250, cycle:'5 سنين، ونشاط في 3 سنين على الأقل', unit:'points',
+    groups:[
+      { key:'group', label:'تعليم جماعي', rows:[
+        ['مؤتمر دولي أو محلي','1 نقطة لكل ساعة','أقصى 25'],
+        ['ورشة دولية','1 نقطة لكل ساعة','أقصى 15'],
+        ['ورشة محلية','0.5 نقطة لكل ساعة','أقصى 10'],
+        ['متحدث في جلسة','ضعف نقاط الجلسة','أقصى 10 إضافية']
+      ]},
+      { key:'self', label:'تعلم ذاتي', rows:[
+        ['ماجستير أو دكتوراه أو بورد أو زمالة أو دبلومة عليا معتمدة','60 لكل عام دراسي','لكل عام'],
+        ['زيارة أو إقامة أو ملازمة إكلينيكية','20 لكل شهر','أقصى 60 في السنة'],
+        ['تعلم إلكتروني','8 نقاط','لكل نشاط'],
+        ['نشر بحث دولي','25 نقطة','لكل بحث'],
+        ['نشر بحث محلي','10 نقاط','لكل بحث'],
+        ['تحكيم دولي','10 نقاط','لكل تحكيم'],
+        ['تحكيم محلي','5 نقاط','لكل تحكيم'],
+        ['فصل في كتاب','5 نقاط','لكل فصل']
+      ]},
+      { key:'assessment', label:'تقييم', rows:[
+        ['امتحانات','2 نقطة لكل ساعة','أقصى 20 ساعة'],
+        ['جودة وتقييم ذاتي','2 نقطة لكل ساعة','أقصى 20 ساعة']
+      ]}
+    ],
+    notes:[
+      'شرط التنوع مش حاسم في الصفحة: شرط التجديد بيقول نوعين مختلفين من النشاط، وتعريف عدم الالتزام في نفس الصفحة بيقول 3 أنواع. معروض كده مش رقم واحد.',
+      'قيم القراءة الموجّهة مش واضحة في الصفحة، فمش معروضة.'
+    ]
+  },
+  pharmacy: {
+    name:'الصيدلة', url:'https://www.ehc.gov.eg/ar/rules-and-standards-for-continuing-professional-development-activities-of-pharmacy?spec=3',
+    total:200, cycle:'5 سنين، ونشاط في 3 سنين على الأقل', unit:'points',
+    groups:[
+      { key:'group', label:'تعليم جماعي', rows:[
+        ['مؤتمر متخصص','2 نقطة لكل ساعة','أقصى 20'],
+        ['مؤتمر غير متخصص','1 نقطة لكل ساعة','أقصى 10'],
+        ['دورات وورش عمل (حضوري أو عن بعد أو منصات إلكترونية)','2 نقطة لكل ساعة','أقصى 20'],
+        ['محاضرات وندوات','2 نقطة لكل ساعة','أقصى 10'],
+        ['متحدث أو مدرب','ضعف النقاط','أقصى 10 للمتحدث، 40 للمدرب في الدورات، 15 في المحاضرات']
+      ]},
+      { key:'self', label:'تعلم ذاتي', rows:[
+        ['دكتوراه أو ماجستير','50 لكل عام دراسي','أقصى 3 أعوام'],
+        ['دبلومة أو ماجستير مهني أو دكتوراه مهنية أو بورد','40 لكل عام دراسي','أقصى عامين'],
+        ['نشر بحث في مجلة دولية','30 نقطة','لكل بحث'],
+        ['نشر بحث محلي','15 نقطة','لكل بحث'],
+        ['تأليف أو مشاركة في كتاب علمي','30 نقطة','لكل كتاب']
+      ]},
+      { key:'assessment', label:'تقييم', rows:[
+        ['امتحانات مهنية معتمدة من المجلس','10 نقاط','أقصى 30 في السنة'],
+        ['نشاط جودة وتقييم في مكان العمل','10 نقاط','في السنة'],
+        ['أحداث جهات الجودة والاعتماد (EDA، GAHAR، NFSA، UPA، NAQAAE)','10 نقاط','لكل حدث']
+      ]}
+    ],
+    notes:[]
+  },
+  veterinary: {
+    name:'الطب البيطري', url:'https://www.ehc.gov.eg/ar/rules-and-standards-for-continuing-professional-development-activities-of-veterinary?spec=4',
+    total:250, cycle:'5 سنين، ونشاط في 3 سنين على الأقل', unit:'points',
+    groups:[
+      { key:'group', label:'تعليم جماعي', rows:[
+        ['مؤتمر دولي','2 نقطة لكل ساعة','أقصى 30'],
+        ['مؤتمر محلي متخصص','1.5 نقطة لكل ساعة','أقصى 20'],
+        ['مؤتمر محلي غير متخصص','1 نقطة لكل ساعة','أقصى 15'],
+        ['دورة أو ورشة دولية','1 نقطة لكل ساعة','أقصى 20'],
+        ['دورة أو ورشة محلية','0.5 نقطة لكل ساعة','أقصى 15'],
+        ['ندوات علمية','0.5 نقطة لكل ساعة','أقصى 5 في السنة']
+      ]},
+      { key:'self', label:'تعلم ذاتي', rows:[
+        ['برنامج معتمد بتقرير إتمام','50 لكل عام دراسي','لكل عام'],
+        ['قراءة موجّهة: كتاب أو دليل من المجلس','5 نقاط','أقصى 5 في السنة'],
+        ['قراءة موجّهة: فصل في كتاب','2 نقطة','داخل سقف 5 في السنة'],
+        ['قراءة موجّهة: عدد دورية','1 نقطة','داخل سقف 5 في السنة'],
+        ['قراءة موجّهة: مقال','1 نقطة','داخل سقف 5 في السنة'],
+        ['نشر بحث دولي','25 نقطة','لكل بحث'],
+        ['نشر بحث محلي','10 نقاط','لكل بحث'],
+        ['تحكيم دولي','10 نقاط','لكل تحكيم'],
+        ['تحكيم محلي','5 نقاط','لكل تحكيم'],
+        ['فصل في كتاب','5 نقاط','لكل فصل']
+      ]},
+      { key:'assessment', label:'تقييم', rows:[
+        ['تقييم معرفي لبرنامج معتمد','2 نقطة لكل ساعة','أقصى 5'],
+        ['تقييم ذاتي ومراجعة وجودة','2 نقطة لكل ساعة','أقصى 5']
+      ]}
+    ],
+    notes:['الويبينار مبيزيدش عن 50% من النقاط المحتسبة، و75% للعاملين في محافظات نائية.']
+  },
+  nursing: {
+    name:'التمريض', url:'https://www.ehc.gov.eg/ar/rules-and-standards-for-continuing-professional-development-activities-of-nursing?spec=5',
+    total:200, cycle:'5 سنين، ونشاط في 3 سنين على الأقل', unit:'perActivity',
+    groups:[
+      { key:'all', label:'النشاطات ونقاطها', rows:[
+        ['دورة تمريض تخصصية في مكان العمل','15 لكل دورة','3 أيام على الأقل'],
+        ['مؤتمر تمريض دولي','2 نقطة لكل ساعة','أقصى 25'],
+        ['مؤتمر طبي دولي فيه جلسة تمريض','1 نقطة لكل ساعة','أقصى 15'],
+        ['مؤتمر تمريض محلي','1 نقطة لكل ساعة','أقصى 15'],
+        ['مؤتمر طبي محلي فيه جلسة تمريض','0.5 نقطة لكل ساعة','أقصى 10'],
+        ['يوم علمي','5 نقاط','لكل يوم'],
+        ['محاضرة أو ندوة','5 نقاط','لكل واحدة'],
+        ['ورشة دولية','1 نقطة لكل ساعة','أقصى 20'],
+        ['ورشة محلية','0.5 نقطة لكل ساعة','أقصى 15'],
+        ['دورة إلكترونية أو ويبينار','3 نقاط','أقصى 15 في الدورة'],
+        ['متحدث','10 نقاط إضافية','لكل نشاط'],
+        ['عضوية لجنة مهنية أو جودة','3 نقاط','أقصى 2'],
+        ['الكورسات الإلزامية الستة','5 نقاط','لكل كورس'],
+        ['تدريب أو إشراف على هيئة التمريض','5 نقاط','أقصى 2'],
+        ['تنظيم مؤتمر','5 نقاط','أقصى 3'],
+        ['كورسات مهارات حياتية','3 نقاط','أقصى 3'],
+        ['كتاب أو دليل','15 نقطة','لكل إصدار'],
+        ['بروتوكول رعاية','10 نقاط','لكل بروتوكول'],
+        ['بحث: جمع بيانات','5 نقاط','لكل بحث'],
+        ['بحث: باحث','15 نقطة','لكل بحث'],
+        ['مبادرات وقوافل وطنية','5 نقاط','أقصى 20'],
+        ['قراءة دليل من المجلس','1 نقطة','أقصى 5 في السنة'],
+        ['تسجيل برنامج دراسات عليا أو مهني','40 نقطة','لكل عام دراسي']
+      ]}
+    ],
+    notes:[
+      'النقاط في التمريض لكل نشاط مش لكل ساعة — الصفحة بتقول كده صريح.',
+      'لازم النشاطات تغطي المعايير الثمانية للتمريض، مش فئة واحدة متكررة.'
+    ]
+  },
+  physiotherapy: {
+    name:'العلاج الطبيعي', url:'https://www.ehc.gov.eg/ar/rules-and-standards-for-continuing-professional-development-activities-of-physiotherapy?spec=6',
+    total:0, cycle:'', unit:'points', groups:[], notes:[],
+    unpublished:true,
+    state:'القواعد لسه مش منشورة — الصفحة موجودة على موقع المجلس بس من غير نص ولا جداول.'
+  }
+};
+
+/* shared across specialties */
+const EHC_SHARED = {
+  notCounted:[
+    'نشاط اتقدم للاعتماد أثناءه أو بعده',
+    'متحدث مش في التخصص',
+    'برامج تحضير للامتحانات',
+    'الاجتماعات الصباحية والمرور على الأقسام',
+    'الاجتماعات الداخلية للأقسام',
+    'جلسات التوعية المجتمعية',
+    'القوافل الطبية للصيدلة',
+    'الجلسات الترويجية المدعومة'
+  ],
+  certificate:[
+    'اسم المتدرب واسم الجهة',
+    'اسم البرنامج وتاريخه ووقته ومكانه',
+    'النقاط المعتمدة',
+    'توقيع مسؤول النشاط والمشرف العلمي',
+    'تواريخ سريان الاعتماد',
+    'شعار المجلس ورقم الاعتماد'
+  ],
+  providers:[
+    'اعتماد الجهة 4 سنين، والتجديد بيتقدم قبل الانتهاء بـ 6 شهور على الأقل',
+    'اعتماد المدرب 4 سنين',
+    'مستندات النشاط توصل المجلس خلال 30 يوم',
+    'السجلات بتتحفظ 4 سنين'
+  ],
+  silent:[
+    'مفيش تاريخ سريان أو رقم إصدار على أي صفحة، فمفيش تاريخ بننسبه للقاعدة.',
+    'مفيش أي نص عن الإبلاغ لوزارة الصحة أو عن قبول تصدير المنصات الخارجية، والتطبيق مش بيدّعي حاجة من دي.'
+  ]
+};
+
+
 const SPECIALTIES = [
   { key:'medicine', short:'طب بشري', name:'الطب البشري', total:250,
     rule:'250 نقطة في 5 سنين، ونشاط في 3 سنين على الأقل',
@@ -755,14 +953,14 @@ const SPECIALTIES = [
       { id:'p-int-pub', name:'نشر بحث في مجلة دولية', cat:'self', unit:'fixed', fixed:30, rateLabel:'30 نقطة', capLabel:'لكل بحث' },
       { id:'p-exam', name:'المشاركة في امتحان مهني معتمد', cat:'assessment', unit:'fixed', fixed:10, cap:30, rateLabel:'10 نقاط لكل امتحان', capLabel:'أقصى 30 في العام' }
     ]},
-  { key:'dentistry', short:'أسنان', name:'طب الأسنان', total:0, empty:true, demo:true,
-    rule:'جدول طب الأسنان مش مضاف في النسخة التجريبية', activities:[] },
-  { key:'veterinary', short:'بيطري', name:'الطب البيطري', total:0, empty:true, demo:true,
-    rule:'جدول الطب البيطري مش مضاف في النسخة التجريبية', activities:[] },
-  { key:'nursing', short:'تمريض', name:'التمريض', total:0, empty:true, demo:true,
-    rule:'جدول التمريض مش مضاف في النسخة التجريبية', activities:[] },
+  { key:'dentistry', short:'أسنان', name:'طب الأسنان', total:250, empty:false,
+    rule:'250 نقطة في 5 سنين، ونشاط في 3 سنين على الأقل', activities:[] },
+  { key:'veterinary', short:'بيطري', name:'الطب البيطري', total:250, empty:false,
+    rule:'250 نقطة في 5 سنين، ونشاط في 3 سنين على الأقل', activities:[] },
+  { key:'nursing', short:'تمريض', name:'التمريض', total:200, empty:false,
+    rule:'200 نقطة في 5 سنين، والنشاطات لازم تغطي المعايير الثمانية', activities:[] },
   { key:'physiotherapy', short:'علاج طبيعي', name:'العلاج الطبيعي', total:0, empty:true,
-    rule:'صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط منشور', activities:[] }
+    rule:'القواعد لسه مش منشورة', activities:[] }
 ];
 
 const state = {
@@ -1081,13 +1279,13 @@ function viewActivities(){
   const all = feedItems();
   const list = all.filter(it => (state.filter === 'all' || it.type === state.filter) && (state.gov === 'all' || it.gov === state.gov) && (!q || it.name.includes(q)));
   const cards = list.map(it => {
-    const a = ruleForItem(s, it);
-    const c = a ? calcFor(a, it.hours || 1) : null;
+    const row = ehcRowFor(state.spec, it);
+    const c = row ? { pts:row[1], cap:row[2] } : null;
     return '<article class="evt" data-evt="' + it.id + '" role="button" tabindex="0" aria-label="' + it.name + '">' +
       '<div class="evt-top"><span class="evt-date">' + it.date + '</span><span class="evt-kind">' + it.kind + '</span></div>' +
       '<b>' + it.name + '</b>' +
       '<span class="evt-meta">' + it.org + ' · ' + it.place + (it.hours ? ' · ' + it.hours + ' ساعة' : '') + '</span>' +
-      '<div class="evt-foot"><span class="evt-pts">' + (c ? 'حتى ' + fmt(c.pts) + ' نقطة' : 'الجدول مش متاح') + '</span>' +
+      '<div class="evt-foot"><span class="evt-pts">' + (c ? c.pts + ' · ' + c.cap : 'الجدول مش متاح') + '</span>' +
       (c ? '<button class="btn sm" data-pick="' + a.id + '">احسبها</button>' : '') + '</div>' +
     '</article>';
   }).join('');
@@ -1216,39 +1414,70 @@ function flowRow(n, ico, title, body){
     '<span class="f-main"><b>' + title + '</b><span>' + body + '</span></span></div>';
 }
 
+function ehcOf(key){ return EHC[key] || null; }
+function ehcRows(key){
+  const t = ehcOf(key);
+  if (!t || !t.groups) return [];
+  return t.groups.reduce((a, g) => a.concat(g.rows), []);
+}
+function ehcRowFor(key, it){
+  const rows = ehcRows(key);
+  if (!rows.length) return null;
+  const want = it.type === 'conf' ? /مؤتمر/ : it.type === 'research' ? /نشر|بحث/ : /ورشة|دورة|محاضر|ندوة|يوم علمي/;
+  return rows.find(r => want.test(r[0])) || null;
+}
+
 function viewCalc(){
+  const key = state.spec;
   const s = spec();
-  const total = s.total || 0;
+  const t = ehcOf(key);
   const yearsOn = state.years.filter(y => y.p > 0).length;
-  return '<div class="stack view-in">' + specLabel() +
-    '<section class="card calc-intro">' +
-      '<div class="ch"><div><b>' + (total ? total + ' نقطة في 5 سنين' : 'الجدول مش متاح') + '</b><span>' + s.rule + '</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
-      '<div class="yr">' + state.years.map(y => '<i class="' + (y.p > 0 ? 'on' : '') + '">' + y.y + '</i>').join('') + '</div>' +
-      '<p class="muted tiny">لازم نشاط في 3 سنين على الأقل من الخمس. عندك نشاط في ' + yearsOn + ' سنين.</p>' +
-    '</section>' +
+  const intro = '<section class="card calc-intro">' +
+    '<div class="ch"><div><b>' + (t && t.total ? t.total + ' نقطة في 5 سنين' : 'القواعد لسه مش منشورة') + '</b><span>' + ((t && t.cycle) || s.rule) + '</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
+    '<div class="yr">' + state.years.map(y => '<i class="' + (y.p > 0 ? 'on' : '') + '">' + y.y + '</i>').join('') + '</div>' +
+    '<p class="muted tiny">لازم نشاط في 3 سنين على الأقل من الخمس. عندك نشاط في ' + yearsOn + ' سنين.</p>' +
+  '</section>';
+
+  if (!t || t.unpublished || !t.groups.length){
+    return '<div class="stack view-in">' + specLabel() + intro +
+      '<section class="card"><div class="empty"><b>' + (t && t.state ? t.state : 'القواعد لسه مش منشورة للتخصص ده') + '</b>' +
+      '<span>الصفحة موجودة على موقع المجلس بس من غير نص ولا جداول، فمفيش أرقام نعرضها. لما تنشر هنحدّث التاب.</span></div></section>' +
+      '<p class="muted tiny">مفيش تاريخ سريان أو رقم إصدار على صفحات المجلس، فمفيش تاريخ بننسبه للقواعد.</p>' +
+    '</div>';
+  }
+
+  const groups = t.groups.map(g =>
     '<section class="card">' +
-      '<div class="card-head"><h2>المعادلة في 3 خطوات</h2></div>' +
-      '<div class="flow">' +
-        flowRow(1, 'calc', 'الساعات × معامل النشاط', 'كل نشاط ليه معامل: مؤتمر دولي 2 لكل ساعة، محلي 1، والتعلم الذاتي بنقاط ثابتة.') +
-        flowRow(2, 'board', 'السقف بيقصّ', 'لو الناتج عدّى سقف النشاط، بيتحسب السقف بس، والفرق بيظهرلك مرفوض مش ناقص من غير سبب.') +
-        flowRow(3, 'trend', 'بيتجمع على الدورة', 'مجموع النشاطات بيتقارن بالحد الأدنى للدورة، ومعاه شرط النشاط في 3 سنين.') +
+      '<div class="card-head"><h2>' + g.label + '</h2><span class="muted" style="font-size:11.5px">' + g.rows.length + ' بند</span></div>' +
+      '<div class="rows">' + g.rows.map(r =>
+        '<div class="row"><span class="r-main"><span class="r-line"><b>' + r[0] + '</b></span><span>' + r[1] + ' · ' + r[2] + '</span></span></div>').join('') +
       '</div>' +
+    '</section>').join('');
+
+  const notes = (t.notes && t.notes.length)
+    ? '<section class="card"><div class="card-head"><h2>ملاحظات على الصفحة</h2></div><div class="rows">' +
+        t.notes.map(n => '<div class="row"><span class="r-main"><span>' + n + '</span></span></div>').join('') + '</div></section>'
+    : '';
+
+  const shared = '<section class="card">' +
+      '<div class="card-head"><h2>نشاطات مش بتتحسب</h2></div>' +
+      '<div class="rows">' + EHC_SHARED.notCounted.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
     '</section>' +
     '<section class="card">' +
-      '<div class="card-head"><h2>الفئات اللي بتتحسب</h2></div>' +
-      '<div class="rows">' + Object.keys(CATS).map(k =>
-        '<div class="row"><span class="r-main"><span class="r-line"><span class="dot-c" style="background:' + CATS[k].color + '"></span><b>' + CATS[k].label + '</b></span><span>' + CAT_DESC[k] + '</span></span></div>').join('') +
-      '</div>' +
+      '<div class="card-head"><h2>الشهادة لازم يكون فيها</h2></div>' +
+      '<div class="rows">' + EHC_SHARED.certificate.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
     '</section>' +
     '<section class="card">' +
-      '<div class="card-head"><h2>جدول النشاط — ' + s.name + '</h2></div>' +
-      (s.activities.length
-        ? '<div class="rows">' + s.activities.map(a =>
-            '<div class="row"><span class="r-main"><span class="r-line"><b>' + a.name + '</b></span><span>' + a.rateLabel + ' · ' + a.capLabel + '</span></span></div>').join('') + '</div>'
-        : '<div class="empty"><b>مفيش جدول منشور للتخصص ده</b><span>النسخة التجريبية مش مضاف فيها جدول ' + s.name + '، فمفيش أرقام نقدر نعرضها.</span></div>') +
+      '<div class="card-head"><h2>الجهات المعتمدة</h2></div>' +
+      '<div class="rows">' + EHC_SHARED.providers.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
     '</section>' +
-    '<p class="muted tiny">الصفحة دي بتشرح القاعدة. الحساب بيحصل على النشاط نفسه من تاب أحدث الأنشطة.</p>' +
-  '</div>';
+    '<section class="card">' +
+      '<div class="card-head"><h2>اللي الصفحة ساكتة عنه</h2></div>' +
+      '<div class="rows">' + EHC_SHARED.silent.map(x => '<div class="row"><span class="r-main"><span>' + x + '</span></span></div>').join('') + '</div>' +
+      '<p class="muted tiny">المصدر: <span dir="ltr">' + t.url + '</span></p>' +
+    '</section>';
+
+  return '<div class="stack view-in">' + specLabel() + intro + groups + notes + shared + '</div>';
 }
 
 const CERT_LABELS = { counted:'محتسبة', review:'قيد المراجعة', rejected:'مرفوضة' };
@@ -1279,8 +1508,8 @@ function evtSheetHTML(){
   const it = feedItems().find(x => x.id === (state.sheet && state.sheet.id));
   if (!it) return '';
   const s = spec();
-  const a = ruleForItem(s, it);
-  const c = a ? calcFor(a, it.hours || 1) : null;
+  const row = ehcRowFor(state.spec, it);
+  const c = row ? { pts:row[1], cap:row[2] } : null;
   const fact = (k, v) => '<div class="fact"><span>' + k + '</span><b>' + v + '</b></div>';
   return '<div class="sheet-bg" data-sheetclose="1"></div>' +
     '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + it.name + '">' +
@@ -1291,7 +1520,7 @@ function evtSheetHTML(){
         fact('المكان', (it.gov && it.gov !== it.place) ? it.place + ' · ' + it.gov : it.place) +
         fact('التاريخ', it.date) +
         fact('المدة', it.hours ? it.hours + ' ساعة' : 'مش مرتبط بساعات') +
-        fact('النقاط', c ? 'حتى ' + fmt(c.pts) + ' نقطة' : 'الجدول مش متاح للتخصص ده') +
+        fact('النقاط', c ? c.pts + ' · ' + c.cap : 'الجدول مش متاح للتخصص ده') +
         fact('التسجيل', 'من صفحة الجهة، ويقفل قبل النشاط بـ 3 أيام') +
       '</div>' +
       '<div class="sheet-acts"><button class="btn" data-evtreg="' + it.id + '">سجّل في النشاط</button><button class="btn ghost" data-sheetclose="1">إغلاق</button></div>' +
@@ -1909,4 +2138,4 @@ try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-        </html>
+  </html>
