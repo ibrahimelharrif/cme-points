@@ -292,6 +292,12 @@
   /* ---------- start ---------- */
   var h = (location.hash || '').replace(/^#\/?/, '');
   if (h === 'signin' || h === 'login') state.mode = 'signin';
+  window.addEventListener('hashchange', function(){
+    var hh = (location.hash || '').replace(/^#\/?/, '');
+    if (hh === 'signin' || hh === 'login'){ state.mode = 'signin'; }
+    else if (hh === '' || hh === 'signup'){ state.mode = 'signup'; state.step = 1; }
+    render();
+  });
   render();
 })();
 </script>
