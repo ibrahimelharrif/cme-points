@@ -712,5 +712,16 @@ try{
   }
   const whoSub = document.querySelector('.who span'); if (whoSub) whoSub.textContent = spec().name;
 }catch(e){}
-try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
+try{
+  const rv = routeFromHash();
+  if (rv) state.view = rv;
+  state.view = state.view || 'home';
+  try{ history.replaceState({ v:state.view }, '', '#/' + state.view); }catch(e){}
+  setView(state.view);
+}catch(e){ console.error('boot', e); }
+window.addEventListener('popstate', function(){
+  const v = routeFromHash() || 'home';
+  window.__histNav = true;
+  try{ setView(v, { animate:false }); }catch(e){ console.error('pop', e); }
+});
 applyLang();
