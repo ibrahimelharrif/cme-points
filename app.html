@@ -379,6 +379,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .evt-meta{font-size:11.5px;color:var(--ink-3)}
 .evt-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
 .evt-pts{font-size:12px;color:var(--ink-2)}
+.sel-gov{max-width:190px;font-size:12.5px;padding:8px 11px;border-radius:12px;color:var(--ink-2);background:#fff}
 .evt-kind{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(13,148,136,.09);color:var(--accent);border:1px solid rgba(13,148,136,.16);white-space:nowrap}
 @media (max-width:1023px){ .evts{grid-template-columns:minmax(0,1fr)} .toolbar .muted{display:none} }
 
@@ -714,6 +715,14 @@ const ACT_TYPES = [
   { key:'course',   label:'محاضرات أو دورات' }
 ];
 
+/* governorate filter: only governorates that actually have something in the list */
+const GOV_ORDER = ['القاهرة','الجيزة','القليوبية','الإسكندرية','الدقهلية','الغربية','الشرقية','المنوفية','البحيرة','أسيوط','المنيا','سوهاج','البحر الأحمر'];
+const govOptions = (sel, list) => {
+  const present = GOV_ORDER.filter(g => list.some(x => x.gov === g));
+  return '<option value="all"' + (sel === 'all' ? ' selected' : '') + '>كل المحافظات</option>' +
+    present.map(g => '<option value="' + g + '"' + (sel === g ? ' selected' : '') + '>' + g + '</option>').join('');
+};
+
 const SPECIALTIES = [
   { key:'medicine', short:'طب بشري', name:'الطب البشري', total:250,
     rule:'250 نقطة في 5 سنين، ونشاط في 3 سنين على الأقل',
@@ -759,6 +768,8 @@ const state = {
   spec:'medicine',
   streak:12,
   centerCat:'all',
+  gov:'all',
+  centerGov:'all',
   sheet:null,
   tmpImg:null,
   earned:97,
@@ -1026,19 +1037,22 @@ function feedItems(){
   const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const d = (n) => { const x = new Date(Date.now() + n*86400000); return x.getDate() + ' ' + M[x.getMonth()]; };
   return [
-    { id:'f1', type:'conf', kind:'مؤتمر', name:'مؤتمر القاهرة الدولي للباطنة', act:'m-int-conf', hours:18, date:d(6), place:'القاهرة', org:'جمعية الباطنة المصرية' },
-    { id:'f2', type:'course', kind:'ورشة عمل', name:'ورشة السونار التداخلية', act:'m-int-ws', hours:8, date:d(11), place:'الإسكندرية', org:'مركز التدريب الجامعي' },
-    { id:'f3', type:'course', kind:'ندوة', name:'ندوة الصدفية: ما بعد البيولوجي', act:'m-local-conf', hours:3, date:d(14), place:'أونلاين', org:'الجمعية المصرية للجلد' },
-    { id:'f4', type:'research', kind:'مشاركة في بحث', name:'مشاركة في بحث: سجل قصور القلب', act:'m-int-pub', hours:0, date:d(19), place:'القاهرة', org:'الجمعية المصرية للقلب' },
-    { id:'f5', type:'conf', kind:'مؤتمر', name:'مؤتمر أمراض القلب التداخلية', act:'m-int-conf', hours:16, date:d(27), place:'الغردقة', org:'جمعية القلب' },
-    { id:'f6', type:'course', kind:'دورة', name:'دورة ECG للممارسين', act:'m-int-ws', hours:6, date:d(3), place:'أونلاين', org:'أكاديمية التدريب الطبي' }
+    { id:'f1', type:'conf', kind:'مؤتمر', name:'مؤتمر القاهرة الدولي للباطنة', act:'m-int-conf', hours:18, date:d(6), place:'القاهرة', gov:'القاهرة', org:'جمعية الباطنة المصرية' },
+    { id:'f2', type:'course', kind:'ورشة عمل', name:'ورشة السونار التداخلية', act:'m-int-ws', hours:8, date:d(11), place:'الإسكندرية', gov:'الإسكندرية', org:'مركز التدريب الجامعي' },
+    { id:'f3', type:'course', kind:'ندوة', name:'ندوة الصدفية: ما بعد البيولوجي', act:'m-local-conf', hours:3, date:d(14), place:'أونلاين', gov:null, org:'الجمعية المصرية للجلد' },
+    { id:'f4', type:'research', kind:'مشاركة في بحث', name:'مشاركة في بحث: سجل قصور القلب', act:'m-int-pub', hours:0, date:d(19), place:'القاهرة', gov:'القاهرة', org:'الجمعية المصرية للقلب' },
+    { id:'f5', type:'conf', kind:'مؤتمر', name:'مؤتمر أمراض القلب التداخلية', act:'m-int-conf', hours:16, date:d(27), place:'الغردقة', gov:'البحر الأحمر', org:'جمعية القلب' },
+    { id:'f6', type:'course', kind:'دورة', name:'دورة ECG للممارسين', act:'m-int-ws', hours:6, date:d(3), place:'أونلاين', gov:null, org:'أكاديمية التدريب الطبي' },
+    { id:'f7', type:'conf', kind:'مؤتمر', name:'مؤتمر طنطا للجهاز الهضمي', act:'m-local-conf', hours:9, date:d(33), place:'طنطا', gov:'الغربية', org:'جامعة طنطا' },
+    { id:'f8', type:'course', kind:'دورة', name:'دورة التجميل غير الجراحي', act:'m-int-ws', hours:5, date:d(40), place:'المنصورة', gov:'الدقهلية', org:'كلية الطب — المنصورة' }
   ];
 }
 
 function viewActivities(){
   const s = spec();
   const q = state.search.trim();
-  const list = feedItems().filter(it => (state.filter === 'all' || it.type === state.filter) && (!q || it.name.includes(q)));
+  const all = feedItems();
+  const list = all.filter(it => (state.filter === 'all' || it.type === state.filter) && (state.gov === 'all' || it.gov === state.gov) && (!q || it.name.includes(q)));
   const cards = list.map(it => {
     const a = s.activities.find(x => x.id === it.act);
     const c = a ? calcFor(a, it.hours || 1) : null;
@@ -1057,9 +1071,10 @@ function viewActivities(){
         '<button class="chip" data-chip="all" aria-pressed="' + (state.filter === 'all') + '">الكل</button>' +
         ACT_TYPES.map(t => '<button class="chip" data-chip="' + t.key + '" aria-pressed="' + (state.filter === t.key) + '">' + t.label + '</button>').join('') +
       '</div>' +
+      '<select class="input sel-gov" id="gov" aria-label="فلترة حسب المحافظة">' + govOptions(state.gov, all) + '</select>' +
       '<span class="muted" style="font-size:12px;margin-inline-start:auto">' + list.length + ' نشاط متاح</span>' +
     '</div>' +
-    (cards ? '<div class="evts">' + cards + '</div>' : '<div class="empty"><b>مفيش نشاط بالاسم ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع.</span></div>') +
+    (cards ? '<div class="evts">' + cards + '</div>' : '<div class="empty"><b>مفيش نشاط بالفلتر ده</b><span>جرّب كلمة تانية أو شيل فلتر النوع أو المحافظة.</span></div>') +
     '<section class="card">' +
       '<div class="card-head"><h2>آخر النشاطات المسجلة</h2><button class="link" data-nav="certificates">كل الشهادات</button></div>' +
       '<div class="rows">' + state.recent.map(r =>
@@ -1078,31 +1093,38 @@ const CENTER_CATS = [
   { key:'online', label:'منصات تعليم أونلاين', ico:'cat-self' }
 ];
 const CENTERS = [
-  { cat:'assoc', name:'جمعية القلب — القاهرة', city:'القاهرة', kinds:'مؤتمرات · ندوات', cap:'حتى 30 نقطة' },
-  { cat:'assoc', name:'جمعية الجلد — القاهرة', city:'القاهرة', kinds:'مؤتمرات · ورش', cap:'حتى 20 نقطة' },
-  { cat:'assoc', name:'جمعية السكر والغدد', city:'الإسكندرية', kinds:'مؤتمرات', cap:'حتى 30 نقطة' },
-  { cat:'uni', name:'مستشفى جامعي — طنطا', city:'طنطا', kinds:'ورش · تقويم', cap:'حتى 20 نقطة' },
-  { cat:'uni', name:'مستشفى جامعي — عين شمس', city:'القاهرة', kinds:'مؤتمرات · ورش', cap:'حتى 30 نقطة' },
-  { cat:'uni', name:'كلية الطب — المنصورة', city:'المنصورة', kinds:'محاضرات · تقويم', cap:'حتى 10 نقاط' },
-  { cat:'priv', name:'مركز تدريب معتمد — الإسكندرية', city:'الإسكندرية', kinds:'ورش عملية', cap:'حتى 20 نقطة' },
-  { cat:'priv', name:'مركز تدريب معتمد — الجيزة', city:'الجيزة', kinds:'دورات قصيرة', cap:'حتى 20 نقطة' },
-  { cat:'online', name:'منصة تعليم طبي — أونلاين', city:'أونلاين', kinds:'دورات · ويبنار', cap:'حتى 20 نقطة' },
-  { cat:'online', name:'مكتبة دوريات طبية', city:'أونلاين', kinds:'تعلم ذاتي', cap:'حتى 8 نقاط' }
+  { cat:'assoc', name:'جمعية القلب — القاهرة', city:'القاهرة', gov:'القاهرة', kinds:'مؤتمرات · ندوات', cap:'حتى 30 نقطة' },
+  { cat:'assoc', name:'جمعية الجلد — القاهرة', city:'القاهرة', gov:'القاهرة', kinds:'مؤتمرات · ورش', cap:'حتى 20 نقطة' },
+  { cat:'assoc', name:'جمعية السكر والغدد', city:'الإسكندرية', gov:'الإسكندرية', kinds:'مؤتمرات', cap:'حتى 30 نقطة' },
+  { cat:'assoc', name:'جمعية الأورام — أسيوط', city:'أسيوط', gov:'أسيوط', kinds:'مؤتمرات · ندوات', cap:'حتى 20 نقطة' },
+  { cat:'uni', name:'مستشفى جامعي — طنطا', city:'طنطا', gov:'الغربية', kinds:'ورش · تقويم', cap:'حتى 20 نقطة' },
+  { cat:'uni', name:'مستشفى جامعي — عين شمس', city:'القاهرة', gov:'القاهرة', kinds:'مؤتمرات · ورش', cap:'حتى 30 نقطة' },
+  { cat:'uni', name:'كلية الطب — المنصورة', city:'المنصورة', gov:'الدقهلية', kinds:'محاضرات · تقويم', cap:'حتى 10 نقاط' },
+  { cat:'priv', name:'مركز تدريب معتمد — الإسكندرية', city:'الإسكندرية', gov:'الإسكندرية', kinds:'ورش عملية', cap:'حتى 20 نقطة' },
+  { cat:'priv', name:'مركز تدريب معتمد — الجيزة', city:'الجيزة', gov:'الجيزة', kinds:'دورات قصيرة', cap:'حتى 20 نقطة' },
+  { cat:'priv', name:'مركز تدريب معتمد — المنصورة', city:'المنصورة', gov:'الدقهلية', kinds:'دورات قصيرة', cap:'حتى 20 نقطة' },
+  { cat:'online', name:'منصة تعليم طبي — أونلاين', city:'أونلاين', gov:null, kinds:'دورات · ويبنار', cap:'حتى 20 نقطة' },
+  { cat:'online', name:'مكتبة دوريات طبية', city:'أونلاين', gov:null, kinds:'دورات قصيرة', cap:'حتى 8 نقاط' }
 ];
 
 function viewCenters(){
   const cats = state.centerCat === 'all' ? CENTER_CATS : CENTER_CATS.filter(c => c.key === state.centerCat);
+  const inGov = (x) => state.centerGov === 'all' || x.gov === state.centerGov;
+  const shown = CENTERS.filter(inGov);
   return '<div class="stack view-in">' +
     '<section class="card centers-head">' +
-      '<div class="ch"><div><b>' + CENTERS.length + ' جهة في الدليل</b><span>الجهات اللي نشاطها بيتحسب في الدورة، ومقسومة على فئات</span></div>' +
+      '<div class="ch"><div><b>' + shown.length + ' جهة في الدليل</b><span>الجهات اللي نشاطها بيتحسب في الدورة، ومقسومة على فئات</span></div>' +
       '<span class="s-ico">' + sic('centers', 20) + '</span></div>' +
       '<div class="chips">' +
         '<button class="chip" data-ccat="all" aria-pressed="' + (state.centerCat === 'all') + '">الكل</button>' +
         CENTER_CATS.map(c => '<button class="chip" data-ccat="' + c.key + '" aria-pressed="' + (state.centerCat === c.key) + '">' + c.label + '</button>').join('') +
       '</div>' +
+      '<select class="input sel-gov" id="cgov" aria-label="فلترة حسب المحافظة">' + govOptions(state.centerGov, CENTERS) + '</select>' +
     '</section>' +
+    (shown.length ? '' : '<div class="empty"><b>مفيش جهات في المحافظة دي</b><span>جرّب محافظة تانية أو شيل الفلتر.</span></div>') +
     cats.map(c => {
-      const rows = CENTERS.filter(x => x.cat === c.key);
+      const rows = CENTERS.filter(x => x.cat === c.key && inGov(x));
+      if (!rows.length) return '';
       return '<section class="card">' +
         '<div class="card-head"><h2><span class="c-ico">' + sic(c.ico, 16) + '</span>' + c.label + '</h2><span class="muted" style="font-size:11.5px">' + rows.length + ' جهة</span></div>' +
         '<div class="rows">' + rows.map(x =>
@@ -1741,6 +1763,7 @@ function enAuto(s){
   for (var i=0;i<DATA_KEYS.length;i++) out = out.split(DATA_KEYS[i]).join(DATA_EN[DATA_KEYS[i]]);
   for (var ar in DAYS_EN) out = out.split(ar).join(DAYS_EN[ar]);
   for (var m in MONTHS_EN) out = out.split(m).join(MONTHS_EN[m]);
+  out = out.split('كل المحافظات').join('All governorates').split('القاهرة').join('Cairo').split('الإسكندرية').join('Alexandria').split('الدقهلية').join('Dakahlia').split('الغربية').join('Gharbia').split('الجيزة').join('Giza').split('أسيوط').join('Assiut').split('البحر الأحمر').join('Red Sea');
   out = out.split('مشاركة في بحث').join('Research participation').split('محاضرات أو دورات').join('Lectures or courses').split('مؤتمرات').join('Conferences').split('ورشة عمل').join('Workshop').split('ندوة').join('Seminar');
   out = out.split('تعليم جماعي').join('Group learning').split('تعلم ذاتي').join('Self-learning').split('تقويم').join('Assessment');
   out = out.split('نقاط ثابتة').join('fixed points').split('ساعات').join('hours').split('ساعة').join('hour');
@@ -1787,6 +1810,12 @@ function toggleLang(){
   try{ setView(state.view || 'home'); }catch(e){ console.error('rerender-view', e); }
   applyLang();
 }
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if (!t || !t.id) return;
+  if (t.id === 'gov'){ state.gov = t.value; setView('activities', { animate:false }); }
+  else if (t.id === 'cgov'){ state.centerGov = t.value; setView('centers', { animate:false }); }
+});
 var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click', toggleLang);
 ['logoutBtn','logoutBtn2'].forEach(function(id){
   var b = document.getElementById(id);
