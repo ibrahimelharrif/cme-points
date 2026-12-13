@@ -5,7 +5,7 @@
   --coral:#ff7a66; --amber:#e8b45c; --amber-ink:#6d4a08;
   --lav:#F2FAF7; --lav-ink:var(--deep-b); --mint:#E6FBF5; --mint-ink:#0A5A54;
   --sky:#ECFEFF; --sky-ink:var(--deep-b); --danger:#d9584a; --danger-wash:#fdeceb;
-  --deep-a:#14B8A6; --deep-b:#0B5F58; --mint-glow:#99F6E4; --shell:#0B5F58;
+  --deep-a:#14B8A6; --deep-b:#0B5F58; --mint-glow:#99F6E4; --shell:#FFFFFF;
   --r-card:26px; --r-ctl:999px;
   --tabbar-h:72px; --tabbar-gap:12px; --tabbar-breathe:56px;
   --tabbar-clear:calc(var(--tabbar-h) + var(--tabbar-gap) + env(safe-area-inset-bottom,0px) + var(--tabbar-breathe));
@@ -543,10 +543,10 @@ textarea.input{resize:vertical;min-height:64px}
 .tile b{font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .tile span{font-size:12px;color:var(--ink-2)}
 .tile.lav,.tile.sky{background:#F2F6F7;color:var(--ink)}
-.tile.mint{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);border-radius:28px;color:#fff;backdrop-filter:blur(16px) saturate(140%);box-shadow:0 26px 52px -34px rgba(2,20,20,.6), inset 0 1px 0 rgba(255,255,255,.18)}
-.tile.mint b{color:#fff}
+.tile.mint{background:var(--mint);border:1px solid rgba(11,95,88,.14);border-radius:var(--r-card);color:var(--ink);box-shadow:none}
+.tile.mint b{color:var(--mint-ink)}
 .tile.mint span{color:rgba(255,255,255,.92)}
-.tile.mint .t-ico{background:none;color:#fff}
+.tile.mint .t-ico{background:none;color:var(--mint-ink)}
 .card{border-radius:26px;border:1px solid rgba(15, 23, 42,.09);background:#fff;box-shadow:var(--sh)}
 .card-head h2{font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.15}
 .card-head .link{color:var(--deep-b);font-weight:600}
@@ -757,7 +757,7 @@ html[data-theme="white"] .hero{background:var(--deep-b);border-color:rgba(255,25
 html[data-theme="white"] .spec-label{border-color:rgba(15,23,42,.12)}
 html[data-theme="white"] .band{background:#F7F9FB}
 html[data-theme="white"] .tile.mint{background:var(--deep-b);border-color:rgba(255,255,255,.14)}
-html[data-theme="white"] .tile.mint b{color:#fff}
+html[data-theme="white"] .tile.mint b{color:var(--mint-ink)}
 html[data-theme="white"] .tile.mint span{color:rgba(255,255,255,.86)}
 html[data-theme="pink"]{--shell:#8E2F5C;--deep-b:#8E2F5C;--deep-a:#E06A9B;--brand:#C2457C;--brand-2:#E06A9B;--accent:#C2457C;
   --mint:#FDEAF2;--mint-ink:#8E2F5C;--lav:#FEF3F8;--lav-ink:#8E2F5C;--sky:#FDF1F6;--sky-ink:#8E2F5C;--line-2:#F3DCE6}
