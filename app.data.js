@@ -409,6 +409,22 @@ const CAT_MODEL = {
     { key:'accredit', label:'أنشطة هيئات ضمان الجودة والاعتماد', group:'assessment', attendable:false, rows:[12],
       why:'فاعلية تشرف عليها أو تقدمها هيئات الجودة والاعتماد.' }
   ]},
+  dentistry: { absent:[], cats:[
+    { key:'conf', label:'المؤتمرات والدورات وورش العمل', group:'group', attendable:true, rows:[0,1,2,3],
+      delivery:'حضور فعلي أو افتراضي (عن بعد)' },
+    { key:'degree', label:'برامج الماجستير والدكتوراه والبورد والزمالة', group:'self', attendable:false, rows:[4],
+      why:'برنامج تدريب تابع لشهادة معتمدة. بيتحسب لكل عام دراسي بشهادة CCST.' },
+    { key:'residency', label:'برامج النواب الزوار والإقامة السريرية', group:'self', attendable:false, rows:[5],
+      why:'إقامة أو ملازمة إكلينيكية معتمدة. 20 نقطة للشهر بحد أقصى 60 في السنة.' },
+    { key:'reading', label:'القراءة المهنية الموجّهة', group:'self', attendable:false, rows:[6],
+      why:'قراءة على المواقع المعتمدة بالساعات التدريبية، ودلائل المجلس.' },
+    { key:'research', label:'النشر العلمي والمُراجعة العلمية', group:'self', attendable:false, rows:[7,8,9,10,11],
+      why:'نشر أو مراجعة أو تأليف. بيتحسب بعد النشر أو المراجعة.' },
+    { key:'assess', label:'التقويم المعرفي', group:'assessment', attendable:false, rows:[12],
+      why:'اشتراك في الامتحانات الأكاديمية للبرامج المعتمدة.' },
+    { key:'quality', label:'التقويم الذاتي والجودة والاعتماد', group:'assessment', attendable:false, rows:[13],
+      why:'مشاركة في أنشطة الجودة والاعتماد.' }
+  ]},
   veterinary: { absent:[], cats:[
     { key:'conf', label:'المؤتمرات والدورات وورش العمل والندوات العلمية', group:'group', attendable:true, rows:[0,1,2,3,4,5],
       delivery:'حضور في موقع الحدث أو تواصل عن بعد' },
