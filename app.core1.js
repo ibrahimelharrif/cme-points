@@ -711,14 +711,7 @@ function certRecordHTML(c, inline){
     '<style>' + REC_CSS + '</style></head><body><div class="wrap">' + body + '</div></body></html>';
 }
 function certFileName(c){
-  const base = 'شهادة - ' + certSlug(c.title || '');
-  if (c.img){
-    const m = /^data:image\/([a-z0-9+.-]+)/i.exec(String(c.img));
-    let ext = m ? m[1].toLowerCase() : 'png';
-    if (ext === 'jpeg') ext = 'jpg';
-    return base + '.' + ext;
-  }
-  return base + '.pdf';
+  return 'شهادة - ' + certSlug(c.title || '') + '.pdf';
 }
 /* ---------- PDF records: rendered pages, correct Arabic shaping ---------- */
 const PDF_PT = { w: 595.28, h: 841.89 };            /* A4 in points */
@@ -844,7 +837,7 @@ async function pdfPage(c, opts){
 
   /* footer */
   ctx.fillStyle = muted; ctx.font = '400 20px ' + PDF_FONT;
-  ctx.fillText('اتولد من حسابك في DrPoints · ' + todayLong(), W - pad, cv.height - pad + 6);
+  ctx.fillText('اتولد من حسابك · ' + todayLong(), W - pad, cv.height - pad + 6);
   return cv;
 }
 function jpegBytes(cv){
@@ -894,14 +887,6 @@ function buildPDF(pages){
 }
 
 async function certBlob(c){
-  if (c.img){
-    const parts = String(c.img).split(',');
-    const mime = (/data:([^;]+)/.exec(parts[0]) || [])[1] || 'image/png';
-    const bin = atob(parts[1] || '');
-    const arr = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-    return { name: certFileName(c), blob: new Blob([arr], { type:mime }), kind:'image' };
-  }
   const cv = await pdfPage(c, { portfolio:false });
   return { name: certFileName(c), blob: buildPDF([jpegBytes(cv)]), kind:'pdf' };
 }
