@@ -587,7 +587,7 @@ textarea.input{resize:vertical;min-height:64px}
 .logout-link{margin-inline-start:auto;display:inline-grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#F8FAFC;font-size:11.5px;font-weight:600;line-height:1;min-height:32px;border-radius:100px;padding:0 13px;cursor:pointer;transition:background .2s var(--ease)}
 .logout-link:hover{background:rgba(255,255,255,.24)}
 @media (max-width:1023px){
-  .main::before{height:760px}
+  .main::before{height:var(--band-h,260px)}
   .top{margin:10px 14px 0;padding:8px 10px}
   .content{padding:18px 16px var(--tabbar-clear)}
   .hero{padding:20px 18px 18px;border-radius:26px}
