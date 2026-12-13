@@ -40,8 +40,9 @@ const ACT_TYPES = [
 const GOV_ORDER = ['القاهرة','الجيزة','القليوبية','الإسكندرية','الدقهلية','الغربية','الشرقية','المنوفية','البحيرة','أسيوط','المنيا','سوهاج','البحر الأحمر'];
 const govOptions = (sel, list) => {
   const present = GOV_ORDER.filter(g => list.some(x => x.gov === g));
-  return '<option value="all"' + (sel === 'all' ? ' selected' : '') + '>كل المحافظات</option>' +
-    present.map(g => '<option value="' + g + '"' + (sel === g ? ' selected' : '') + '>' + g + '</option>').join('');
+  const t = (x) => (typeof LANG !== 'undefined' && LANG === 'en' && typeof EN !== 'undefined' && EN[x]) ? EN[x] : x;
+  return '<option value="all"' + (sel === 'all' ? ' selected' : '') + '>' + t('كل المحافظات') + '</option>' +
+    present.map(g => '<option value="' + g + '"' + (sel === g ? ' selected' : '') + '>' + t(g) + '</option>').join('');
 };
 
 /* EHC CPD rules, encoded from the council's own pages (ehc.gov.eg/ar/).
@@ -295,10 +296,13 @@ const state = {
   years:[{y:2022,p:12},{y:2023,p:34},{y:2024,p:41},{y:2025,p:10},{y:2026,p:0}],
   cats:{ group:62, self:25, assessment:10 },
   certs:[
-    { id:'c1', title:'مؤتمر الجمعية المصرية للقلب', provider:'الجمعية المصرية للقلب', date:'مارس 2025', points:24, status:'recorded', desc:'حضور 12 ساعة في المؤتمر السنوي، منها جلستان عن قصور القلب. النقاط اتقصّت على سقف المؤتمر.' },
-    { id:'c2', title:'ورشة عمل محلية: أساسيات السونار', provider:'مستشفى طنطا الجامعي', date:'أغسطس 2025', points:12, status:'recorded', desc:'ورشة عملية 6 ساعات، والتقييم في آخر الورشة كان جزء من الاعتماد.' },
-    { id:'c3', title:'مؤتمر السكر والغدد الصماء', provider:'الجمعية العربية للسكر', date:'نوفمبر 2026', points:20, status:'recorded', desc:'حضور مؤتمر 10 ساعات، والشهادة والأجندة محفوظين مع الشهادة.' },
-    { id:'c4', title:'دورة تدريبية أونلاين', provider:'منصة تدريب خاصة', date:'يوليو 2026', points:0, status:'recorded', reason:'مفيش بند في جدول التخصص يغطي الدورة دي', desc:'الشهادة محفوظة عندك زي أي شهادة، والنقاط صفر لأن مفيش بند في جدول المجلس يغطي النشاط ده.' }
+    { id:'c1', type:'مؤتمر دولي', title:'مؤتمر الجمعية المصرية للقلب', provider:'الجمعية المصرية للقلب', date:'مارس 2025', points:24, status:'recorded', desc:'حضور 12 ساعة في المؤتمر السنوي، منها جلستان عن قصور القلب. النقاط اتقصّت على سقف المؤتمر.' },
+    { id:'c2', type:'ورشة محلية', title:'ورشة عمل محلية: أساسيات السونار', provider:'مستشفى طنطا الجامعي', date:'أغسطس 2025', points:12, status:'recorded', desc:'ورشة عملية 6 ساعات، والتقييم في آخر الورشة كان جزء من الاعتماد.' },
+    { id:'c3', type:'مؤتمر دولي', title:'مؤتمر السكر والغدد الصماء', provider:'الجمعية العربية للسكر', date:'نوفمبر 2026', points:20, status:'recorded', desc:'حضور مؤتمر 10 ساعات، والشهادة والأجندة محفوظين مع الشهادة.' },
+    { id:'c4', type:'تعلم إلكتروني', title:'دورة تدريبية أونلاين', provider:'منصة تدريب خاصة', date:'يوليو 2026', points:0, status:'recorded', reason:'مفيش بند في جدول التخصص يغطي الدورة دي', desc:'الشهادة محفوظة عندك زي أي شهادة، والنقاط صفر لأن مفيش بند في جدول المجلس يغطي النشاط ده.' } ,
+    { id:'c5', type:'نشر بحث دولي', title:'نشر بحث في مجلة القلب الأوروبية', provider:'European Heart Journal', date:'فبراير 2026', points:25, status:'recorded', desc:'بحث أصلي عن قصور القلب، منشور دولي.' },
+    { id:'c6', type:'تحكيم دولي', title:'تحكيم بحث لمجلة دولية', provider:'مجلة التخصص', date:'يناير 2026', points:10, status:'recorded', desc:'مراجعة بحث مقدم للمجلة.' },
+    { id:'c7', type:'فصل في كتاب', title:'فصل في كتاب أمراض القلب', provider:'دار نشر علمية', date:'سبتمبر 2025', points:5, status:'recorded', desc:'فصل عن فشل القلب المزمن.' }
   ],
   recent:[
     { date:'28 نوفمبر', name:'ورشة جراحة الجلد الجزئي', meta:'ورشة عمل · 3 ساعات', pts:4, cat:'group' },
