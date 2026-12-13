@@ -1763,7 +1763,7 @@ function enAuto(s){
   for (var ar in DAYS_EN) out = out.split(ar).join(DAYS_EN[ar]);
   for (var m in MONTHS_EN) out = out.split(m).join(MONTHS_EN[m]);
   out = out.split('كل المحافظات').join('All governorates').split('القاهرة').join('Cairo').split('الإسكندرية').join('Alexandria').split('الدقهلية').join('Dakahlia').split('الغربية').join('Gharbia').split('الجيزة').join('Giza').split('أسيوط').join('Assiut').split('البحر الأحمر').join('Red Sea');
-  out = out.split('مشاركة في بحث').join('Research participation').split('محاضرات أو دورات').join('Lectures or courses').split('مؤتمرات').join('Conferences').split('ورشة عمل').join('Workshop').split('ندوة').join('Seminar');
+  out = out.split('مشاركة في بحث').join('Research participation').split('محاضرات أو دورات').join('Lectures or courses').split('مؤتمرات').join('Conferences').split('مؤتمر').join('Conference').split('ورشة عمل').join('Workshop').split('ندوة').join('Seminar').split('حتى ').join('up to ');
   out = out.split('تعليم جماعي').join('Group learning').split('تعلم ذاتي').join('Self-learning').split('تقويم').join('Assessment');
   out = out.split('نقاط ثابتة').join('fixed points').split('ساعات').join('hours').split('ساعة').join('hour');
   out = out.split('مقالات').join('articles').split('نقطة').join('points').split('النهارده').join('Today');
@@ -1846,4 +1846,4 @@ try{ setView(state.view || 'home'); }catch(e){ console.error('boot', e); }
 applyLang();
 </script>
 </body>
-    </html>
+        </html>
