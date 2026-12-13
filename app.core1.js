@@ -1,4 +1,14 @@
 function liName(n){ n = String(n||''); return n.indexOf('ال')===0 ? 'لل' + n.slice(2) : 'لـ' + n; }
+function certYears(){
+  const cur = new Date().getFullYear();
+  const ys = [cur-4, cur-3, cur-2, cur-1, cur];
+  const pts = {};
+  state.certs.forEach(c => {
+    const m = /(\d{4})/.exec(String(c.date || ''));
+    if (m){ const y = Number(m[1]); pts[y] = (pts[y] || 0) + (Number(c.points) || 0); }
+  });
+  return ys.map(y => ({ y:y, p:pts[y] || 0 }));
+}
 function certLine(t){ return 'شهادة: ' + String(t || '').trim(); }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
@@ -215,7 +225,7 @@ function viewHome(){
   const earned = D.earned;
   const remaining = Math.max(0, total - earned);
   const pct = total ? Math.min(100, Math.round(earned / total * 100)) : 0;
-  const yearsOn = state.years.filter(y => y.p > 0).length;
+  const yearsOn = certYears().filter(y => y.p > 0).length;
   const recPts = state.certs.reduce((a,c) => a + (c.points || 0), 0);
   const met = total > 0 && earned >= total;
   const catTotal = Object.values(D.byCat).reduce((a,b)=>a+b,0) || 1;
@@ -596,10 +606,10 @@ function viewCalc(){
   const key = state.spec;
   const s = spec();
   const t = ehcOf(key);
-  const yearsOn = state.years.filter(y => y.p > 0).length;
+  const yearsOn = certYears().filter(y => y.p > 0).length;
   const intro = '<section class="card calc-intro">' +
     '<div class="ch"><div><b>' + (t && t.total ? t.total + ' نقطة في 5 سنين' : 'القواعد لسه مش منشورة') + '</b><span>' + ((t && t.cycle) || s.rule) + '</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
-    '<div class="yr">' + state.years.map(y => '<i class="' + (y.p > 0 ? 'on' : '') + '">' + y.y + '</i>').join('') + '</div>' +
+    '<div class="yr">' + certYears().map(y => '<i class="' + (y.p > 0 ? 'on' : '') + '">' + y.y + '</i>').join('') + '</div>' +
     '<p class="muted tiny">لازم نشاط في 3 سنين على الأقل من الخمس. عندك نشاط في ' + yearsOn + ' سنين.</p>' +
   '</section>';
 
