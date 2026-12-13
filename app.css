@@ -646,3 +646,20 @@ html[dir="rtl"] body{line-height:1.75}
   .tiles::-webkit-scrollbar{display:none}
   .tile{flex:1 1 0;min-width:96px;scroll-snap-align:center}
 }
+
+/* expandable council rows in the points tab */
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;
+  background:none;border:0;border-top:1px solid var(--line-2);padding:13px 18px;text-align:start;
+  font-family:inherit;cursor:pointer;color:inherit}
+.rule:first-child{border-top:0}
+.rule .r-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rule b{font-size:13.5px;font-weight:600}
+.rule .r-main span span{font-size:11.5px;color:var(--ink-3)}
+.rule .r-chev{display:inline-flex;color:var(--ink-3);transition:transform .2s var(--ease)}
+.rule[aria-expanded="true"] .r-chev{transform:rotate(-90deg)}
+.rule-detail{padding:2px 18px 16px;background:var(--lav);border-top:1px solid var(--line-2)}
+.rd-line{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:7px 0;font-size:12.5px;border-bottom:1px solid var(--line)}
+.rd-line span{color:var(--ink-3)}
+.rd-line b{font-weight:600;color:var(--ink)}
+.rd-note{margin:9px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.rd-src{margin:10px 0 0;font-size:11.5px;color:var(--ink-3);word-break:break-all}
