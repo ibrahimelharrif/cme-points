@@ -367,3 +367,95 @@ const fmt = (n) => (Math.round(n * 10) / 10).toString();
 
 /* ---------------- helpers ---------------- */
 const $ = (s) => document.querySelector(s);
+
+/* ---------------- source-derived category model ----------------
+   One cat per heading the specialty's own EHC page uses, in the page's own words and order.
+   rows[] are indexes into that specialty's flattened rows above, so the numbers stay in one place
+   and a row can sit in more than one cat. `absent` lists council terms that page genuinely lacks. */
+const CAT_MODEL = {
+  medicine: { absent:['التحكيم'], cats:[
+    { key:'conf', label:'المؤتمرات وورش العمل', group:'group', attendable:true, rows:[0,1,2,3,4,5],
+      delivery:'حضور فعلي أو افتراضي (عن بعد)، والويبينار مبيزيدش عن 50% من الساعات' },
+    { key:'degree', label:'أنشطة داخل برامج تعليمية معتمدة', group:'self', attendable:false, rows:[6],
+      why:'درجة أو برنامج أكاديمي معتمد. بيتحسب لكل عام دراسي بشهادة CCST.' },
+    { key:'elearn', label:'التعلم الإلكتروني', group:'self', attendable:false, rows:[7],
+      why:'مادة إلكترونية بتتحسب بشهادتها، مش بتحضرها في مكان.' },
+    { key:'research', label:'النشر العلمي والمراجعة', group:'self', attendable:false, rows:[8,9,10,11],
+      why:'بحث منشور أو تحكيم بحث. بيتحسب بعد النشر أو التحكيم.' },
+    { key:'book', label:'فصل في كتاب', group:'self', attendable:false, rows:[12],
+      why:'فصل كتبته في كتاب علمي.' },
+    { key:'exam', label:'التقييم والامتحانات', group:'assessment', attendable:false, rows:[13,14],
+      why:'امتحان أكاديمي أو مهني، أو نشاط تقييم وجودة.' }
+  ]},
+  pharmacy: { absent:['التحكيم'], cats:[
+    { key:'conf', label:'المؤتمرات العلمية', group:'group', attendable:true, rows:[0,1,4],
+      delivery:'حضور فعلي أو افتراضي (عن بعد)' },
+    { key:'course', label:'الدورات وورش العمل', group:'group', attendable:true, rows:[2,4],
+      delivery:'حضور فعلي أو افتراضي (عن بعد) أو باستخدام المنصات الإلكترونية مثل Coursera' },
+    { key:'lecture', label:'المُحاضرات والندوات', group:'group', attendable:true, rows:[3],
+      delivery:'حضور فعلي أو افتراضي (عن بعد)' },
+    { key:'degree', label:'برامج الماجستير والدكتوراه', group:'self', attendable:false, rows:[5],
+      why:'برنامج دراسات عليا معتمد. بيتحسب لكل عام دراسي.' },
+    { key:'diploma', label:'برامج الدبلوم والماجستير المهني والبورد', group:'self', attendable:false, rows:[6],
+      why:'دبلومة أو ماجستير مهني أو دكتوراه مهنية أو بورد. بيتحسب لكل عام دراسي.' },
+    { key:'research', label:'نشر الأبحاث في الدوريات العلمية', group:'self', attendable:false, rows:[7,8],
+      why:'بحث منشور في دورية معترف بها. بيتحسب بعد النشر.' },
+    { key:'book', label:'المشاركة في تأليف كتاب علمي', group:'self', attendable:false, rows:[9],
+      why:'كتاب أو فصل صادر عن دار نشر معترف بها.' },
+    { key:'exam', label:'الامتحانات المهنية المعتمدة', group:'assessment', attendable:false, rows:[10],
+      why:'امتحان مهني معتمد من المجلس الصحي المصري.' },
+    { key:'quality', label:'أنشطة ضمان الجودة في الصيدلة', group:'assessment', attendable:false, rows:[11],
+      why:'نشاط تحسين خدمات الرعاية في مؤسسة علاجية أو صيدلية.' },
+    { key:'accredit', label:'أنشطة هيئات ضمان الجودة والاعتماد', group:'assessment', attendable:false, rows:[12],
+      why:'فاعلية تشرف عليها أو تقدمها هيئات الجودة والاعتماد.' }
+  ]},
+  veterinary: { absent:[], cats:[
+    { key:'conf', label:'المؤتمرات والدورات وورش العمل والندوات العلمية', group:'group', attendable:true, rows:[0,1,2,3,4,5],
+      delivery:'حضور في موقع الحدث أو تواصل عن بعد' },
+    { key:'programs', label:'الأنشطة داخل البرامج التعليمية المعتمدة', group:'self', attendable:false, rows:[6],
+      why:'برنامج معتمد بتقرير إتمام. بيتحسب لكل عام دراسي.' },
+    { key:'reading', label:'القراءة المهنية الموجّهة', group:'self', attendable:false, rows:[7,8,9,10],
+      why:'قراءة كتاب أو دليل أو دورية أو مقال. أقصى 5 نقاط في السنة.' },
+    { key:'research', label:'النشر العلمي والمُراجعة العلمية', group:'self', attendable:false, rows:[11,12,13,14,15],
+      why:'نشر أو مراجعة أو تأليف. بيتحسب بعد النشر أو المراجعة.' },
+    { key:'assess', label:'التقويم المعرفي', group:'assessment', attendable:false, rows:[16],
+      why:'اشتراك في التقويم المعرفي لبرنامج معتمد.' },
+    { key:'review', label:'التقويم الذاتي والمُراجعة والتدقيق', group:'assessment', attendable:false, rows:[17],
+      why:'مشاركة في برامج الجودة والمراجعة والتقويم الذاتي.' }
+  ]},
+  nursing: { absent:[], cats:[
+    { key:'all', label:'النشاطات ونقاطها', group:'all', attendable:true,
+      rows:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22],
+      delivery:'النقاط في التمريض لكل نشاط، مش لكل ساعة' }
+  ]}
+};
+
+/* build each specialty's cats from the model, then rebuild its groups in the source's order
+   so the points table and the activity chips read the same list */
+(function buildCatModel(){
+  Object.keys(EHC).forEach(function(key){
+    const t = EHC[key];
+    if (!t || !t.groups || !t.groups.length) return;
+    const flat = t.groups.reduce(function(a,g){ return a.concat(g.rows); }, []);
+    const m = CAT_MODEL[key];
+    if (!m) return;
+    t.cats = m.cats.map(function(c){
+      const rows = c.rows.map(function(i){ return flat[i]; }).filter(Boolean);
+      return { key:c.key, label:c.label, group:c.group, attendable:!!c.attendable,
+               why:c.why || '', delivery:c.delivery || '', rows:rows };
+    }).filter(function(c){ return c.rows.length; });
+    t.absent = m.absent || [];
+    const order = ['group','self','assessment','all'];
+    const labelOf = { group:'تعليم جماعي', self:'تعلم ذاتي', assessment:'تقييم', all:'النشاطات ونقاطها' };
+    const groups = [];
+    order.forEach(function(gk){
+      const cs = t.cats.filter(function(c){ return c.group === gk; });
+      if (!cs.length) return;
+      const rows = [];
+      cs.forEach(function(c){ c.rows.forEach(function(r){ if (rows.indexOf(r) < 0) rows.push(r); }); });
+      const old = t.groups.find(function(g){ return g.key === gk; });
+      groups.push({ key:gk, label:(old && old.label) || labelOf[gk], rows:rows });
+    });
+    t.groups = groups;
+  });
+})();
