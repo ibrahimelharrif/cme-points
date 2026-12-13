@@ -314,11 +314,11 @@ document.addEventListener('click', (e) => {
   const dl = e.target.closest('[data-dl]');
   if (dl){
     const c = state.certs.find(x => x.id === dl.dataset.dl);
-    if (c){ const f = certBlob(c); saveBlob(f.name, f.blob); toast(f.kind === 'image' ? 'بنزّل صورة الشهادة' : 'بنزّل سجل الشهادة'); }
+    if (c){ toast('بنجهّز الملف…'); certBlob(c).then(f => { saveBlob(f.name, f.blob); toast(f.kind === 'image' ? 'بنزّل صورة الشهادة' : 'بنزّل الشهادة PDF'); }); }
     return;
   }
   const dla = e.target.closest('[data-dlall]');
-  if (dla){ const f = allCertsBlob(); saveBlob(f.name, f.blob); toast('بنزّل ملف فيه كل الشهادات'); return; }
+  if (dla){ toast('بنجهّز ملف كل الشهادات…'); allCertsBlob().then(f => { saveBlob(f.name, f.blob); toast('بنزّل ملف PDF فيه كل الشهادات'); }); return; }
   const addc = e.target.closest('[data-addcert]');
   if (addc){ state.sheet = { type:'add' }; state.tmpImg = null; renderSheet(); return; }
   const sub = e.target.closest('[data-subplat]');
