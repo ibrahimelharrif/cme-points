@@ -629,7 +629,7 @@ function ruleDetail(r, t){
 function licenceAsk(){
   return '<section class="card calc-intro lic-ask">' +
     '<div class="ch"><div><b>تاريخ إصدار ترخيص المزاولة</b><span>دورتك الخمس سنين بتبدأ من تاريخ إصدار الترخيص، مش من أول يناير.</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
-    '<div class="lic-row"><input type="date" id="licIn" class="lic-in" aria-label="تاريخ إصدار ترخيص المزاولة"><button class="btn sm" onclick="saveLicence()">احسب دورتي</button></div>' +
+    '<div class="lic-row"><input type="date" id="licIn" class="lic-in" lang="ar" aria-label="تاريخ إصدار ترخيص المزاولة"><button class="btn sm" onclick="saveLicence()">احسب دورتي</button></div>' +
     '<p class="muted tiny">مفيش سنين ولا دورة معروضة قبل ما تكتب التاريخ، عشان مفيش أرقام مخترعة.</p>' +
   '</section>';
 }
@@ -978,4 +978,4 @@ function viewCerts(){
     '</section>' +
     tiles +
   '</div>';
-                             }
+}
