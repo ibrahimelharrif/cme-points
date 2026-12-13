@@ -670,8 +670,10 @@ function settingsCard(){
 function viewAccount(){
   const lic = LICENCE || '';
   const s = spec();
+  const t = ehcOf(state.spec);
   const rows = [
     ['التخصص', liName(s.name)],
+    ['النقاط المطلوبة', (t && t.total) ? t.total + ' نقطة في 5 سنين' : 'القواعد لسه مش منشورة'],
     ['رقم الموبايل', accountPhone() ? '<span dir="ltr">' + esc(accountPhone()) + '</span>' : '—']
   ];
   const licCard = '<section class="card acc-card">' +
