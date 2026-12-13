@@ -636,8 +636,16 @@ function licencePointer(){
 }
 function accDraft(){ state.accDraft = state.accDraft || {}; return state.accDraft; }
 function accStep(){ return state.accStep || 1; }
-function accPickSpec(k){ accDraft().spec = k; setView('account', { animate:false }); }
-function accGo(n){ state.accStep = n; setView('account', { animate:false }); }
+function accPickSpec(k){ accDraft().spec = k; setView('account', { animate:false }); accTop(); }
+function accTop(){ try{ window.scrollTo({ top:0, left:0, behavior:'auto' }); }catch(e){ window.scrollTo(0,0); } }
+function accGo(n){ state.accStep = n; setView('account', { animate:false }); accTop(); }
+function accFocusFirstBad(){
+  var bad = document.querySelector('.acc-field.bad');
+  if (!bad) return;
+  var se = document.scrollingElement || document.documentElement;
+  var top = bad.getBoundingClientRect().top + (se.scrollTop || 0) - 104;
+  try{ window.scrollTo({ top: Math.max(0, top), left:0, behavior:'smooth' }); }catch(e){ window.scrollTo(0, Math.max(0, top)); }
+}
 function accSetErr(id, msg){
   var inp = document.getElementById(id);
   var box = inp ? inp.closest('.acc-field') : null;
@@ -657,18 +665,18 @@ function accValidate2(){
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) ok = accSetErr('accEmail', 'البريد مش صحيح، مثال: name@example.com') && ok; else accSetErr('accEmail','');
   if (!/^(?:\+?20|0)?1[0125]\d{8}$/.test(phone)) ok = accSetErr('accPhone', 'رقم مصري، ١١ رقم ويبدأ بـ 01') && ok; else accSetErr('accPhone','');
   if (String(pass).length < 8) ok = accSetErr('accPass', 'كلمة السر ٨ حروف على الأقل') && ok; else accSetErr('accPass','');
-  if (!ok) return;
+  if (!ok) { accFocusFirstBad(); return; }
   d.name = String(name).trim(); d.email = email; d.phone = phone; d.pass = pass;
   accGo(3);
 }
 function accValidate3(){
   var d = accDraft();
   var lic = (document.getElementById('accLic') || {}).value || '';
-  if (!lic) return accSetErr('accLic', 'تاريخ الإصدار مطلوب، والنقاط بتتحسب منه');
+  if (!lic) { accSetErr('accLic', 'تاريخ الإصدار مطلوب، والنقاط بتتحسب منه'); accFocusFirstBad(); return; }
   var dt = new Date(lic + 'T00:00:00'), now = new Date();
-  if (isNaN(dt.getTime())) return accSetErr('accLic', 'التاريخ مش مفهوم');
-  if (dt.getTime() > now.getTime()) return accSetErr('accLic', 'التاريخ في المستقبل، اكتب تاريخ الإصدار');
-  if (dt.getFullYear() < 1960) return accSetErr('accLic', 'التاريخ قديم بشكل غير منطقي');
+  if (isNaN(dt.getTime())) { accSetErr('accLic', 'التاريخ مش مفهوم'); accFocusFirstBad(); return; }
+  if (dt.getTime() > now.getTime()) { accSetErr('accLic', 'التاريخ في المستقبل، اكتب تاريخ الإصدار'); accFocusFirstBad(); return; }
+  if (dt.getFullYear() < 1960) { accSetErr('accLic', 'التاريخ قديم بشكل غير منطقي'); accFocusFirstBad(); return; }
   accSetErr('accLic', '');
   d.lic = lic;
   try{
