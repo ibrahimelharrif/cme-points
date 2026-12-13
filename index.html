@@ -820,10 +820,10 @@ function route(){
   const h = (location.hash || '#/').replace(/^#/, '');
   const root = $('#root');
   if (h === '/signup' || h === '/verify'){
-    location.replace('app.html#/signup');
+    location.replace('app.html?t=' + Date.now() + '#/signup');
     return;
   } else if (h === '/login'){
-    location.replace('app.html#/login');
+    location.replace('app.html?t=' + Date.now() + '#/login');
     return;
   } else {
     root.innerHTML = viewLanding();
