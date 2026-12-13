@@ -318,8 +318,36 @@ const state = {
 
 const spec = () => SPECIALTIES.find(s => s.key === state.spec);
 const actById = (id) => spec().activities.find(a => a.id === id);
-const DAYS_LEFT = 21;
-const CYCLE = '2022 – 2026';
+/* ---- the five-year cycle is derived from the licence issue date, never typed ---- */
+function licenceISO(){ try { return localStorage.getItem('cme.licence') || ''; } catch(e){ return ''; } }
+const LICENCE = licenceISO();
+function licDate(){
+  const p = String(LICENCE || '').split('-').map(Number);
+  if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return null;
+  return new Date(p[0], p[1] - 1, p[2]);
+}
+function cycleSpan(){
+  const d = licDate(); if (!d) return null;
+  return { start: d, end: new Date(d.getFullYear() + 5, d.getMonth(), d.getDate()) };
+}
+function cycleYears(){
+  const sp = cycleSpan(); if (!sp) return null;
+  const y0 = sp.start.getFullYear();
+  return [y0, y0 + 1, y0 + 2, y0 + 3, y0 + 4];
+}
+function cycleYearIndex(){
+  const sp = cycleSpan(); if (!sp) return 0;
+  const now = new Date();
+  if (now < sp.start) return 1;
+  const m = (now.getFullYear() - sp.start.getFullYear()) * 12 + (now.getMonth() - sp.start.getMonth());
+  return Math.min(5, Math.max(1, Math.floor(m / 12) + 1));
+}
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function fmtDate(d){ return d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+function cycleEndLabel(){ const sp = cycleSpan(); return sp ? fmtDate(sp.end) : ''; }
+function renewalLabel(){ const sp = cycleSpan(); if (!sp) return ''; return fmtDate(new Date(sp.end.getFullYear(), sp.end.getMonth() - 6, sp.end.getDate())); }
+const CYCLE = (function(){ const y = cycleYears(); return y ? (y[0] + ' – ' + y[4]) : ''; })();
+const DAYS_LEFT = (function(){ const sp = cycleSpan(); return sp ? Math.max(0, Math.ceil((sp.end - new Date()) / 86400000)) : 0; })();
 const fmt = (n) => (Math.round(n * 10) / 10).toString();
 
 /* ---------------- helpers ---------------- */
