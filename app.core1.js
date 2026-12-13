@@ -39,9 +39,10 @@ const NAV = [
   { key:'centers', label:'المنصات والمراكز المعتمدة', short:'المراكز', icon:I.doc },
   { key:'calc', label:'طريقة حساب النقاط', short:'طريقة الحساب', icon:I.target },
   { key:'certificates', label:'شهاداتي', short:'شهاداتي', icon:I.award },
+  { key:'account', label:'الحساب', short:'الحساب', icon:I.user },
   { key:'alerts', label:'التنبيهات', short:'التنبيهات', icon:I.bell }
 ];
-const TABS = ['home','activities','centers','calc','certificates'];
+const TABS = ['home','activities','centers','certificates','account'];
 const TITLES = {
   home:['أهلا ' + SESS_NAME, LICENCE ? 'نقاطك ' + CYCLE : 'تاريخ الترخيص مطلوب'],
   get homeName(){ return 'أهلا ' + displayName(); },
@@ -49,6 +50,7 @@ const TITLES = {
   centers:['المنصات والمراكز المعتمدة','منصات مذكورة في صفحات المجلس، والفئات جاهزة لسجل الجهات'],
   calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والسقف بيقصّ إمتى'],
   certificates:['شهاداتي','شهاداتك محفوظة عندك بنقاطها'],
+  account:['الحساب','تاريخ ترخيصك، ومنه بنحسب نقاطك'],
   alerts:['التنبيهات','حاجات محتاجة منك قرار قبل ' + (LICENCE ? cycleEndLabel() : 'نهاية النقاط')]
 };
 
@@ -121,7 +123,7 @@ window.addEventListener('resize', () => syncBand(), { passive:true });
 window.addEventListener('load', () => syncBand());
 
 /* ---- one hash address per tab: reload, bookmark, share, and back all work ---- */
-const ROUTE_KEYS = ['home','activities','centers','calc','certificates','alerts'];
+const ROUTE_KEYS = ['home','activities','centers','certificates','account','calc','alerts'];
 function routeFromHash(){ const h = (location.hash || '').replace(/^#\/?/, ''); return ROUTE_KEYS.indexOf(h) > -1 ? h : ''; }
 
 function setView(key, opts){
@@ -156,6 +158,7 @@ function render(){
   if (state.view === 'centers') return viewCenters();
   if (state.view === 'calc') return viewCalc();
   if (state.view === 'certificates') return viewCerts();
+  if (state.view === 'account') return viewAccount();
   return viewAlerts();
 }
 
@@ -626,6 +629,42 @@ function ruleDetail(r, t){
     '</div>';
 }
 
+function accountPhone(){ try{ var a = (typeof sessionAccount === 'function') ? sessionAccount() : null; return a && a.phone ? a.phone : ''; }catch(e){ return ''; } }
+function licencePointer(){
+  return '<section class="card calc-intro"><div class="ch"><div><b>تاريخ إصدار ترخيص المزاولة</b><span>حدده من تبويب الحساب، ونقاطك الخمس سنين بتتحسب منه.</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
+    '<button class="btn sm" data-nav="account">افتح تبويب الحساب</button></section>';
+}
+function viewAccount(){
+  const s = spec();
+  const lic = LICENCE || '';
+  const rows = [
+    ['الاسم', esc(displayName())],
+    ['التخصص', liName(s.name)],
+    ['رقم الموبايل', accountPhone() ? '<span dir="ltr">' + esc(accountPhone()) + '</span>' : '—']
+  ];
+  return '<div class="stack view-in">' + specLabel() +
+    '<section class="card">' +
+      '<div class="card-head"><h2>بياناتك</h2></div>' +
+      rows.map(r => '<div class="acc-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('') +
+      '<p class="muted tiny">التخصص بيتحدد من التسجيل، والتطبيق بيقراه كده مش بيغيره.</p>' +
+    '</section>' +
+    '<section class="card">' +
+      '<div class="card-head"><h2>تاريخ إصدار ترخيص المزاولة</h2></div>' +
+      (lic
+        ? '<p class="muted tiny">تاريخك المسجل: ' + fmtDate(licDate()) + '</p>'
+        : '<p class="muted tiny">اكتب تاريخ إصدار ترخيصك عشان نحسب منه نقاطك الخمس سنين. مفيش أرقام معروضة قبل كده.</p>') +
+      '<div class="lic-row"><input type="date" id="licIn" class="lic-in" lang="ar" value="' + lic + '"><button class="btn sm" onclick="saveLicence()">احفظ</button></div>' +
+      (lic
+        ? '<div class="acc-cycle">' +
+            '<div class="acc-row"><span>السنين</span><b>' + CYCLE + '</b></div>' +
+            '<div class="acc-row"><span>السنة الحالية</span><b>' + cycleYearIndex() + ' من 5</b></div>' +
+            '<div class="acc-row"><span>النقاط لحد</span><b>' + cycleEndLabel() + '</b></div>' +
+            '<div class="acc-row"><span>طلب التجديد قبل</span><b>' + renewalLabel() + '</b></div>' +
+          '</div>'
+        : '') +
+    '</section>' +
+  '</div>';
+}
 function licenceAsk(){
   return '<section class="card calc-intro lic-ask">' +
     '<div class="ch"><div><b>تاريخ إصدار ترخيص المزاولة</b><span>نقاطك الخمس سنين بتبدأ من تاريخ إصدار الترخيص، مش من أول يناير.</span></div><span class="s-ico">' + sic('calc', 20) + '</span></div>' +
@@ -652,7 +691,7 @@ function viewCalc(){
         '<p class="muted tiny">السنة ' + cycleYearIndex() + ' من 5 · النقاط لحد ' + cycleEndLabel() + ' · بتقدم طلب التجديد قبل ' + renewalLabel() + ' (٦ شهور قبل الانتهاء).</p>' +
         '<p class="muted tiny">لازم نشاط في 3 سنين على الأقل من الخمس. عندك نشاط في ' + yearsOn + ' سنين.</p>' +
       '</section>'
-    : licenceAsk();
+    : licencePointer();
 
   if (!t || t.unpublished || !t.groups.length){
     return '<div class="stack view-in">' + specLabel() + intro +
