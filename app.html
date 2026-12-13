@@ -378,7 +378,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .evt b{font-size:14px;font-weight:600;line-height:1.35}
 .evt-meta{font-size:11.5px;color:var(--ink-3)}
 .evt-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}
-.evt-pts{font-size:12px;color:var(--ink-2)}
+.evt-pts{font-size:12px;color:var(--ink-2);white-space:nowrap}
 .sel-gov{flex:0 0 auto;max-width:168px;font-size:12.5px;padding:8px 11px;border-radius:12px;color:var(--ink-2);background:#fff}
 .evt-kind{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(13,148,136,.09);color:var(--accent);border:1px solid rgba(13,148,136,.16);white-space:nowrap}
 @media (max-width:1023px){ .evts{grid-template-columns:minmax(0,1fr)} .toolbar .muted{display:none} }
@@ -1064,7 +1064,7 @@ function viewActivities(){
       '<div class="evt-top"><span class="evt-date">' + it.date + '</span><span class="evt-kind">' + it.kind + '</span></div>' +
       '<b>' + it.name + '</b>' +
       '<span class="evt-meta">' + it.org + ' · ' + it.place + (it.hours ? ' · ' + it.hours + ' ساعة' : '') + '</span>' +
-      '<div class="evt-foot"><span class="evt-pts">' + (c ? 'متاح · حتى ' + fmt(c.pts) + ' نقطة' : 'الجدول مش متاح') + '</span>' +
+      '<div class="evt-foot"><span class="evt-pts">' + (c ? 'حتى ' + fmt(c.pts) + ' نقطة' : 'الجدول مش متاح') + '</span>' +
       (c ? '<button class="btn sm" data-pick="' + a.id + '">احسبها</button>' : '') + '</div>' +
     '</article>';
   }).join('');
