@@ -75,14 +75,6 @@ function renderSheet(){
   const host = document.getElementById('sheetHost');
   if (!host) return;
   host.innerHTML = sheetHTML();
-  const pre = (state.sheet && state.sheet.type === 'add') ? state.sheet.preset : null;
-  if (pre){
-    const sel = document.getElementById('fType');
-    if (sel){
-      const hit = [...sel.options].find(o => o.value === pre);
-      if (hit){ sel.value = hit.value; sel.dispatchEvent(new Event('change', { bubbles:true })); }
-    }
-  }
   host.classList.toggle('on', !!state.sheet);
   document.body.classList.toggle('sheet-open', !!state.sheet);
   if (state.sheet && state.sheet.type === 'add'){
@@ -98,6 +90,14 @@ function renderSheet(){
       const pts = document.getElementById('fPts');
       if (hit && pts && !pts.value){ const n = numOf(hit[1]); if (n !== null) pts.value = String(n); }
     };
+  }
+  const pre = (state.sheet && state.sheet.type === 'add') ? state.sheet.preset : null;
+  if (pre){
+    const sel = document.getElementById('fType');
+    if (sel){
+      const hit = [...sel.options].find(o => o.value === pre);
+      if (hit){ sel.value = hit.value; if (sel.onchange) sel.onchange(); }
+    }
   }
 }
 
