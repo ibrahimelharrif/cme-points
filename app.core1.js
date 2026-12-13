@@ -698,7 +698,7 @@ function viewAccount(){
         '<div class="acc-specs">' + SPECIALTIES.map(function(sp){
           return '<button type="button" class="acc-spec" onclick="accPickSpec(\'' + sp.key + '\')" aria-pressed="' + (d.spec === sp.key ? 'true' : 'false') + '">' + sp.name + '</button>';
         }).join('') + '</div>' +
-        '<button class="btn" onclick="if(!accDraft().spec){toast(\'اختار تخصصك الأول\');}else{accGo(2);}">التالي</button>', 1);
+        '<div class="acc-actions"><button class="btn" onclick="if(!accDraft().spec){toast(\'اختار تخصصك الأول\');}else{accGo(2);}">التالي</button></div>', 1);
     }
     if (step === 2){
       return '<div class="stack view-in">' + specLabel() + accCard(
@@ -1092,4 +1092,4 @@ function viewCerts(){
     '</section>' +
     tiles +
   '</div>';
-    }
+}
