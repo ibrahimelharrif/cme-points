@@ -1250,5 +1250,12 @@ window.addEventListener('hashchange', route);
 try{route();}catch(e){console.error('boot',e);}
 applyLang();
 </script>
+<script>
+/* cache-bust the auth page: a stale copy skipped the first step */
+(function(){ try{ [].forEach.call(document.querySelectorAll('a[href^="auth.html"]'), function(a){
+  var h = a.getAttribute('href'); if (h.indexOf('t=') > -1) return;
+  a.setAttribute('href', h + (h.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now());
+}); }catch(e){} })();
+</script>
 </body>
-          </html>
+    </html>
