@@ -13,7 +13,7 @@ function evtSheetHTML(){
       '<div class="evt-facts">' +
         fact('المكان', (it.gov && it.gov !== it.place) ? it.place + ' · ' + it.gov : it.place) +
         fact('التاريخ', it.date) +
-        fact('المدة', it.hours ? it.hours + ' ساعة' : 'مش مرتبط بساعات') +
+        fact('المدة', it.hours ? it.hours + ' ساعة' : 'مش محددة في النموذج') +
         fact('النقاط', one ? (one[1] + (one[2] ? ' · ' + one[2] : '')) : rateSummary(rows)) +
         fact('التسجيل', 'من الجهة اللي بتنظّم النشاط') +
       '</div>' +
