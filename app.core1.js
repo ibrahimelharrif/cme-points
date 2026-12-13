@@ -592,6 +592,26 @@ function ehcRowFor(key, it){
   return rows.find(r => want.test(r[0])) || null;
 }
 
+
+/* expanded detail for one council row: the exact wording, how the cap applies, the source page */
+function ruleDetail(r, t){
+  const rate = String(r[1] || ''), cap = String(r[2] || '');
+  const lines = [];
+  if (/ضعف/.test(rate)) lines.push('النقاط بتتضاعف: الحد الأدنى ليك إنك تكون المتحدث أو المدرب، والضعف بيتطبق على نقاط النشاط نفسه.');
+  else if (/لكل/.test(rate)) lines.push('الحساب لكل نشاط مش لكل ساعة: ' + rate + '.');
+  else if (/ساعة/.test(rate)) lines.push('الحساب بالساعة: ' + rate + '، والمدة بتتحسب من الشهادة.');
+  else if (rate) lines.push('القيمة في الجدول: ' + rate + '.');
+  if (/أقصى/.test(cap)) lines.push('السقف بيلغي الزيادة: ' + cap + '، وأي حاجة فوقه مش بتتحسب.');
+  else if (cap) lines.push('الشرط المرتبط بالبند: ' + cap + '.');
+  return '<div class="rule-detail">' +
+      '<div class="rd-line"><span>نص المجلس</span><b>' + r[0] + '</b></div>' +
+      '<div class="rd-line"><span>النقاط</span><b>' + rate + '</b></div>' +
+      (cap ? '<div class="rd-line"><span>السقف / الشرط</span><b>' + cap + '</b></div>' : '') +
+      lines.map(x => '<p class="rd-note">' + x + '</p>').join('') +
+      '<p class="rd-src">المصدر: <span dir="ltr">' + t.url + '</span></p>' +
+    '</div>';
+}
+
 function viewCalc(){
   const key = state.spec;
   const s = spec();
@@ -614,8 +634,15 @@ function viewCalc(){
   const groups = t.groups.map(g =>
     '<section class="card">' +
       '<div class="card-head"><h2>' + g.label + '</h2><span class="muted" style="font-size:11.5px">' + g.rows.length + ' بند</span></div>' +
-      '<div class="rows">' + g.rows.map(r =>
-        '<div class="row"><span class="r-main"><span class="r-line"><b>' + r[0] + '</b></span><span>' + r[1] + ' · ' + r[2] + '</span></span></div>').join('') +
+      '<div class="rows">' + g.rows.map((r, i) => {
+        const id = g.key + ':' + i;
+        const open = state.openRule === id;
+        return '<button class="rule" data-rule="' + id + '" aria-expanded="' + open + '">' +
+            '<span class="r-main"><span class="r-line"><b>' + r[0] + '</b></span><span>' + r[1] + (r[2] ? ' · ' + r[2] : '') + '</span></span>' +
+            '<span class="r-chev">' + svg(I.chev, 14) + '</span>' +
+          '</button>' +
+          (open ? ruleDetail(r, t) : '');
+      }).join('') +
       '</div>' +
     '</section>').join('');
 
