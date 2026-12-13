@@ -681,8 +681,10 @@ function todayLong(){
   const d = new Date();
   return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear();
 }
+function certSpec(c){ return (c && c.spec) || state.spec; }
+function certSpecName(c){ const k = certSpec(c); const t = ehcOf(k); return (t && t.name) || (SPECIALTIES.find(x => x.key === k) || {}).name || ''; }
 function certRow(c){
-  const t = ehcOf(state.spec);
+  const t = ehcOf(certSpec(c));
   if (!t || !t.groups) return null;
   for (const g of t.groups) for (const r of g.rows) if (r[0] === c.type) return r;
   return null;
@@ -699,7 +701,7 @@ function certRecordHTML(c, inline){
         '<dt>النقاط</dt><dd>' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</dd>' +
         '<dt>نوع النشاط</dt><dd>' + esc(c.type || '—') + '</dd>' +
         (rate ? '<dt>قاعدة المجلس</dt><dd>' + esc(rate) + '</dd>' : '') +
-        '<dt>التخصص</dt><dd>' + esc(spec().name) + '</dd>' +
+        '<dt>التخصص</dt><dd>' + esc(certSpecName(c)) + '</dd>' +
       '</dl>' +
       (c.desc ? '<p class="rec-desc">' + esc(c.desc) + '</p>' : '') +
       (c.img ? '<img class="rec-img" src="' + c.img + '" alt="صورة الشهادة المرفوعة">' : '') +
@@ -811,7 +813,7 @@ async function pdfPage(c, opts){
   row('النقاط', c.points ? c.points + ' نقطة' : 'صفر نقطة');
   row('نوع النشاط', c.type || '—');
   if (rt) row('قاعدة المجلس', rt[1] + (rt[2] ? ' · ' + rt[2] : ''));
-  row('التخصص', spec().name);
+  row('التخصص', certSpecName(c));
   y += 10;
 
   /* description */
