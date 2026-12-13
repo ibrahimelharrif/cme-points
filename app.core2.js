@@ -686,26 +686,6 @@ document.addEventListener('change', function(e){
   else if (t.id === 'cgov'){ state.centerGov = t.value; setView('centers', { animate:false }); }
 });
 var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click', toggleLang);
-var _mascot=document.querySelector('.top-brand');
-if(_mascot){
-  _mascot.setAttribute('role','button'); _mascot.setAttribute('tabindex','0'); _mascot.setAttribute('aria-label','الثيم');
-  var _lastTap=0;
-  var _mascotTap=function(e){
-    if(e && e.target && e.target.closest && e.target.closest('.sw-pop')) return;
-    if(e){ if(e.cancelable) e.preventDefault(); if(e.stopPropagation) e.stopPropagation(); }
-    var now=Date.now(); if(now-_lastTap<450) return; _lastTap=now; togglePalette();
-  };
-  _mascot.addEventListener('click', _mascotTap);
-  _mascot.addEventListener('touchend', _mascotTap, {passive:false});
-  _mascot.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ _mascotTap(e); } });
-}
-document.addEventListener('click', function(e){
-  var pop = document.getElementById('swPop');
-  if (!pop || !pop.classList.contains('on')) return;
-  if (pop.contains(e.target)) return;
-  if (e.target.closest && e.target.closest('.top-brand')) return;
-  pop.classList.remove('on');
-});
 ['logoutBtn','logoutBtn2'].forEach(function(id){
   var b = document.getElementById(id);
   if (b) b.addEventListener('click', function(){
