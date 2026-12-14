@@ -667,6 +667,71 @@ function settingsCard(){
       '<button class="set-btn" type="button" onclick="toggleDark()" aria-pressed="' + (isDark() ? 'true' : 'false') + '">' + (isDark() ? 'مفتوح' : 'مقفول') + '</button></div>' +
   '</section>';
 }
+/* ---------- email notifications (settings) ---------- */
+/* stored locally only: nothing leaves the browser until a sending service exists */
+function notifyCfg(){
+  var d = { email:'', activity:1, digest:0 };
+  try{
+    var raw = JSON.parse(localStorage.getItem('cme.notify') || 'null');
+    if (raw && typeof raw === 'object'){
+      if (typeof raw.email === 'string') d.email = raw.email;
+      d.activity = raw.activity ? 1 : 0;
+      d.digest = raw.digest ? 1 : 0;
+    }
+  }catch(e){}
+  if (!d.email){ var a = (typeof sessionAccount === 'function') ? sessionAccount() : null; if (a && a.email) d.email = a.email; }
+  return d;
+}
+function saveNotify(patch){
+  var d = notifyCfg(), k;
+  for (k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) d[k] = patch[k];
+  try{ localStorage.setItem('cme.notify', JSON.stringify(d)); }catch(e){}
+  return d;
+}
+function notifyEmailSave(){
+  var el = document.getElementById('notifyMail');
+  var err = document.getElementById('notifyErr');
+  var v = (el && el.value ? el.value : '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){
+    if (err) err.textContent = 'اكتب إيميل صحيح، زي name@example.com.';
+    if (el) el.focus();
+    return;
+  }
+  saveNotify({ email:v });
+  if (el) el.value = v;
+  if (err) err.textContent = '';
+  toast('اتحفظ: ' + v);
+}
+function toggleNotify(k){
+  var d = notifyCfg();
+  var patch = {};
+  patch[k] = d[k] ? 0 : 1;
+  saveNotify(patch);
+  setView(state.view || 'account', { animate:false, keepScroll:true });
+  toast(patch[k] ? 'التنبيه مفتوح' : 'التنبيه مقفول');
+}
+function notifyRow(key, title, hint){
+  var on = notifyCfg()[key];
+  return '<div class="set-row"><div class="set-l"><b>' + title + '</b><span>' + hint + '</span></div>' +
+    '<button class="set-btn" type="button" onclick="toggleNotify(\'' + key + '\')" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? 'مفتوح' : 'مقفول') + '</button></div>';
+}
+function notifyCard(){
+  var n = notifyCfg();
+  return '<section class="card acc-card set-card notify-card">' +
+    '<div class="card-head"><h2>تنبيهات الإيميل</h2></div>' +
+    '<div class="set-row col">' +
+      '<div class="set-l"><b>الإيميل اللي توصلك عليه</b><span>للتنبيهات بس، ومش بيتبعت لحد تاني.</span></div>' +
+      '<div class="notify-mail">' +
+        '<input class="input" id="notifyMail" type="email" dir="ltr" inputmode="email" autocomplete="email" placeholder="you@example.com" value="' + esc(n.email || '') + '" aria-label="إيميل التنبيهات">' +
+        '<button class="set-btn" type="button" onclick="notifyEmailSave()">احفظ</button>' +
+      '</div>' +
+      '<p class="err" id="notifyErr"></p>' +
+    '</div>' +
+    notifyRow('activity', 'نشاط جديد في تخصصك', 'أول ما ينضاف نشاط جديد في تخصصك') +
+    notifyRow('digest', 'ملخص أسبوعي', 'إيميل واحد بالأسبوع بدل كل تنبيه لوحده') +
+    '<p class="muted tiny notify-note">الإرسال لسه مش متوصل. أول ما خدمة الإرسال تتوصل، التنبيهات هتطلع على العنوان اللي فوق، ومش قبل كده.</p>' +
+  '</section>';
+}
 function viewAccount(){
   const lic = LICENCE || '';
   const s = spec();
@@ -689,7 +754,7 @@ function viewAccount(){
         '<div class="acc-row"><span>طلب التجديد قبل</span><b>' + renewalLabel() + '</b></div>' +
       '</div>' : '') +
     '</section>';
-  return '<div class="stack view-in">' + settingsCard() + specLabel() + licCard +
+  return '<div class="stack view-in">' + settingsCard() + notifyCard() + specLabel() + licCard +
     '<section class="card acc-card">' +
       '<div class="card-head"><h2>بياناتك</h2></div>' +
       rows.map(function(r){ return '<div class="acc-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('') +
