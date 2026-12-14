@@ -470,6 +470,14 @@ var EN = {
 "الويبنار مبيزيدش عن 50% من ساعاتك":"Webinars count for no more than 50% of your hours",
 "ده شرط المجلس في الطب البشري، والتطبيق بيحسبه معاك أول بأول.":"That is the board rule for Medicine, and the app keeps a running count.",
 "نشاط جديد في تخصصك":"New activity in your specialty",
+"تنبيهات الإيميل":"Email notifications","الإيميل اللي توصلك عليه":"Email to notify",
+"للتنبيهات بس، ومش بيتبعت لحد تاني.":"Used for these alerts only, never shared.",
+"أول ما ينضاف نشاط جديد في تخصصك":"As soon as a new activity appears in your specialty",
+"ملخص أسبوعي":"Weekly digest","إيميل واحد بالأسبوع بدل كل تنبيه لوحده":"One email a week instead of each alert",
+"الإرسال لسه مش متوصل. أول ما خدمة الإرسال تتوصل، التنبيهات هتطلع على العنوان اللي فوق، ومش قبل كده.":"Sending is not connected yet. Once the sending service is connected, alerts go to the address above, and not before.",
+"احفظ":"Save","إيميل التنبيهات":"Notification email",
+"اكتب إيميل صحيح، زي name@example.com.":"Enter a valid email, like name@example.com.",
+"اتحفظ: ":"Saved: ","التنبيه مفتوح":"Alert on","التنبيه مقفول":"Alert off",
 "مؤتمر القاهرة الدولي للباطنة، 18 ساعة معتمدة، والتسجيل بيقفل 30 ديسمبر.":"Cairo internal medicine conference, 18 accredited hours, registration closes 30 December.",
 
 
