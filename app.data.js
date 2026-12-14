@@ -51,6 +51,7 @@ const govOptions = (sel, list) => {
 const EHC = {
   medicine: {
     name:'الطب البشري', url:'https://www.ehc.gov.eg/ar/rules-professional-development-activities?spec=1',
+    read:'13 ديسمبر 2026',
     total:250, cycle:'5 سنين، ونشاط في 3 سنين على الأقل', unit:'points',
     groups:[
       { key:'group', label:'تعليم جماعي', rows:[
@@ -83,6 +84,7 @@ const EHC = {
   },
   dentistry: {
     name:'طب الأسنان', url:'https://www.ehc.gov.eg/ar/rules-and-standards-for-continuing-professional-development-activities-for-dental?spec=2',
+    read:'13 ديسمبر 2026',
     total:250, cycle:'5 سنين، ونشاط في 3 سنين على الأقل', unit:'points',
     groups:[
       { key:'group', label:'تعليم جماعي', rows:[
@@ -113,6 +115,7 @@ const EHC = {
   },
   pharmacy: {
     name:'الصيدلة', url:'https://www.ehc.gov.eg/ar/rules-and-standards-for-continuing-professional-development-activities-of-pharmacy?spec=3',
+    read:'13 ديسمبر 2026',
     total:200, cycle:'5 سنين، ونشاط في 3 سنين على الأقل', unit:'points',
     groups:[
       { key:'group', label:'تعليم جماعي', rows:[
@@ -139,6 +142,7 @@ const EHC = {
   },
   veterinary: {
     name:'الطب البيطري', url:'https://www.ehc.gov.eg/ar/rules-and-standards-for-continuing-professional-development-activities-of-veterinary?spec=4',
+    read:'13 ديسمبر 2026',
     total:250, cycle:'5 سنين، ونشاط في 3 سنين على الأقل', unit:'points',
     groups:[
       { key:'group', label:'تعليم جماعي', rows:[
@@ -170,6 +174,7 @@ const EHC = {
   },
   nursing: {
     name:'التمريض', url:'https://www.ehc.gov.eg/ar/rules-and-standards-for-continuing-professional-development-activities-of-nursing?spec=5',
+    read:'13 ديسمبر 2026',
     total:200, cycle:'5 سنين، ونشاط في 3 سنين على الأقل', unit:'perActivity',
     groups:[
       { key:'all', label:'النشاطات ونقاطها', rows:[
@@ -205,6 +210,7 @@ const EHC = {
   },
   physiotherapy: {
     name:'العلاج الطبيعي', url:'https://www.ehc.gov.eg/ar/rules-and-standards-for-continuing-professional-development-activities-of-physiotherapy?spec=6',
+    read:'13 ديسمبر 2026',
     total:0, cycle:'', unit:'points', groups:[], notes:[],
     unpublished:true,
     state:'القواعد لسه مش منشورة — الصفحة موجودة على موقع المجلس بس من غير نص ولا جداول.'
