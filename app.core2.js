@@ -478,6 +478,7 @@ var EN = {
 "احفظ":"Save","إيميل التنبيهات":"Notification email",
 "اكتب إيميل صحيح، زي name@example.com.":"Enter a valid email, like name@example.com.",
 "اتحفظ: ":"Saved: ","التنبيه مفتوح":"Alert on","التنبيه مقفول":"Alert off",
+"مفتوح":"On","مقفول":"Off",
 "مؤتمر القاهرة الدولي للباطنة، 18 ساعة معتمدة، والتسجيل بيقفل 30 ديسمبر.":"Cairo internal medicine conference, 18 accredited hours, registration closes 30 December.",
 
 
