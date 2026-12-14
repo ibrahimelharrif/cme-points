@@ -713,7 +713,8 @@ function saveLicence(){
 /* the rule's own page and when it was read, plus the estimate caveat: sits
    with the figure itself so no number here reads as an official verdict */
 function calcSourceLine(t){
-  if (!t) return '';
+  /* physiotherapy stays exactly as it was: no published table, so no date or caveat to attach */
+  if (!t || t.unpublished || !t.groups || !t.groups.length) return '';
   return '<p class="calc-src">المصدر: صفحة المجلس لـ«' + t.name + '» — ' +
       '<a href="' + t.url + '" target="_blank" rel="noopener">الصفحة الرسمية</a>' +
       (t.read ? ' · اتقريت ' + t.read : '') + '.</p>' +
