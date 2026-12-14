@@ -241,7 +241,7 @@ function nextCard(){
     '<div class="next" data-evt="' + next.id + '" role="button" tabindex="0">' +
       '<span class="n-tag">' + next.date + ' · ' + next.place + '</span>' +
       '<b>' + next.name + '</b>' +
-      '<span class="n-sub">' + kindLabel(next.kind) + ' · ' + next.hours + ' ساعة · ' + rateSummary(rows) + '</span>' +
+      '<span class="n-sub">' + kindLabel(next.kind) + (next.hours ? ' · ' + next.hours + ' ساعة' : '') + ' · ' + rateSummary(rows) + '</span>' +
       '<div class="n-side"><span class="n-pts">' + rows.length + ' بند في جدول تخصصك</span><span class="n-go">' + svg(I.chev, 15) + '</span></div>' +
     '</div>' +
   '</section>';
