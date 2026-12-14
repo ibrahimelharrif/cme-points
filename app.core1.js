@@ -710,6 +710,15 @@ function saveLicence(){
   try { localStorage.setItem('cme.licence', v); } catch(e){}
   location.reload();
 }
+/* the rule's own page and when it was read, plus the estimate caveat: sits
+   with the figure itself so no number here reads as an official verdict */
+function calcSourceLine(t){
+  if (!t) return '';
+  return '<p class="calc-src">المصدر: صفحة المجلس لـ«' + t.name + '» — ' +
+      '<a href="' + t.url + '" target="_blank" rel="noopener">الصفحة الرسمية</a>' +
+      (t.read ? ' · اتقريت ' + t.read : '') + '.</p>' +
+    '<p class="calc-src">الأرقام دي تقدير على معدلات المجلس المنشورة، ومش إقرار إن الوزارة أو منصتها هتقبل الشهادة.</p>';
+}
 function viewCalc(){
   const key = state.spec;
   const s = spec();
@@ -721,6 +730,7 @@ function viewCalc(){
         '<div class="yr">' + certYears().map(y => '<i class="' + (y.p > 0 ? 'on' : '') + '">' + y.y + '</i>').join('') + '</div>' +
         '<p class="muted tiny">السنة ' + cycleYearIndex() + ' من 5 · النقاط لحد ' + cycleEndLabel() + ' · بتقدم طلب التجديد قبل ' + renewalLabel() + ' (٦ شهور قبل الانتهاء).</p>' +
         '<p class="muted tiny">لازم نشاط في 3 سنين على الأقل من الخمس. عندك نشاط في ' + yearsOn + ' سنين.</p>' +
+        calcSourceLine(t) +
       '</section>'
     : licencePointer();
 
