@@ -210,7 +210,7 @@ function bind(){
     const chip = e.target.closest('[data-chip]');
     if (chip){
       state.filter = chip.dataset.chip;
-      setView('activities', { animate:false });
+      setView('activities', { animate:false, keepScroll:true });
       const row = document.querySelector('.chips');
       const on = row && row.querySelector('.chip[aria-pressed="true"]');
       if (row && on){
@@ -228,7 +228,7 @@ function bind(){
   if (q){
     q.oninput = () => {
       state.search = q.value;
-      setView('activities', { animate:false });
+      setView('activities', { animate:false, keepScroll:true });
       const i = $('#q');
       if (i){ i.focus(); const n = i.value.length; try { i.setSelectionRange(n, n); } catch(err){} }
     };
@@ -351,7 +351,7 @@ document.addEventListener('click', (e) => {
   const cert = e.target.closest('[data-cert]');
   if (cert){ state.sheet = { type:'cert', id:cert.dataset.cert }; renderSheet(); return; }
   const cc = e.target.closest('[data-ccat]');
-  if (cc){ state.centerCat = cc.dataset.ccat; setView('centers'); return; }
+  if (cc){ state.centerCat = cc.dataset.ccat; setView('centers', { animate:false, keepScroll:true }); return; }
   const inSheet = e.target.closest('#sheetHost');
   if (inSheet){
     const cl = e.target.closest('[data-sheetclose]');
@@ -691,8 +691,8 @@ function toggleLang(){
 document.addEventListener('change', function(e){
   var t = e.target;
   if (!t || !t.id) return;
-  if (t.id === 'gov'){ state.gov = t.value; setView('activities', { animate:false }); }
-  else if (t.id === 'cgov'){ state.centerGov = t.value; setView('centers', { animate:false }); }
+  if (t.id === 'gov'){ state.gov = t.value; setView('activities', { animate:false, keepScroll:true }); }
+  else if (t.id === 'cgov'){ state.centerGov = t.value; setView('centers', { animate:false, keepScroll:true }); }
 });
 var _lb=document.getElementById('langBtn'); if(_lb) _lb.addEventListener('click', toggleLang);
 ['logoutBtn','logoutBtn2'].forEach(function(id){
