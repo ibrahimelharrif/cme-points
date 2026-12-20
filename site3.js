@@ -7,7 +7,7 @@ function viewSignup(){
   const dots = '<div class="steps-dots"><i class="'+(step>=1?'on':'')+'"></i><i class="'+(step>=2?'on':'')+'"></i><i class="'+(step>=3?'on':'')+'"></i></div>';
   if (step === 1){
     return authShell(
-      '<h1>إنشاء حساب</h1><p class="lead">اختار كليتك — كل كلية ليها جدول نقاط وسقوف مختلفة.</p>' + dots +
+      '<h1>إنشاء حساب</h1><p class="lead">اختار كليتك — كل كلية ليها جدول نقاط وحدود قصوى مختلفة.</p>' + dots +
       '<div class="roles six">' +
         SPECIALTY_CHOICES.map(sp => '<button class="role" type="button" data-spec="'+sp.key+'" aria-pressed="false">' +
           '<span class="r-ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#'+sp.ico+'"/></svg></span>' +
@@ -414,27 +414,27 @@ var EN = {
 "تسجيل الدخول":"Log in","إنشاء حساب":"Sign up","دخول":"Log in","خروج":"Log out",
 "متابعة نقاط التعليم الطبي المستمر":"Track your CME points",
 "نقاطك كلها في مكان واحد":"All your points in one place",
-"منصة بتجمع نشاطات التطوير المهني المستمر، ويحسب نقاطك على قواعد المجلس الصحي":"A platform that gathers your continuing professional development activities and scores them against the health board rules.",
+"منصة بتجمع نشاطات التطوير المهني المستمر لكل الكليات الطبيه ، وبتحسب نقاطك بناءً على قواعد المجلس الصحي المصري.":"A platform that gathers continuing professional development activities across all medical colleges and scores your points against the Egyptian health board rules.",
 "من غير ورق ولا حسابات":"No paperwork, no guesswork",
 "تطبيق بيجمع شهاداتك، ويحسب نقاطك على قواعد المجلس، ويقولك ناقصك كام قبل ما الدورة تخلص — قبل ما تتقفل في مشكلة تجديد.":"It gathers your certificates, scores them against the board's rules, and tells you exactly what is missing before the cycle ends.",
 "نسخة تجريبية كاملة على المتصفح — من غير بيانات حقيقية.":"A full demo in your browser, no real data.",
 "دورة 2022 – 2026":"Cycle 2022 – 2026","باقي 21 يوم":"21 days left","من 250 نقطة":"of 250 points","4 من 5":"4 of 5",
 "بعتناه على الإيميل اللي كتبته. النسخة التجريبية مالهاش سيرفر إيميل، فالكود ظاهر تحت.":"We sent it to the email you entered. This demo has no mail server, so the code is shown below.",
 "153 نقطة باقية":"153 points left","مؤكدة":"confirmed","قيد المراجعة":"under review","سنين فيها نشاط":"years with activity",
-"الأرقام اللي بتفرق":"The numbers that matter","قواعد الدورة":"Cycle rules","على مين؟":"in short",
-"الدورة خمس سنين، والحساب مش مجموع بسيط: كل نشاط ليه معامل وسقف، ولازم نشاط في 3 سنين على الأقل.":"A cycle runs five years. Each activity has a rate and a cap, and you need activity in at least 3 of the 5.",
+"الأرقام اللي بتفرق":"The numbers that matter","ازاي تحسب":"How to work out ","نقاطك ؟":"your points ?",
+"الدورة خمس سنين، والحساب مش مجموع بسيط: كل نشاط ليه معامل وحد أقصى، ولازم نشاط في 3 سنين على الأقل.":"A cycle runs five years. Each activity has a rate and a cap, and you need activity in at least 3 of the 5.",
 "الحد الأدنى":"Minimum","نقطة":"points","نقاط":"points","سنين":"years",
 "لكل دورة خمس سنين":"per five-year cycle",
 "الحد الأدنى لتجديد الترخيص في الطب البشري، موزّع على فئات النشاط.":"The minimum to renew a licence in human medicine, spread across activity categories.",
 "شرط إضافي":"Extra condition","فيها نشاط فعلي":"with real activity",
 "مش كفاية تجمع النقاط في سنة واحدة؛ لازم نشاط في 3 سنين من أصل 5.":"Collecting everything in one year is not enough; activity must span 3 of the 5 years.",
-"السقوف":"Caps","أقصى للنشاط الواحد":"maximum per activity",
-"المؤتمر الدولي بيسقّف عند 30 نقطة، والتعلم الذاتي ليه سقف سنوي منفصل.":"An international conference caps at 30 points, and self-learning has its own yearly cap.",
+"الحد الأقصى":"Caps","أقصى للنشاط الواحد":"maximum per activity",
+"المؤتمر الدولي بيوصل للحد الأقصى عند 30 نقطة، والتعلم الذاتي ليه حد أقصى سنوي منفصل.":"An international conference caps at 30 points, and self-learning has its own yearly cap.",
 "شهادات":"certificates","تجديد":"renewal","توزيع":"breakdown",
 "مش مجرد عدّاد":"Not just a counter","بيحسب صح":"it does the maths right",
 "النقطة اللي بتتحسب غلط بتكلّفك دورة كاملة. التطبيق بيطبّق القاعدة قبل ما يضيف الرقم.":"A point counted wrong costs you a whole cycle. The rule is applied before the number is added.",
-"حساب بالسقوف":"Capped scoring",
-"كل نشاط ليه معامل وسقف. لو النشاط تعدّى السقف، بيظهرلك الجزء المرفوض بدل ما الرقم يطلع ناقص من غير سبب.":"Every activity has a rate and a cap. If it goes over the cap, you see the rejected part instead of a number that quietly comes out short.",
+"حساب بالحد الأقصى":"Capped scoring",
+"كل نشاط ليه معامل وحد أقصى. لو النشاط تعدّى الحد الأقصى، بيظهرلك الجزء المرفوض بدل ما الرقم يطلع ناقص من غير سبب.":"Every activity has a rate and a cap. If it goes over the cap, you see the rejected part instead of a number that quietly comes out short.",
 "توزيع على الفئات":"Category breakdown",
 "تعليم جماعي، تعلّم ذاتي، تقويم — وتشوف نسبة كل فئة من إجمالي الدورة في نظرة واحدة.":"Group learning, self learning, assessment, each as a share of the whole cycle at a glance.",
 "تنبيه قبل الآخر":"A warning before the end",
@@ -447,11 +447,11 @@ var EN = {
 "رصيدك، توزيعه على الفئات، والسنين اللي فيها نشاط — وكل ده قبل ما الدورة تخلص.":"Your balance, its split by category, and the years with activity, all before the cycle ends.",
 "تخصصات":"Specialties","مدعومة":"supported","الطب البشري":"Human medicine","طب الأسنان":"Dentistry",
 "الصيدلة":"Pharmacy","العلاج الطبيعي":"Physiotherapy","التمريض":"Nursing",
-"ابدأ بدورتك الحالية":"Start your current cycle","وشوف ناقصك كام":"and see what is missing",
+"ابدأ بنقاطك الحالية":"Start with your current points","وشوف ناقصك كام نقطة":"and see how many points you still need",
 "حساب تجريبي في دقيقة: اختار طبيب أو صيدلي، إيميل وباسورد، وكود تحقق بيظهرلك على الشاشة.":"A demo account in a minute: pick doctor or pharmacist, email and password, and a code shown on screen.",
 "عندي حساب":"I have an account","الرئيسية":"Home","الداشبورد":"Dashboard","الأنشطة":"Activities","شهاداتي":"Certificates","التنبيهات":"Alerts",
 "نسخة تجريبية للعرض. الحساب والكود بيتموا على المتصفح بس (مفيش سيرفر ولا إيميل حقيقي)، والأرقام قواعد استرشادية — راجع دايماً قواعد المجلس الأعلى للتخصصات الطبية قبل تجديد الترخيص.":"Demo only. Accounts and the code live in the browser (no server, no real email), and the figures are indicative. Always check the board's own rules before renewing a licence.",
-"اختار صفتك الأول — النقاط والسقوف بتختلف بين طبيب وصيدلي.":"Pick your role first. Points and caps differ between a doctor and a pharmacist.",
+"اختار صفتك الأول — النقاط والحدود القصوى بتختلف بين طبيب وصيدلي.":"Pick your role first. Points and caps differ between a doctor and a pharmacist.",
 "طبيب":"Doctor","بشري أو أسنان":"Medicine or dentistry","صيدلي":"Pharmacist","صيدلة إكلينيكية أو عامة":"Clinical or general pharmacy",
 "التالي":"Continue","عندك حساب؟":"Already have an account?","بياناتك":"Your details",
 "الإيميل والباسورد للدخول بعد كده.":"Your email and password for signing in later.",
