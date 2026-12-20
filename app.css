@@ -603,6 +603,7 @@ textarea.input{resize:vertical;min-height:64px}
   .tab:hover{background:rgba(15, 23, 42,.07)}
 }
 .rv{opacity:0;transform:translateY(20px)}
+#view.no-rv-anim .rv{transition:none!important;opacity:1;transform:none}
 .rv.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.band-track{animation:none}}
 
