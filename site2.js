@@ -4,7 +4,7 @@ function viewLanding(){
     '<div class="hero-copy">' +
     '<span class="badge">متابعة نقاط التعليم الطبي المستمر</span>' +
     '<h1>نقاطك كلها في مكان واحد</h1>' +
-    '<p>منصة بتجمع نشاطات التطوير المهني المستمر لكل الكليات الطبيه ، وبتحسب نقاطك بناءً على قواعد المجلس الصحي المصري.</p>' +
+    '<p>منصة بتجمع نشاطات التطوير المهني المستمر لكل الكليات الطبيه، وبتحسب نقاطك بناءً على قواعد المجلس الصحي المصري.</p>' +
     '<div class="hero-cta">' +
       '<a class="btn btn-ghost" href="#/signup">إنشاء حساب</a>' +
       '<a class="btn btn-solid" href="#/login">تسجيل الدخول</a>' +
@@ -43,7 +43,7 @@ function viewLanding(){
 
   '<section class="section" id="numbers"><div class="wrap">' +
     '<div class="eyebrow"><span class="pill-label">الأرقام اللي بتفرق</span></div>' +
-    '<h2 class="sec">ازاي تحسب <em>نقاطك ؟</em></h2>' +
+    '<h2 class="sec">ازاي تحسب <em>نقاطك؟</em></h2>' +
     '<p class="sec-sub">الدورة خمس سنين، والحساب مش مجموع بسيط: كل نشاط ليه معامل وحد أقصى، ولازم نشاط في 3 سنين على الأقل.</p>' +
     '<div class="stats">' +
       '<article class="stat"><div class="stat-top"><span class="stat-tag">الحد الأدنى</span><span class="stat-idx">01</span></div><b>250 <small>نقطة</small></b><h3>لكل دورة خمس سنين</h3><p>الحد الأدنى لتجديد الترخيص في الطب البشري، موزّع على فئات النشاط.</p></article>' +
