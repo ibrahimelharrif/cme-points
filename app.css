@@ -874,3 +874,5 @@ html[data-theme="dark"] .tile .t-ico,
 html[data-theme="dark"] .c-ico,
 html[data-theme="dark"] .f-ico,
 html[data-theme="dark"] .spec-label .sl-ico{color:#5EEAD4}
+html[data-theme="dark"] .tile.lav b,html[data-theme="dark"] .tile.lav .t-ico,
+html[data-theme="dark"] .tile.sky b,html[data-theme="dark"] .tile.sky .t-ico{color:#5EEAD4}
