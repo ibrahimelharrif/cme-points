@@ -228,7 +228,7 @@ svg{display:block}
 .chip .c{font-style:normal;font-size:11px;font-weight:600;opacity:.5;margin-inline-start:6px}
 .next .n-tag{display:inline-flex;align-items:center;gap:6px}
 .next .n-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.next .n-tag{font-size:11px;font-weight:600;color:var(--accent)}
+.next .n-tag{font-size:11px;font-weight:600;color:var(--deep-b)}
 .next b{font-size:18px;font-weight:600;line-height:1.2}
 .next .n-sub{font-size:12.5px;color:var(--ink-2)}
 .next .n-side{grid-row:1 / span 3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
@@ -236,7 +236,7 @@ svg{display:block}
 
 /* ---------- activities ---------- */
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:relative;z-index:2}
-.feed-count{font-size:12px;font-weight:500;color:rgba(255,255,255,.94);margin:6px 2px 10px;padding:0 4px;letter-spacing:.1px}
+.feed-count{font-size:12px;font-weight:500;color:var(--ink-3);margin:6px 2px 10px;padding:0 4px;letter-spacing:.1px}
 .search{
   display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
   border-radius:var(--r-ctl);padding:9px 12px;flex:1 1 240px;min-width:180px;color:var(--ink-3)
@@ -685,8 +685,8 @@ html[dir="rtl"] body{line-height:1.75}
 .sub-norate{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink-2);background:var(--lav);border-radius:16px;padding:12px 14px}
 
 .src-line{text-align:center;padding:2px 6px 6px;letter-spacing:0}
-.muted.tiny.src-line{color:rgba(255,255,255,.88)}
-.muted.tiny.src-line a{color:rgba(255,255,255,.94)}
+.muted.tiny.src-line{color:var(--ink-3)}
+.muted.tiny.src-line a{color:var(--ink-3)}
 .src-line a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .plat-sub.is-asked{background:transparent;border-color:var(--line);color:var(--ink-2);display:inline-flex;align-items:center;gap:5px}
 .tag.smp{background:var(--lav);color:var(--lav-ink);border:1px solid rgba(11,95,88,.18)}
@@ -854,3 +854,23 @@ html[data-theme="dark"] .cat-delivery{background:rgba(153,246,228,.07);border-co
 .notify-mail .input{flex:1;min-width:0;min-height:40px;padding:0 12px;font-size:13px}
 .set-card .notify-note{padding:12px 0 2px;color:var(--ink-3)}
 .set-row.col .err{padding:0}
+
+/* dark theme: --deep-b is a surface colour, too dark to read as text on the dark card.
+   every element that paints text (or a small icon) with it gets the light teal instead. */
+html[data-theme="dark"] .tile,
+html[data-theme="dark"] .hero-num,
+html[data-theme="dark"] .hero-split b,
+html[data-theme="dark"] .donut-mid b,
+html[data-theme="dark"] .row .r-pts,
+html[data-theme="dark"] .step b,
+html[data-theme="dark"] .legend b,
+html[data-theme="dark"] .next .n-pts,
+html[data-theme="dark"] .next .n-tag,
+html[data-theme="dark"] .card-head .link,
+html[data-theme="dark"] .evt-date,
+html[data-theme="dark"] .link-inline,
+html[data-theme="dark"] .demo-note span b,
+html[data-theme="dark"] .tile .t-ico,
+html[data-theme="dark"] .c-ico,
+html[data-theme="dark"] .f-ico,
+html[data-theme="dark"] .spec-label .sl-ico{color:#5EEAD4}
