@@ -550,8 +550,8 @@ html[dir="rtl"] body{line-height:1.75}
         <button class="nav-burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav">
           <span></span><span></span><span></span>
         </button>
-        <a class="btn btn-light" href="auth.html?v=111#/signin">تسجيل الدخول</a>
-        <a class="btn btn-light" href="auth.html?v=111">إنشاء حساب</a>
+        <a class="btn btn-light" href="auth.html?v=112#/signin">تسجيل الدخول</a>
+        <a class="btn btn-light" href="auth.html?v=112">إنشاء حساب</a>
       </div>
     </nav>
     <div class="mnav" id="mnav" hidden>
@@ -561,8 +561,8 @@ html[dir="rtl"] body{line-height:1.75}
       <a href="#how">إزاي بيشتغل</a>
       <a href="#specs">التخصصات</a>
       <div class="mnav-cta">
-        <a class="btn btn-light" href="auth.html?v=111#/signin">تسجيل الدخول</a>
-        <a class="btn btn-light" href="auth.html?v=111">إنشاء حساب</a>
+        <a class="btn btn-light" href="auth.html?v=112#/signin">تسجيل الدخول</a>
+        <a class="btn btn-light" href="auth.html?v=112">إنشاء حساب</a>
       </div>
     </div>
   </div>
@@ -584,8 +584,8 @@ html[dir="rtl"] body{line-height:1.75}
         </nav>
         <nav class="foot-col" aria-label="الحساب">
           <h4>الحساب</h4>
-          <a href="auth.html?v=111">إنشاء حساب</a>
-          <a href="auth.html?v=111#/signin">تسجيل الدخول</a>
+          <a href="auth.html?v=112">إنشاء حساب</a>
+          <a href="auth.html?v=112#/signin">تسجيل الدخول</a>
           <a href="app.html">الداشبورد</a>
         </nav>
         <div class="foot-col">
@@ -663,8 +663,8 @@ function viewLanding(){
     '<h1>نقاطك كلها في مكان واحد</h1>' +
     '<p>منصة بتجمع نشاطات التطوير المهني المستمر لكل الكليات الطبيه، وبتحسب نقاطك بناءً على قواعد المجلس الصحي المصري.</p>' +
     '<div class="hero-cta">' +
-      '<a class="btn btn-ghost" href="auth.html?v=111">إنشاء حساب</a>' +
-      '<a class="btn btn-solid" href="auth.html?v=111#/signin">تسجيل الدخول</a>' +
+      '<a class="btn btn-ghost" href="auth.html?v=112">إنشاء حساب</a>' +
+      '<a class="btn btn-solid" href="auth.html?v=112#/signin">تسجيل الدخول</a>' +
     '</div>' +
     '<p class="hero-note">نسخة تجريبية كاملة على المتصفح — من غير بيانات حقيقية.</p>' +
     '</div>' +
@@ -749,7 +749,7 @@ function viewLanding(){
       '<h2>ابدأ بنقاطك الحالية <em>وشوف ناقصك كام نقطة</em></h2>' +
       '<p>حساب تجريبي في دقيقة: اختار طبيب أو صيدلي، إيميل وباسورد، وكود تحقق بيظهرلك على الشاشة.</p>' +
       '<div class="cta-actions">' +
-        '<a class="btn btn-primary" href="auth.html?v=111">إنشاء حساب</a>' +
+        '<a class="btn btn-primary" href="auth.html?v=112">إنشاء حساب</a>' +
         '<a class="btn btn-ghost" href="app.html#/home">عندي حساب</a>' +
       '</div>' +
     '</div>' +
@@ -774,7 +774,7 @@ function viewSignup(){
       '</div>' +
       '<div class="err" id="err"></div>' +
       '<button class="btn btn-primary btn-block" id="next1" style="margin-top:20px">التالي</button>' +
-      '<p class="auth-foot">عندك حساب؟ <a href="auth.html?v=111#/signin">تسجيل الدخول</a></p>'
+      '<p class="auth-foot">عندك حساب؟ <a href="auth.html?v=112#/signin">تسجيل الدخول</a></p>'
     );
   }
   if (step === 2){
@@ -811,7 +811,7 @@ function viewLogin(){
     '</div>' +
     '<div class="err" id="err"></div>' +
     '<button class="btn btn-primary btn-block" id="login" style="margin-top:20px">دخول</button>' +
-    '<p class="auth-foot">مالكش حساب؟ <a href="auth.html?v=111">إنشاء حساب</a></p>'
+    '<p class="auth-foot">مالكش حساب؟ <a href="auth.html?v=112">إنشاء حساب</a></p>'
   );
 }
 
@@ -820,10 +820,10 @@ function route(){
   const h = (location.hash || '#/').replace(/^#/, '').split('?')[0];
   const root = $('#root');
   if (h === '/signup' || h === '/verify'){
-    location.replace('auth.html?v=111');
+    location.replace('auth.html?v=112');
     return;
   } else if (h === '/login'){
-    location.replace('auth.html?v=111#/signin');
+    location.replace('auth.html?v=112#/signin');
     return;
   } else {
     root.innerHTML = viewLanding();
@@ -1256,8 +1256,8 @@ applyLang();
    sign-in link to the signup view) */
 (function(){ try{ [].forEach.call(document.querySelectorAll('a[href*="auth.html"]'), function(a){
   var h = a.getAttribute('href'), i = h.indexOf('#'), base = i > -1 ? h.slice(0,i) : h, frag = i > -1 ? h.slice(i) : '';
-  base = base.replace(/([?&])v=\d+/, '$1v=111');
-  if (!/[?&]v=\d+/.test(base)) base += (base.indexOf('?') > -1 ? '&' : '?') + 'v=111';
+  base = base.replace(/([?&])v=\d+/, '$1v=112');
+  if (!/[?&]v=\d+/.test(base)) base += (base.indexOf('?') > -1 ? '&' : '?') + 'v=112';
   a.setAttribute('href', base + frag);
 }); }catch(e){} })();
 </script>
