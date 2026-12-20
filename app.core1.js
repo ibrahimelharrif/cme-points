@@ -148,6 +148,14 @@ function setView(key, opts){
   }
   bind();
   if (window.__lang) applyLang();
+  /* a same-view refresh (filter, search, governorate) must not replay the
+     entrance animation: every revealed block is already on screen */
+  if (opts && opts.keepScroll){
+    v.classList.add('no-rv-anim');
+    v.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+    void v.offsetWidth;
+    setTimeout(function(){ try{ v.classList.remove('no-rv-anim'); }catch(e){} }, 60);
+  }
   renderSheet();
   if (key !== 'calc') revealInit(v);
   if (key === 'home') animateHome();
