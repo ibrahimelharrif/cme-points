@@ -387,12 +387,12 @@ var EN = {
 "الحد الأدنى لتجديد الترخيص في الطب البشري، موزّع على فئات النشاط.":"The minimum to renew a licence in human medicine, spread across activity categories.",
 "شرط إضافي":"Extra condition","فيها نشاط فعلي":"with real activity",
 "مش كفاية تجمع النقاط في سنة واحدة؛ لازم نشاط في 3 سنين من أصل 5.":"Collecting everything in one year is not enough; activity must span 3 of the 5 years.",
-"السقوف":"Caps","أقصى للنشاط الواحد":"maximum per activity",
+"الحد الأقصى":"Caps","أقصى للنشاط الواحد":"maximum per activity",
 "المؤتمر الدولي حدّه الأقصى 30 نقطة، والتعلم الذاتي ليه حد أقصى سنوي منفصل.":"An international conference caps at 30 points, and self-learning has its own yearly cap.",
 "شهادات":"certificates","تجديد":"renewal","توزيع":"breakdown",
 "مش مجرد عدّاد":"Not just a counter","بيحسب صح":"it does the maths right",
 "النقطة اللي بتتحسب غلط بتكلّفك الخمس سنين كلها. التطبيق بيطبّق القاعدة قبل ما يضيف الرقم.":"A point counted wrong costs you the whole five years. The rule is applied before the number is added.",
-"حساب بالسقوف":"Capped scoring",
+"حساب بالحد الأقصى":"Capped scoring",
 "كل نشاط ليه معامل وحد أقصى. لو النشاط تعدّى الحد الأقصى، بيظهرلك الجزء المرفوض بدل ما الرقم يطلع ناقص من غير سبب.":"Every activity has a rate and a cap. If it goes over the cap, you see the rejected part instead of a number that quietly comes out short.",
 "توزيع على الفئات":"Category breakdown",
 "تعليم جماعي، تعلّم ذاتي، تقويم — وتشوف نسبة كل فئة من إجمالي النقاط في نظرة واحدة.":"Group learning, self learning, assessment, each as a share of the total points at a glance.",
@@ -418,7 +418,7 @@ var EN = {
 "ارفع صورة الشهادة":"Upload the certificate image","اسم الشهادة":"Certificate name","الجهة":"Provider","النقاط":"Points","وصف":"Description","إلغاء":"Cancel","إغلاق":"Close","تفاصيل الشهادة":"Certificate details",
 
 "نسخة تجريبية للعرض. الحساب والكود بيتموا على المتصفح بس (مفيش سيرفر ولا إيميل حقيقي)، والأرقام قواعد استرشادية — راجع دايماً قواعد المجلس الأعلى للتخصصات الطبية قبل تجديد الترخيص.":"Demo only. Accounts and the code live in the browser (no server, no real email), and the figures are indicative. Always check the board's own rules before renewing a licence.",
-"اختار صفتك الأول — النقاط والسقوف بتختلف بين طبيب وصيدلي.":"Pick your role first. Points and caps differ between a doctor and a pharmacist.",
+"اختار صفتك الأول — النقاط والحدود القصوى بتختلف بين طبيب وصيدلي.":"Pick your role first. Points and caps differ between a doctor and a pharmacist.",
 "طبيب":"Doctor","بشري أو أسنان":"Medicine or dentistry","صيدلي":"Pharmacist","صيدلة إكلينيكية أو عامة":"Clinical or general pharmacy",
 "التالي":"Continue","عندك حساب؟":"Already have an account?","بياناتك":"Your details",
 "الإيميل والباسورد للدخول بعد كده.":"Your email and password for signing in later.",
@@ -527,8 +527,8 @@ var EN = {
 "مفيش جدول نقاط للعلاج الطبيعي":"No points table for physiotherapy",
 "المجلس لسه ما نشرش قواعد التخصص ده، فمفيش نشاط نقدر نحسبه.":"The board has not published rules for this specialty, so there is no activity we can score.",
 "مفيش قواعد منشورة للعلاج الطبيعي":"No published rules for physiotherapy",
-"صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط ولا سقوف. التطبيق بيقول كده بدل ما يخترع أرقام.":"The board page for this specialty is empty - no points table and no caps. The app says so instead of inventing numbers.",
-"الأرقام دي من جدول المجلس للأطباء البشريين، والسقوف بتتقصّ تلقائيًا.":"These figures come from the board table for physicians, and caps are applied automatically.",
+"صفحة المجلس للتخصص ده فاضية، مفيش جدول نقاط ولا حدود قصوى. التطبيق بيقول كده بدل ما يخترع أرقام.":"The board page for this specialty is empty - no points table and no caps. The app says so instead of inventing numbers.",
+"الأرقام دي من جدول المجلس للأطباء البشريين، والحدود القصوى بتتقصّ تلقائيًا.":"These figures come from the board table for physicians, and caps are applied automatically.",
 "النشاط ده بنقاط ثابتة، مفيش ساعات تتحسب.":"This activity scores fixed points; no hours are counted."
 };
 var LANG = localStorage.getItem('cme.lang') || 'ar';
