@@ -1,27 +1,39 @@
-function evtSheetHTML(){
-  const it = feedItems().find(x => x.id === (state.sheet && state.sheet.id));
-  if (!it) return '';
-  const s = spec();
-  const rows = rowsOfKind(state.spec, it.kind);
-  const one = rowForItem(state.spec, it);
-  const fact = (k, v) => '<div class="fact"><span>' + k + '</span><b>' + v + '</b></div>';
+/* ---------- sheets: one shell so every sheet closes the same way ---------- */
+const SHEET_X = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+function sheetShell(label, headHTML, bodyHTML){
   return '<div class="sheet-bg" data-sheetclose="1"></div>' +
-    '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + it.name + '">' +
-      '<div class="sheet-grip"></div>' +
-      '<div class="sheet-h"><b>' + it.name + '</b><span class="tag smp">نموذج</span></div>' +
-      '<div class="sheet-meta">' + it.org + ' · نموذج للعرض، مش نشاط معتمد على صفحات المجلس</div>' +
-      '<div class="evt-facts">' +
-        fact('المكان', (it.gov && it.gov !== it.place) ? it.place + ' · ' + it.gov : it.place) +
-        fact('التاريخ', it.date) +
-        fact('المدة', it.hours ? it.hours + ' ساعة' : 'مش محددة في النموذج') +
-        fact('النقاط', one ? (one[1] + (one[2] ? ' · ' + one[2] : '')) : rateSummary(rows)) +
-        fact('التسجيل', 'من الجهة اللي بتنظّم النشاط') +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + label + '">' +
+      '<div class="sheet-head">' +
+        '<div class="sheet-grip"></div>' +
+        '<div class="sheet-bar">' +
+          '<div class="sheet-h">' + headHTML + '</div>' +
+          '<button class="sheet-x" type="button" data-sheetclose="1" aria-label="إغلاق">' + SHEET_X + '</button>' +
+        '</div>' +
       '</div>' +
-      (!one && rows.length > 1 ? '<div class="evt-rules">' + rows.map(r => '<span>' + r[0] + ' · ' + r[1] + (r[2] ? ' · ' + r[2] : '') + '</span>').join('') + '</div>' : '') +
-      '<div class="sheet-acts"><button class="btn" data-evtreg="' + it.id + '">سجّل في النشاط</button><button class="btn ghost" data-sheetclose="1">إغلاق</button></div>' +
+      '<div class="sheet-body">' + bodyHTML + '</div>' +
     '</div>';
 }
 
+function evtSheetHTML(){
+  const it = feedItems().find(x => x.id === (state.sheet && state.sheet.id));
+  if (!it) return '';
+  const rows = rowsOfKind(state.spec, it.kind);
+  const one = rowForItem(state.spec, it);
+  const fact = (k, v) => '<div class="fact"><span>' + k + '</span><b>' + v + '</b></div>';
+  return sheetShell(it.name,
+    '<b>' + it.name + '</b><span class="tag smp">نموذج</span>',
+    '<div class="sheet-meta">' + it.org + ' · نموذج للعرض، مش نشاط معتمد على صفحات المجلس</div>' +
+    '<div class="evt-facts">' +
+      fact('المكان', (it.gov && it.gov !== it.place) ? it.place + ' · ' + it.gov : it.place) +
+      fact('التاريخ', it.date) +
+      fact('المدة', it.hours ? it.hours + ' ساعة' : 'مش محددة في النموذج') +
+      fact('النقاط', one ? (one[1] + (one[2] ? ' · ' + one[2] : '')) : rateSummary(rows)) +
+      fact('التسجيل', 'من الجهة اللي بتنظّم النشاط') +
+    '</div>' +
+    (!one && rows.length > 1 ? '<div class="evt-rules">' + rows.map(r => '<span>' + r[0] + ' · ' + r[1] + (r[2] ? ' · ' + r[2] : '') + '</span>').join('') + '</div>' : '') +
+    '<div class="sheet-acts"><button class="btn" data-evtreg="' + it.id + '">سجّل في النشاط</button><button class="btn ghost" data-sheetclose="1">إغلاق</button></div>');
+}
 
 function subSheetHTML(){
   const sh = state.sheet || {};
@@ -35,25 +47,22 @@ function subSheetHTML(){
       (p.rate.discount ? '<div class="sr-line"><span>الخصم</span><b>' + p.rate.discount + '</b></div>' : '') +
       (p.rate.note ? '<p class="sr-note">' + p.rate.note + '</p>' : '') + '</div>'
     : '<p class="sub-norate">السعر والخصم بيتأكدوا مع الجهة، ومفيش رقم بنقوله قبل ما يبقى فيه اتفاق. ابعت الطلب وهنرجعلك بالعرض.</p>';
-  return '<div class="sheet-bg" data-sheetclose="1"></div>' +
-    '<div class="sheet" role="dialog" aria-modal="true" aria-label="اشتراك في ' + esc(p.name) + '">' +
-      '<div class="sheet-grip"></div>' +
-      '<div class="sheet-h"><b>' + esc(p.name) + '</b><span class="tag ok">' + sp.name + '</span></div>' +
-      '<div class="sheet-meta">' + p.type + (r ? ' · ' + r[1] + (r[2] ? ' · ' + r[2] : '') : '') + '</div>' +
-      '<div class="sub-what">' +
-        '<b>إيه اللي بيوصلك من خلالنا</b>' +
-        '<span>اشتراك على المنصة بسعر متفَق عليه معانا، بدل سعر القائمة.</span>' +
-        '<span>مساعدة في اختيار النشاط اللي بيتحسب في جدول تخصصك.</span>' +
-        '<span>الشهادة بتتسجل في شهاداتك هنا بنقاطها.</span>' +
-      '</div>' +
-      rateBlock +
-      '<div class="sheet-acts">' +
-        (asked
-          ? '<button class="btn" disabled>الطلب اتسجل</button>'
-          : '<button class="btn" data-subreq="' + esc(p.name) + '">ابعت طلب الاشتراك</button>') +
-        '<button class="btn ghost" data-sheetclose="1">إغلاق</button>' +
-      '</div>' +
-    '</div>';
+  return sheetShell('اشتراك في ' + esc(p.name),
+    '<b>' + esc(p.name) + '</b><span class="tag ok">' + sp.name + '</span>',
+    '<div class="sheet-meta">' + p.type + (r ? ' · ' + r[1] + (r[2] ? ' · ' + r[2] : '') : '') + '</div>' +
+    '<div class="sub-what">' +
+      '<b>إيه اللي بيوصلك من خلالنا</b>' +
+      '<span>اشتراك على المنصة بسعر متفَق عليه معانا، بدل سعر القائمة.</span>' +
+      '<span>مساعدة في اختيار النشاط اللي بيتحسب في جدول تخصصك.</span>' +
+      '<span>الشهادة بتتسجل في شهاداتك هنا بنقاطها.</span>' +
+    '</div>' +
+    rateBlock +
+    '<div class="sheet-acts">' +
+      (asked
+        ? '<button class="btn" disabled>الطلب اتسجل</button>'
+        : '<button class="btn" data-subreq="' + esc(p.name) + '">ابعت طلب الاشتراك</button>') +
+      '<button class="btn ghost" data-sheetclose="1">إغلاق</button>' +
+    '</div>');
 }
 
 function sheetHTML(){
@@ -66,75 +75,75 @@ function sheetHTML(){
   if (sh.type === 'portfolio') return portfolioSheetHTML();
   const c = state.certs.find(x => x.id === sh.id);
   if (!c) return '';
-  return '<div class="sheet-bg" data-sheetclose="1"></div>' +
-    '<div class="sheet" role="dialog" aria-modal="true" aria-label="تفاصيل الشهادة">' +
-      '<div class="sheet-grip"></div>' +
-      (c.img ? '<img class="sheet-img" src="' + c.img + '" alt="صورة الشهادة">' : '<div class="sheet-img ph">' + sic('certificates', 34) + '</div>') +
-      '<div class="sheet-h"><b>' + c.title + '</b><span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span></div>' +
-      '<div class="sheet-meta">' + c.provider + ' · ' + c.date + '</div>' +
-      '<div class="sheet-pts">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</div>' +
-      (c.desc ? '<p class="sheet-desc">' + c.desc + '</p>' : '') +
-      (c.reason ? '<p class="sheet-reason">' + c.reason + '</p>' : '') +
-      '<div class="sheet-acts">' +
-        '<button class="btn ghost" data-sheetclose="1">إغلاق</button>' +
-        '<button class="btn ghost danger" data-delcert="' + c.id + '">امسح الشهادة</button>' +
-      '</div>' +
-    '</div>';
+  return sheetShell('تفاصيل الشهادة',
+    '<b>' + c.title + '</b><span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span>',
+    (c.img ? '<img class="sheet-img" src="' + c.img + '" alt="صورة الشهادة">' : '<div class="sheet-img ph">' + sic('certificates', 34) + '</div>') +
+    '<div class="sheet-meta">' + c.provider + ' · ' + c.date + '</div>' +
+    '<div class="sheet-pts">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</div>' +
+    (c.desc ? '<p class="sheet-desc">' + c.desc + '</p>' : '') +
+    (c.reason ? '<p class="sheet-reason">' + c.reason + '</p>' : '') +
+    '<div class="sheet-acts">' +
+      '<button class="btn ghost" data-sheetclose="1">إغلاق</button>' +
+      '<button class="btn ghost danger" data-delcert="' + c.id + '">امسح الشهادة</button>' +
+    '</div>');
 }
 
 function delSheetHTML(){
   const c = state.certs.find(x => x.id === (state.sheet && state.sheet.id));
   if (!c) return '';
-  return '<div class="sheet-bg" data-sheetclose="1"></div>' +
-    '<div class="sheet" role="dialog" aria-modal="true" aria-label="تأكيد المسح">' +
-      '<div class="sheet-grip"></div>' +
-      '<div class="sheet-h"><b>تمسح ' + esc(certLine(c.title)) + '؟</b></div>' +
-      '<div class="sheet-meta">الشهادة هتتشال من حسابك نهائي، ومفيش رجوع بعد المسح. النقاط اللي جاية منها هتتشال من رصيدك، ومن السنين اللي فيها نشاط، ومن التنبيهات.</div>' +
-      '<div class="sheet-acts">' +
-        '<button class="btn" data-delok="' + c.id + '">أيوه، امسحها</button>' +
-        '<button class="btn ghost" data-sheetclose="1">لا، رجّعني</button>' +
-      '</div>' +
-    '</div>';
+  return sheetShell('تأكيد المسح',
+    '<b>تمسح ' + esc(certLine(c.title)) + '؟</b>',
+    '<div class="sheet-meta">الشهادة هتتشال من حسابك نهائي، ومفيش رجوع بعد المسح. النقاط اللي جاية منها هتتشال من رصيدك، ومن السنين اللي فيها نشاط، ومن التنبيهات.</div>' +
+    '<div class="sheet-acts">' +
+      '<button class="btn" data-delok="' + c.id + '">أيوه، امسحها</button>' +
+      '<button class="btn ghost" data-sheetclose="1">لا، رجّعني</button>' +
+    '</div>');
 }
 
 function portfolioSheetHTML(){
-  return '<div class="sheet-bg" data-sheetclose="1"></div>' +
-    '<div class="sheet" role="dialog" aria-modal="true" aria-label="بورتفوليو">' +
-      '<div class="sheet-grip"></div>' +
-      '<div class="sheet-h"><b>بورتفوليو / CV</b></div>' +
-      '<div class="sheet-meta">جاهز من شهاداتك وخبرتك. موديل الذكاء الاصطناعي مش متوصل في النسخة دي: اللي تحت مبني من بياناتك مباشرة، والبرومبت اللي هيتبعت للموديل موجود تحت جاهز.</div>' +
-      '<pre class="cv-prev">' + esc(cvText()) + '</pre>' +
-      '<details class="cv-prompt"><summary>البرومبت اللي هيتبعت للموديل</summary><pre>' + esc(cvPrompt()) + '</pre></details>' +
-      '<div class="sheet-acts"><button class="btn" onclick="downloadCv()">حمّل CV</button>' +
-        '<button class="btn ghost" onclick="copyCvPrompt()">انسخ البرومبت</button></div>' +
-    '</div>';
+  const mode = (state.sheet && state.sheet.mode) || 'menu';
+  if (mode === 'menu'){
+    return sheetShell('بورتفوليو',
+      '<b>بورتفوليو / CV</b>',
+      '<div class="sheet-meta">بيتبني من شهاداتك وخبرتك اللي كتبتها بنفسك. اختار الشكل اللي يناسبك:</div>' +
+      '<div class="cv-pick">' +
+        '<button class="cv-opt" type="button" data-cv="full"><b>إنشاء CV بكل الشهادات</b><span>كل شهادات النقاط المعتمدة، والشهادات الأخرى، والخبرة، والمهارات، والنبذة.</span></button>' +
+        '<button class="cv-opt" type="button" data-cv="short"><b>إنشاء resume مختصرة</b><span>صفحة واحدة: نبذة قصيرة، آخر خبرة، أهم الشهادات، وإجمالي النقاط.</span></button>' +
+      '</div>');
+  }
+  const full = mode !== 'short';
+  return sheetShell(full ? 'CV كامل' : 'resume مختصرة',
+    '<b>' + (full ? 'CV كامل' : 'resume مختصرة') + '</b>',
+    '<pre class="cv-prev">' + esc(full ? cvText() : resumeText()) + '</pre>' +
+    '<div class="sheet-acts">' +
+      '<button class="btn" data-cvdl="' + (full ? 'full' : 'short') + '">حمّل ' + (full ? 'CV' : 'resume') + '</button>' +
+      '<button class="btn ghost" data-cvback="1">رجوع</button>' +
+    '</div>');
 }
 
 function addSheetHTML(){
-  return '<div class="sheet-bg" data-sheetclose="1"></div>' +
-    '<div class="sheet" role="dialog" aria-modal="true" aria-label="أضف شهادة">' +
-      '<div class="sheet-grip"></div>' +
-      '<div class="sheet-h"><b>' + ((state.sheet && state.sheet.group) === 'other' ? 'أضف شهادة أخرى' : 'أضف شهادة نقاط') + '</b></div>' +
-      '<div class="sheet-meta">' + ((state.sheet && state.sheet.group) === 'other' ? 'ارفع صورة الشهادة. مش هتتحسب في النقاط، وهتظهر في البورتفوليو.' : 'ارفع صورة الشهادة واكتب نقاطها. هتتراجع قبل ما النقاط تتحسب.') + '</div>' +
-      '<form id="addForm" class="sheet-form" novalidate>' +
-        '<label class="upl" id="uplBox">' +
-          '<input id="fImg" type="file" accept="image/*" hidden>' +
-          '<span class="upl-in" id="uplIn">' + svg(I.image, 22) + '<b>ارفع صورة الشهادة</b><span>JPG أو PNG</span></span>' +
-        '</label>' +
-        ((state.sheet && state.sheet.group) === 'other' ? '' : (certTypes(state.spec).length
-          ? '<div class="field"><label for="fType">نوع النشاط</label><select class="input" id="fType">' +
-              '<option value="">اختار النوع</option>' +
-              certTypes(state.spec).map(r => '<option value="' + esc(r[0]) + '">' + r[0] + '</option>').join('') +
-            '</select><div class="type-hint" id="typeHint"></div></div>'
-          : '<div class="hint">قواعد التخصص ده لسه مش منشورة، فمفيش أنواع نشاط من جدول المجلس.</div>')) +
-        '<div class="field"><label for="fTitle">اسم الشهادة</label><input class="input" id="fTitle" placeholder="مؤتمر أمراض القلب السنوي" autocomplete="off"></div>' +
-        '<div class="field"><label for="fProv">الجهة</label><input class="input" id="fProv" placeholder="جمعية القلب" autocomplete="off"></div>' +
-        ((state.sheet && state.sheet.group) === 'other' ? '' : '<div class="field"><label for="fPts">النقاط</label><input class="input" id="fPts" type="number" min="0" max="200" step="1" inputmode="numeric" placeholder="12"></div>') +
-        '<div class="field"><label for="fDesc">وصف</label><textarea class="input" id="fDesc" rows="3" placeholder="حضور 6 ساعات، منها ورشة عملية"></textarea></div>' +
-        '<div class="err" id="addErr"></div>' +
-        '<div class="sheet-acts"><button class="btn" type="submit">أضف الشهادة</button><button class="btn ghost" type="button" data-sheetclose="1">إلغاء</button></div>' +
-      '</form>' +
-    '</div>';
+  const other = (state.sheet && state.sheet.group) === 'other';
+  return sheetShell(other ? 'أضف شهادة أخرى' : 'أضف شهادة نقاط',
+    '<b>' + (other ? 'أضف شهادة أخرى' : 'أضف شهادة نقاط') + '</b>',
+    '<div class="sheet-meta">' + (other ? 'ارفع صورة الشهادة. مش هتتحسب في النقاط، وهتظهر في البورتفوليو.' : 'ارفع صورة الشهادة واكتب نقاطها. هتتراجع قبل ما النقاط تتحسب.') + '</div>' +
+    '<form id="addForm" class="sheet-form" novalidate>' +
+      '<label class="upl" id="uplBox">' +
+        '<input id="fImg" type="file" accept="image/*" hidden>' +
+        '<span class="upl-in" id="uplIn">' + svg(I.image, 22) + '<b>ارفع صورة الشهادة</b><span>JPG أو PNG</span></span>' +
+      '</label>' +
+      (other ? '' : (certTypes(state.spec).length
+        ? '<div class="field"><label for="fType">نوع النشاط</label><select class="input" id="fType">' +
+            '<option value="">اختار النوع</option>' +
+            certTypes(state.spec).map(r => '<option value="' + esc(r[0]) + '">' + r[0] + '</option>').join('') +
+          '</select><div class="type-hint" id="typeHint"></div></div>'
+        : '<div class="hint">قواعد التخصص ده لسه مش منشورة، فمفيش أنواع نشاط من جدول المجلس.</div>')) +
+      '<div class="field"><label for="fTitle">اسم الشهادة</label><input class="input" id="fTitle" placeholder="مؤتمر أمراض القلب السنوي" autocomplete="off"></div>' +
+      '<div class="field"><label for="fProv">الجهة</label><input class="input" id="fProv" placeholder="جمعية القلب" autocomplete="off"></div>' +
+      (other ? '' : '<div class="field"><label for="fPts">النقاط</label><input class="input" id="fPts" type="number" min="0" max="200" step="1" inputmode="numeric" placeholder="12"></div>') +
+      '<div class="field"><label for="fDesc">وصف</label><textarea class="input" id="fDesc" rows="3" placeholder="حضور 6 ساعات، منها ورشة عملية"></textarea></div>' +
+      '<div class="err" id="addErr"></div>' +
+      '<div class="sheet-acts"><button class="btn" type="submit">أضف الشهادة</button><button class="btn ghost" type="button" data-sheetclose="1">إلغاء</button></div>' +
+    '</form>');
 }
 
 function renderSheet(){
@@ -165,6 +174,45 @@ function renderSheet(){
       if (hit){ sel.value = hit.value; if (sel.onchange) sel.onchange(); }
     }
   }
+  wireSheet();
+}
+
+/* every sheet: swipe down to dismiss, and it never traps the header off-screen */
+function wireSheet(){
+  const sheet = document.querySelector('.sheet');
+  if (!sheet) return;
+  const body = sheet.querySelector('.sheet-body');
+  let startY = 0, startT = 0, dy = 0, live = false;
+  const close = () => { state.sheet = null; renderSheet(); };
+  const pt = (e) => (e.touches && e.touches[0]) ? e.touches[0] : e;
+
+  sheet.addEventListener('touchstart', (e) => {
+    const head = !!(e.target.closest && e.target.closest('.sheet-head'));
+    if (!head && body && body.scrollTop > 0) return;   /* let the body scroll first */
+    live = true; startY = pt(e).clientY; startT = Date.now(); dy = 0;
+    sheet.style.transition = 'none';
+  }, { passive: true });
+
+  sheet.addEventListener('touchmove', (e) => {
+    if (!live) return;
+    dy = Math.max(0, pt(e).clientY - startY);
+    if (dy > 0){
+      sheet.style.transform = 'translateY(' + dy + 'px)';
+      if (e.cancelable) e.preventDefault();
+    }
+  }, { passive: false });
+
+  const end = () => {
+    if (!live) return;
+    live = false;
+    const quick = (Date.now() - startT) < 280;
+    sheet.style.transition = 'transform .2s cubic-bezier(.2,.7,.3,1)';
+    if (dy > 96 || (quick && dy > 36)){ close(); return; }
+    sheet.style.transform = '';
+    setTimeout(() => { if (sheet.style) sheet.style.transition = ''; }, 220);
+  };
+  sheet.addEventListener('touchend', end);
+  sheet.addEventListener('touchcancel', end);
 }
 
 function viewAlerts(){
@@ -368,6 +416,12 @@ document.addEventListener('click', (e) => {
   if (cert){ state.sheet = { type:'cert', id:cert.dataset.cert }; renderSheet(); return; }
   const cc = e.target.closest('[data-ccat]');
   if (cc){ state.centerCat = cc.dataset.ccat; setView('centers', { animate:false, keepScroll:true }); return; }
+  const cv = e.target.closest('[data-cv]');
+  if (cv){ state.sheet = { type:'portfolio', mode: cv.dataset.cv }; renderSheet(); return; }
+  const cvdl = e.target.closest('[data-cvdl]');
+  if (cvdl){ downloadDoc(cvdl.dataset.cvdl); return; }
+  const cvback = e.target.closest('[data-cvback]');
+  if (cvback){ state.sheet = { type:'portfolio', mode:'menu' }; renderSheet(); return; }
   const inSheet = e.target.closest('#sheetHost');
   if (inSheet){
     const cl = e.target.closest('[data-sheetclose]');

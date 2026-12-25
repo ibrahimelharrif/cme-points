@@ -1178,18 +1178,42 @@ function cvText(){
   out.push('نقاط التطوير المهني: ' + state.certs.reduce(function(a,x){ return a + (certGroup(x) === 'points' && certVState(x) === 'approved' ? (Number(x.points)||0) : 0); }, 0) + ' نقطة معتمدة');
   return out.join('\n');
 }
-function cvPrompt(){
-  return 'اكتب CV مختصر بالإنجليزي من البيانات دي بس. ممنوع تضيف أي معلومة أو ادعاء مش مكتوب تحت: لا مهارات ولا خبرة ولا إنجازات. أي قسم فاضي سيبه فاضي أو اكتب Not provided، ومتخترعش بديل. الأقسام: نبذة، خبرة، مهارات، شهادات النقاط المعتمدة، شهادات أخرى.\n\n' + cvText();
+function resumeText(){
+  var acc = (typeof sessionAccount === 'function') ? sessionAccount() : null;
+  var name = (acc && acc.name) || 'الاسم';
+  var sp = spec();
+  var out = [];
+  out.push(name + (sp && sp.name ? ' — ' + sp.name : ''));
+  if (LICENCE) out.push('مزاولة المهنة من ' + fmtDate(licDate()));
+  var sum = String(state.summary || '').trim();
+  if (sum){
+    out.push('');
+    out.push(sum.length > 220 ? sum.slice(0, 220).replace(/\s+\S*$/, '') + '…' : sum);
+  }
+  if (state.exp.length){
+    out.push('');
+    out.push('الخبرة');
+    state.exp.slice(0, 2).forEach(function(e){ out.push('- ' + e.role + '، ' + e.org + ' (' + e.from + ' – ' + e.to + ')'); });
+  }
+  if (state.skills.length){
+    out.push('');
+    out.push('المهارات: ' + state.skills.slice(0, 8).join('، '));
+  }
+  var iss = cvIssued();
+  out.push('');
+  out.push('شهادات النقاط (' + iss.length + ')');
+  if (!iss.length) out.push('- مفيش');
+  iss.slice(0, 3).forEach(function(x){ out.push('- ' + x.title + '، ' + (x.date || '') + (x.points ? ' — ' + x.points + ' نقطة' : '')); });
+  out.push('');
+  out.push('إجمالي النقاط المعتمدة: ' + iss.reduce(function(a, x){ return a + (Number(x.points) || 0); }, 0) + ' نقطة');
+  return out.join('\n');
 }
-function copyCvPrompt(){
-  var t = cvPrompt();
-  try{ navigator.clipboard.writeText(t); toast('البرومبت اتنسخ'); }
-  catch(e){ toast('النسخ مش متاح، افتح البرومبت وانسخه'); }
-}
-function downloadCv(){
+function downloadDoc(mode){
   try{
-    var blob = new Blob([cvText()], { type:'text/plain;charset=utf-8' });
-    saveBlob('DrPoints-CV.txt', blob);
+    var full = mode !== 'short';
+    var blob = new Blob([full ? cvText() : resumeText()], { type:'text/plain;charset=utf-8' });
+    saveBlob(full ? 'DrPoints-CV.txt' : 'DrPoints-resume.txt', blob);
+    toast(full ? 'بنزّل الـ CV' : 'بنزّل الـ resume');
   }catch(e){}
 }
 
