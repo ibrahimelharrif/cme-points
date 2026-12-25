@@ -300,14 +300,22 @@ const state = {
   sheet:null,
   tmpImg:null,
   years:[{y:2022,p:12},{y:2023,p:34},{y:2024,p:41},{y:2025,p:10},{y:2026,p:0}],
+  summary:'',
+  skills:[],
+  exp:[
+    { id:'e1', role:'طبيب مقيم، القلب والأوعية', org:'مستشفى طنطا الجامعي', from:'2022', to:'الآن' },
+    { id:'e2', role:'طبيب امتياز', org:'مستشفيات جامعة طنطا', from:'2021', to:'2022' }
+  ],
   certs:[
-    { id:'c1', type:'مؤتمر دولي', title:'مؤتمر الجمعية المصرية للقلب', provider:'الجمعية المصرية للقلب', date:'مارس 2025', points:24, status:'recorded', desc:'حضور 12 ساعة في المؤتمر السنوي، منها جلستان عن قصور القلب. النقاط اتقصّت على الحد الأقصى للمؤتمر.', spec:'medicine' },
-    { id:'c2', type:'ورشة محلية', title:'ورشة عمل محلية: أساسيات السونار', provider:'مستشفى طنطا الجامعي', date:'أغسطس 2025', points:12, status:'recorded', desc:'ورشة عملية 6 ساعات، والتقييم في آخر الورشة كان جزء من الاعتماد.', spec:'medicine' },
-    { id:'c3', type:'مؤتمر دولي', title:'مؤتمر السكر والغدد الصماء', provider:'الجمعية العربية للسكر', date:'نوفمبر 2026', points:20, status:'recorded', desc:'حضور مؤتمر 10 ساعات، والشهادة والأجندة محفوظين مع الشهادة.', spec:'medicine' },
-    { id:'c4', type:'تعلم إلكتروني', title:'دورة تدريبية أونلاين', provider:'منصة تدريب خاصة', date:'يوليو 2026', points:0, status:'recorded', reason:'مفيش بند في جدول التخصص يغطي الدورة دي', desc:'الشهادة محفوظة عندك زي أي شهادة، والنقاط صفر لأن مفيش بند في جدول المجلس يغطي النشاط ده.', spec:'medicine' } ,
-    { id:'c5', type:'نشر بحث دولي', title:'نشر بحث في مجلة القلب الأوروبية', provider:'European Heart Journal', date:'فبراير 2026', points:25, status:'recorded', desc:'بحث أصلي عن قصور القلب، منشور دولي.', spec:'medicine' },
-    { id:'c6', type:'تحكيم دولي', title:'تحكيم بحث لمجلة دولية', provider:'مجلة التخصص', date:'يناير 2026', points:10, status:'recorded', desc:'مراجعة بحث مقدم للمجلة.', spec:'medicine' },
-    { id:'c7', type:'فصل في كتاب', title:'فصل في كتاب أمراض القلب', provider:'دار نشر علمية', date:'سبتمبر 2025', points:5, status:'recorded', desc:'فصل عن فشل القلب المزمن.', spec:'medicine' }
+    { id:'c1', group:'points', vstate:'approved', type:'مؤتمر دولي', title:'مؤتمر الجمعية المصرية للقلب', provider:'الجمعية المصرية للقلب', date:'مارس 2025', points:24, status:'recorded', desc:'حضور 12 ساعة في المؤتمر السنوي، منها جلستان عن قصور القلب. النقاط اتقصّت على الحد الأقصى للمؤتمر.', spec:'medicine' },
+    { id:'c2', group:'points', vstate:'approved', type:'ورشة محلية', title:'ورشة عمل محلية: أساسيات السونار', provider:'مستشفى طنطا الجامعي', date:'أغسطس 2025', points:12, status:'recorded', desc:'ورشة عملية 6 ساعات، والتقييم في آخر الورشة كان جزء من الاعتماد.', spec:'medicine' },
+    { id:'c3', group:'points', vstate:'approved', type:'مؤتمر دولي', title:'مؤتمر السكر والغدد الصماء', provider:'الجمعية العربية للسكر', date:'نوفمبر 2026', points:20, status:'recorded', desc:'حضور مؤتمر 10 ساعات، والشهادة والأجندة محفوظين مع الشهادة.', spec:'medicine' },
+    { id:'c4', group:'points', vstate:'approved', type:'تعلم إلكتروني', title:'دورة تدريبية أونلاين', provider:'منصة تدريب خاصة', date:'يوليو 2026', points:0, status:'recorded', reason:'مفيش بند في جدول التخصص يغطي الدورة دي', desc:'الشهادة محفوظة عندك زي أي شهادة، والنقاط صفر لأن مفيش بند في جدول المجلس يغطي النشاط ده.', spec:'medicine' } ,
+    { id:'c5', group:'points', vstate:'approved', type:'نشر بحث دولي', title:'نشر بحث في مجلة القلب الأوروبية', provider:'European Heart Journal', date:'فبراير 2026', points:25, status:'recorded', desc:'بحث أصلي عن قصور القلب، منشور دولي.', spec:'medicine' },
+    { id:'c6', group:'points', vstate:'pending', type:'تحكيم دولي', title:'تحكيم بحث لمجلة دولية', provider:'مجلة التخصص', date:'يناير 2026', points:10, status:'recorded', desc:'مراجعة بحث مقدم للمجلة.', spec:'medicine' },
+    { id:'c7', group:'points', vstate:'rejected', type:'فصل في كتاب', title:'فصل في كتاب أمراض القلب', provider:'دار نشر علمية', date:'سبتمبر 2025', points:5, status:'recorded', desc:'فصل عن فشل القلب المزمن.', spec:'medicine' },
+    { id:'c8', group:'other', vstate:'none', type:'دورة لغة', title:'دورة إنجليزي طبي - المستوى المتقدم', provider:'المجلس الثقافي البريطاني', date:'أبريل 2024', points:0, status:'other', desc:'دورة لغة، مش نشاط معتمد، ومش بتتحسب في النقاط.', spec:'medicine' },
+    { id:'c9', group:'other', vstate:'none', type:'شهادة مهنية', title:'ICDL - رخصة قيادة الحاسب', provider:'وزارة الاتصالات', date:'يناير 2023', points:0, status:'other', desc:'شهادة مهارات رقمية، محفوظة في البورتفوليو بس.', spec:'medicine' }
   ],
   recent:[
     { date:'28 نوفمبر', name:'ورشة جراحة الجلد الجزئي', meta:'ورشة عمل · 3 ساعات', pts:4, cat:'group' },

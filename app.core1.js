@@ -50,7 +50,7 @@ const TITLES = {
   activities:['أحدث الأنشطة','مؤتمرات وورش متاحة دلوقتي، وآخر اللي سجلته'],
   centers:['المنصات والمراكز المعتمدة','منصات مذكورة في صفحات المجلس، والفئات جاهزة لسجل الجهات'],
   calc:['طريقة حساب النقاط','إزاي النقطة بتتحسب، والحد الأقصى بيقصّ إمتى'],
-  certificates:['شهاداتي','شهاداتك محفوظة عندك بنقاطها'],
+  certificates:['شهاداتي','بورتفوليو شهاداتك وخبرتك'],
   account:['الإعدادات','اللغة، الثيم، وتاريخ ترخيصك'],
   alerts:['التنبيهات','حاجات محتاجة منك قرار قبل ' + (LICENCE ? cycleEndLabel() : 'نهاية النقاط')]
 };
@@ -1107,30 +1107,228 @@ function saveBlob(name, blob){
   setTimeout(() => { try { URL.revokeObjectURL(url); } catch(e){} }, 4000);
 }
 
-function viewCerts(){
-  const pts = state.certs.reduce((a,c) => a + (c.points || 0), 0);
-  const tiles = state.certs.map(c =>
-    '<div class="card cert" data-cert="' + c.id + '" role="button" tabindex="0" aria-label="' + esc(certLine(c.title)) + '">' +
-      '<span class="cert-thumb">' + (c.img ? '<img src="' + c.img + '" alt="صورة الشهادة">' : sic('certificates', 20)) + '</span>' +
-      '<span class="cert-body">' +
-        '<span class="cert-top"><b>' + certLine(c.title) + '</b><span class="tag ' + CERT_CLS[c.status] + '">' + CERT_LABELS[c.status] + '</span></span>' +
-        '<span class="cert-sub">' + esc(c.provider || '') + ' · ' + esc(c.date || '') + '</span>' +
-        '<span class="cert-foot"><span class="pts-pill">' + (c.points ? c.points + ' نقطة' : 'صفر نقطة') + '</span>' +
-          '<span class="cert-acts">' +
-            '<button class="cert-dl" data-dl="' + c.id + '" aria-label="تحميل الشهادة" title="تحميل">' + svg(DL_ICON, 15) + '</button>' +
-            '<span class="cert-more">' + svg(I.chev, 14) + '</span>' +
-          '</span></span>' +
-      '</span>' +
-    '</div>').join('');
-  return '<div class="stack view-in certs">' +
-    '<section class="card certs-head">' +
-      '<div class="ch"><div><b>' + state.certs.length + ' شهادة</b><span>محفوظة عندك · ' + pts + ' نقطة</span></div>' +
-      '<div class="head-acts">' +
-        '<button class="btn ghost sm" data-dlall="1">' + svg(DL_ICON, 15) + ' تحميل كل الشهادات</button>' +
-        '<button class="btn" data-addcert="1">' + svg(I.plus, 17) + ' أضف شهادة</button>' +
-      '</div></div>' +
-    '</section>' +
-    tiles +
+/* ---------- portfolio: source badge, experience, consent, CV ---------- */
+function certGroup(c){ return (c && c.group === 'other') ? 'other' : 'points'; }
+function certVState(c){ return (c && c.vstate) ? c.vstate : (certGroup(c) === 'other' ? 'none' : 'approved'); }
+function certBadge(c){
+  if (certGroup(c) === 'other') return '<span class="tag self">مش بتتحسب</span>';
+  var v = certVState(c);
+  if (v === 'pending') return '<span class="tag wait">قيد المراجعة</span>';
+  if (v === 'rejected') return '<span class="tag no">مرفوضة</span>';
+  return '<span class="tag ok">' + svg(I.check, 11) + ' معتمدة</span>';
+}
+function consentState(){
+  try{ var d = JSON.parse(localStorage.getItem('cme.consent') || 'null'); if (d && typeof d === 'object') return { on:d.on?1:0, at:d.at||'', until:d.until||'' }; }catch(e){}
+  return { on:0, at:'', until:'' };
+}
+function yearFromNowLong(){
+  var M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var d = new Date(); d.setFullYear(d.getFullYear() + 1);
+  return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear();
+}
+function toggleConsent(){
+  var now = consentState();
+  var next = now.on ? { on:0, at:'', until:'' } : { on:1, at:todayLong(), until:yearFromNowLong() };
+  try{ localStorage.setItem('cme.consent', JSON.stringify(next)); }catch(e){}
+  setView('certificates', { animate:false, keepScroll:true });
+  toast(next.on ? 'الظهور مفعّل لحد ' + next.until : 'الموافقة اتسحبت');
+}
+function addExp(){
+  var role = (document.getElementById('expRole') || {}).value || '';
+  var org  = (document.getElementById('expOrg')  || {}).value || '';
+  var from = (document.getElementById('expFrom') || {}).value || '';
+  var to   = (document.getElementById('expTo')   || {}).value || '';
+  if (!role.trim() || !org.trim()) return toast('اكتب الوظيفة والجهة');
+  state.exp.push({ id:'e' + Date.now(), role:role.trim(), org:org.trim(), from:from.trim() || '—', to:to.trim() || 'الآن' });
+  setView('certificates', { animate:false, keepScroll:true });
+  toast('الخبرة اتضافت');
+}
+function delExp(id){
+  state.exp = state.exp.filter(function(e){ return e.id !== id; });
+  setView('certificates', { animate:false, keepScroll:true });
+}
+function cvIssued(){ return state.certs.filter(function(c){ return certGroup(c) === 'points' && certVState(c) === 'approved'; }); }
+function cvSelf(){ return state.certs.filter(function(c){ return certGroup(c) === 'other'; }); }
+function cvText(){
+  var acc = (typeof sessionAccount === 'function') ? sessionAccount() : null;
+  var name = (acc && acc.name) || 'الاسم';
+  var sp = spec();
+  var out = [];
+  out.push(name + (sp && sp.name ? ' — ' + sp.name : ''));
+  if (LICENCE) out.push('تاريخ مزاولة المهنة: ' + fmtDate(licDate()));
+  out.push('');
+  out.push('نبذة عني');
+  out.push(state.summary ? state.summary : '- مفيش نبذة مكتوبة');
+  out.push('');
+  out.push('الخبرة');
+  if (!state.exp.length) out.push('- مفيش خبرة مضافة');
+  state.exp.forEach(function(e){ out.push('- ' + e.role + '، ' + e.org + ' (' + e.from + ' – ' + e.to + ')'); });
+  out.push('');
+  out.push('المهارات');
+  out.push(state.skills.length ? '- ' + state.skills.join('، ') : '- مفيش مهارات مضافة');
+  out.push('');
+  out.push('شهادات النقاط المعتمدة');
+  if (!cvIssued().length) out.push('- مفيش');
+  cvIssued().forEach(function(x){ out.push('- ' + x.title + '، ' + (x.provider||'') + '، ' + (x.date||'') + (x.points ? ' — ' + x.points + ' نقطة' : '')); });
+  out.push('');
+  out.push('شهادات أخرى');
+  if (!cvSelf().length) out.push('- مفيش');
+  cvSelf().forEach(function(x){ out.push('- ' + x.title + '، ' + (x.provider||'') + '، ' + (x.date||'')); });
+  out.push('');
+  out.push('نقاط التطوير المهني: ' + state.certs.reduce(function(a,x){ return a + (certGroup(x) === 'points' && certVState(x) === 'approved' ? (Number(x.points)||0) : 0); }, 0) + ' نقطة معتمدة');
+  return out.join('\n');
+}
+function cvPrompt(){
+  return 'اكتب CV مختصر بالإنجليزي من البيانات دي بس. ممنوع تضيف أي معلومة أو ادعاء مش مكتوب تحت: لا مهارات ولا خبرة ولا إنجازات. أي قسم فاضي سيبه فاضي أو اكتب Not provided، ومتخترعش بديل. الأقسام: نبذة، خبرة، مهارات، شهادات النقاط المعتمدة، شهادات أخرى.\n\n' + cvText();
+}
+function copyCvPrompt(){
+  var t = cvPrompt();
+  try{ navigator.clipboard.writeText(t); toast('البرومبت اتنسخ'); }
+  catch(e){ toast('النسخ مش متاح، افتح البرومبت وانسخه'); }
+}
+function downloadCv(){
+  try{
+    var blob = new Blob([cvText()], { type:'text/plain;charset=utf-8' });
+    saveBlob('DrPoints-CV.txt', blob);
+  }catch(e){}
+}
+
+/* ---------- self-written profile: summary + skills (never generated) ---------- */
+function profileState(){
+  try{
+    var d = JSON.parse(localStorage.getItem('cme.profile') || 'null');
+    if (d && typeof d === 'object'){
+      if (typeof d.summary === 'string') state.summary = d.summary;
+      if (Array.isArray(d.skills)) state.skills = d.skills;
+    }
+  }catch(e){}
+}
+function saveProfile(){
+  try{ localStorage.setItem('cme.profile', JSON.stringify({ summary: state.summary || '', skills: state.skills || [] })); }catch(e){}
+}
+function saveSummary(){
+  var el = document.getElementById('sumIn');
+  state.summary = el ? String(el.value || '').slice(0, 600) : '';
+  saveProfile();
+  setView('certificates', { animate:false, keepScroll:true });
+  toast(state.summary ? 'النبذة اتحفظت' : 'النبذة اتفضّت');
+}
+function addSkill(){
+  var el = document.getElementById('skillIn');
+  var v = el ? String(el.value || '').trim() : '';
+  if (!v) return toast('اكتب المهارة الأول');
+  if (state.skills.indexOf(v) === -1) state.skills.push(v.slice(0, 40));
+  saveProfile();
+  setView('certificates', { animate:false, keepScroll:true });
+  toast('المهارة اتضافت');
+}
+function delSkill(i){
+  state.skills.splice(i, 1);
+  saveProfile();
+  setView('certificates', { animate:false, keepScroll:true });
+}
+function summaryCard(){
+  return '<section class="card prof-card">' +
+    '<div class="card-head"><h2>نبذة عني</h2><span class="muted" style="font-size:11.5px">' + (state.summary ? 'مكتوبة بيك' : 'فاضية') + '</span></div>' +
+    '<p class="muted tiny prof-hint">انت اللي بتكتبها. البورتفوليو بينقلها زي ما هي، ومش بيضيف عنها حاجة.</p>' +
+    '<textarea class="input" id="sumIn" rows="4" maxlength="600" placeholder="اكتب عن نفسك في سطرين: تخصصك، شغلك، واللي بتشتغل عليه.">' + esc(state.summary || '') + '</textarea>' +
+    '<div class="prof-act"><button class="btn sm" onclick="saveSummary()">احفظ النبذة</button></div>' +
+  '</section>';
+}
+function skillsCard(){
+  var chips = state.skills.length
+    ? state.skills.map(function(s, i){ return '<span class="skill-chip">' + esc(s) + '<button onclick="delSkill(' + i + ')" aria-label="امسح المهارة">×</button></span>'; }).join('')
+    : '<p class="muted tiny prof-hint" style="padding:0">مفيش مهارات مضافة.</p>';
+  return '<section class="card prof-card">' +
+    '<div class="card-head"><h2>المهارات</h2><span class="muted" style="font-size:11.5px">' + state.skills.length + '</span></div>' +
+    '<p class="muted tiny prof-hint">بتكتبها بنفسك، ومفيش حاجة بتتولّد من عندنا.</p>' +
+    '<div class="skill-wrap">' + chips + '</div>' +
+    '<div class="skill-add"><input class="input" id="skillIn" placeholder="مثال: قسطرة قلب تداخلية" maxlength="40"><button class="btn sm" onclick="addSkill()">أضف</button></div>' +
+  '</section>';
+}
+
+function certCard(c){
+  return '<div class="card cert" data-cert="' + c.id + '" role="button" tabindex="0" aria-label="' + esc(certLine(c.title)) + '">' +
+    '<span class="cert-thumb">' + (c.img ? '<img src="' + c.img + '" alt="صورة الشهادة">' : sic('certificates', 20)) + '</span>' +
+    '<span class="cert-body">' +
+      '<span class="cert-top"><b>' + certLine(c.title) + '</b>' + certBadge(c) + '</span>' +
+      '<span class="cert-sub">' + esc(c.provider || '') + ' · ' + esc(c.date || '') + '</span>' +
+      '<span class="cert-foot">' +
+        (certGroup(c) === 'other'
+          ? '<span class="pts-pill none">مش بتتحسب</span>'
+          : certVState(c) === 'approved'
+            ? '<span class="pts-pill">' + (Number(c.points) || 0) + ' نقطة اتضافت</span>'
+            : certVState(c) === 'pending'
+              ? '<span class="pts-pill wait">النقاط بعد المراجعة</span>'
+              : '<span class="pts-pill no">صفر نقطة</span>') +
+        '<span class="cert-acts">' +
+          '<button class="cert-dl" data-dl="' + c.id + '" aria-label="تحميل الشهادة" title="تحميل">' + svg(DL_ICON, 15) + '</button>' +
+          '<span class="cert-more">' + svg(I.chev, 14) + '</span>' +
+        '</span></span>' +
+    '</span>' +
   '</div>';
 }
+function viewCerts(){
+  var pts = state.certs.filter(function(c){ return certGroup(c) === 'points' && certVState(c) === 'approved'; })
+    .reduce(function(a,c){ return a + (Number(c.points) || 0); }, 0);
+  var pointsCerts = state.certs.filter(function(c){ return certGroup(c) === 'points'; });
+  var otherCerts  = state.certs.filter(function(c){ return certGroup(c) === 'other'; });
+  var pending = pointsCerts.filter(function(c){ return certVState(c) === 'pending'; }).length;
+
+  var exp = state.exp.map(function(e){
+    return '<div class="exp-row"><div class="exp-main"><b>' + esc(e.role) + '</b><span>' + esc(e.org) + ' · ' + esc(e.from) + ' – ' + esc(e.to) + '</span></div>' +
+      '<button class="exp-del" onclick="delExp(\'' + e.id + '\')" aria-label="امسح الخبرة">' + '<span aria-hidden="true">×</span>' + '</button></div>';
+  }).join('');
+
+  var cs = consentState();
+  var consent =
+    '<section class="card cons">' +
+      '<div class="cons-head"><div><b>الظهور لأصحاب العمل</b><span>لو بتدور على شغل، تقدر تسمح لبياناتك تظهر للجهات اللي بتوظف من المنصة.</span></div>' +
+        '<button class="set-btn" type="button" onclick="toggleConsent()" aria-pressed="' + (cs.on ? 'true' : 'false') + '">' + (cs.on ? 'مفعّل' : 'مقفول') + '</button></div>' +
+      (cs.on ? '<p class="cons-when">مفعّلة من ' + esc(cs.at) + ' لحد ' + esc(cs.until) + '. اقفل الزرار في أي وقت، والظهور بيتشال فورًا.</p>' : '') +
+      '<div class="cons-rows">' +
+        '<div class="cons-row"><span>البيانات</span><b>اسمك، تخصصك، تاريخ مزاولتك، شهاداتك (المعتمدة والأخرى)، وخبرتك</b></div>' +
+        '<div class="cons-row"><span>مين يشوفها</span><b>الجهات اللي بتوظف من المنصة بس. مش للعامة ومش بتتفهرس على جوجل</b></div>' +
+        '<div class="cons-row"><span>لمدة</span><b>سنة من التفعيل، وبعدها بتتقفل لوحدها</b></div>' +
+        '<div class="cons-row"><span>السحب</span><b>اقفل الزرار، والظهور بيتشال في نفس اللحظة</b></div>' +
+      '</div>' +
+      '<p class="muted tiny cons-note">مفيش بيانات بتطلع من المتصفح دلوقتي: النسخة دي تجريبية، والإرسال لسه مش متوصل.</p>' +
+    '</section>';
+
+  return '<div class="stack view-in certs">' +
+    '<section class="card certs-head">' +
+      '<div class="ch"><div><b>' + state.certs.length + ' شهادة في بورتفوليو</b><span>' + pointsCerts.length + ' في شهادات النقاط (' + pending + ' قيد المراجعة) · ' + otherCerts.length + ' شهادة أخرى · ' + pts + ' نقطة معتمدة</span></div>' +
+      '<div class="head-acts">' +
+        '<button class="btn ghost sm" onclick="state.sheet={type:\'portfolio\'};renderSheet()">' + svg(I.doc || I.award, 15) + ' بورتفوليو / CV</button>' +
+        '<button class="btn sm" onclick="state.sheet={type:\'add\',group:\'points\'};renderSheet()">' + svg(I.plus, 16) + ' شهادة نقاط</button>' +
+        '<button class="btn ghost sm" onclick="state.sheet={type:\'add\',group:\'other\'};renderSheet()">' + svg(I.plus, 16) + ' شهادة أخرى</button>' +
+      '</div></div>' +
+    '</section>' +
+    '<section class="card group-head">' +
+      '<div class="card-head"><h2>شهادات النقاط</h2><span class="muted" style="font-size:11.5px">' + pointsCerts.length + ' شهادة</span></div>' +
+      '<p class="muted tiny">انت اللي بترفعها، وبتتراجع قبل ما النقاط تتحسب. اللي معتمدة بس هي اللي بتضيف للنقاط.</p>' +
+    '</section>' +
+    pointsCerts.map(certCard).join('') +
+    '<section class="card group-head">' +
+      '<div class="card-head"><h2>شهادات أخرى</h2><span class="muted" style="font-size:11.5px">' + otherCerts.length + ' شهادة</span></div>' +
+      '<p class="muted tiny">شهادات ملهاش علاقة بالنقاط. محفوظة وبتظهر في البورتفوليو، ومش بتمر بمراجعة ومش بتتحسب.</p>' +
+    '</section>' +
+    otherCerts.map(certCard).join('') +
+    '<section class="card exp-card">' +
+      '<div class="card-head"><h2>الخبرة</h2><span class="muted" style="font-size:11.5px">' + state.exp.length + ' سطر</span></div>' +
+      (exp || '<p class="muted tiny" style="padding:0 16px 8px">مفيش خبرة مضافة لسه.</p>') +
+      '<div class="exp-form">' +
+        '<input class="input" id="expRole" placeholder="الوظيفة، مثال: طبيب مقيم">' +
+        '<input class="input" id="expOrg" placeholder="الجهة">' +
+        '<div class="exp-dates"><input class="input" id="expFrom" placeholder="من 2022"><input class="input" id="expTo" placeholder="لحد 2024"></div>' +
+        '<button class="btn sm" onclick="addExp()">أضف خبرة</button>' +
+      '</div>' +
+    '</section>' +
+    summaryCard() +
+    skillsCard() +
+    consent +
+  '</div>';
+}
+
 try{ localStorage.removeItem('cme.theme'); applyMode(); }catch(e){}
+try{ profileState(); }catch(e){}

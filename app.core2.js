@@ -63,6 +63,7 @@ function sheetHTML(){
   if (sh.type === 'sub') return subSheetHTML();
   if (sh.type === 'evt') return evtSheetHTML();
   if (sh.type === 'certdel') return delSheetHTML();
+  if (sh.type === 'portfolio') return portfolioSheetHTML();
   const c = state.certs.find(x => x.id === sh.id);
   if (!c) return '';
   return '<div class="sheet-bg" data-sheetclose="1"></div>' +
@@ -96,26 +97,39 @@ function delSheetHTML(){
     '</div>';
 }
 
+function portfolioSheetHTML(){
+  return '<div class="sheet-bg" data-sheetclose="1"></div>' +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="بورتفوليو">' +
+      '<div class="sheet-grip"></div>' +
+      '<div class="sheet-h"><b>بورتفوليو / CV</b></div>' +
+      '<div class="sheet-meta">جاهز من شهاداتك وخبرتك. موديل الذكاء الاصطناعي مش متوصل في النسخة دي: اللي تحت مبني من بياناتك مباشرة، والبرومبت اللي هيتبعت للموديل موجود تحت جاهز.</div>' +
+      '<pre class="cv-prev">' + esc(cvText()) + '</pre>' +
+      '<details class="cv-prompt"><summary>البرومبت اللي هيتبعت للموديل</summary><pre>' + esc(cvPrompt()) + '</pre></details>' +
+      '<div class="sheet-acts"><button class="btn" onclick="downloadCv()">حمّل CV</button>' +
+        '<button class="btn ghost" onclick="copyCvPrompt()">انسخ البرومبت</button></div>' +
+    '</div>';
+}
+
 function addSheetHTML(){
   return '<div class="sheet-bg" data-sheetclose="1"></div>' +
     '<div class="sheet" role="dialog" aria-modal="true" aria-label="أضف شهادة">' +
       '<div class="sheet-grip"></div>' +
-      '<div class="sheet-h"><b>أضف شهادة</b></div>' +
-      '<div class="sheet-meta">ارفع صورة الشهادة واكتب نقاطها ووصف قصير.</div>' +
+      '<div class="sheet-h"><b>' + ((state.sheet && state.sheet.group) === 'other' ? 'أضف شهادة أخرى' : 'أضف شهادة نقاط') + '</b></div>' +
+      '<div class="sheet-meta">' + ((state.sheet && state.sheet.group) === 'other' ? 'ارفع صورة الشهادة. مش هتتحسب في النقاط، وهتظهر في البورتفوليو.' : 'ارفع صورة الشهادة واكتب نقاطها. هتتراجع قبل ما النقاط تتحسب.') + '</div>' +
       '<form id="addForm" class="sheet-form" novalidate>' +
         '<label class="upl" id="uplBox">' +
           '<input id="fImg" type="file" accept="image/*" hidden>' +
           '<span class="upl-in" id="uplIn">' + svg(I.image, 22) + '<b>ارفع صورة الشهادة</b><span>JPG أو PNG</span></span>' +
         '</label>' +
-        (certTypes(state.spec).length
+        ((state.sheet && state.sheet.group) === 'other' ? '' : (certTypes(state.spec).length
           ? '<div class="field"><label for="fType">نوع النشاط</label><select class="input" id="fType">' +
               '<option value="">اختار النوع</option>' +
               certTypes(state.spec).map(r => '<option value="' + esc(r[0]) + '">' + r[0] + '</option>').join('') +
             '</select><div class="type-hint" id="typeHint"></div></div>'
-          : '<div class="hint">قواعد التخصص ده لسه مش منشورة، فمفيش أنواع نشاط من جدول المجلس.</div>') +
+          : '<div class="hint">قواعد التخصص ده لسه مش منشورة، فمفيش أنواع نشاط من جدول المجلس.</div>')) +
         '<div class="field"><label for="fTitle">اسم الشهادة</label><input class="input" id="fTitle" placeholder="مؤتمر أمراض القلب السنوي" autocomplete="off"></div>' +
         '<div class="field"><label for="fProv">الجهة</label><input class="input" id="fProv" placeholder="جمعية القلب" autocomplete="off"></div>' +
-        '<div class="field"><label for="fPts">النقاط</label><input class="input" id="fPts" type="number" min="0" max="200" step="1" inputmode="numeric" placeholder="12"></div>' +
+        ((state.sheet && state.sheet.group) === 'other' ? '' : '<div class="field"><label for="fPts">النقاط</label><input class="input" id="fPts" type="number" min="0" max="200" step="1" inputmode="numeric" placeholder="12"></div>') +
         '<div class="field"><label for="fDesc">وصف</label><textarea class="input" id="fDesc" rows="3" placeholder="حضور 6 ساعات، منها ورشة عملية"></textarea></div>' +
         '<div class="err" id="addErr"></div>' +
         '<div class="sheet-acts"><button class="btn" type="submit">أضف الشهادة</button><button class="btn ghost" type="button" data-sheetclose="1">إلغاء</button></div>' +
@@ -266,8 +280,10 @@ function onSubmitCert(ev){
   if (!title){ if (err) err.textContent = 'اكتب اسم الشهادة الأول.'; return; }
   if (!(pts > 0) || isNaN(pts)){ if (err) err.textContent = 'اكتب عدد النقاط، لازم تكون أكبر من صفر.'; return; }
   const type = val('fType');
+  const grp = (state.sheet && state.sheet.group) === 'other' ? 'other' : 'points';
   const c = { id:'c' + Date.now(), title:title, type:type, provider:(prov || 'جهة غير محددة'), date:'النهارده',
-              points:Math.round(pts), status:'recorded', desc:desc, img:state.tmpImg || null,
+              group:grp, vstate:(grp === 'other' ? 'none' : 'pending'),
+              points:(grp === 'other' ? 0 : Math.round(pts)), status:(grp === 'other' ? 'other' : 'pending'), desc:desc, img:state.tmpImg || null,
               spec:state.spec };   /* the specialty it was registered under, fixed for good */
   state.certs.unshift(c);
   state.sheet = null; state.tmpImg = null;
